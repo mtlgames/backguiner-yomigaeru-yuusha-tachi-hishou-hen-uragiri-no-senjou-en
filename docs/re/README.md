@@ -12,4 +12,12 @@ Addresses are for the dump in `rom.sha1` unless a note says otherwise.
 
 | File | Covers | State |
 |---|---|---|
-| <text.md> | <encoding, control codes, pointer tables> | <verified / partly guessed> |
+| `archives.md` | disc contents, the missing third disc, archives, compression, memory buffers, free space | verified; free space is candidates only |
+| `text.md` | text drawing, control codes, fonts, EXE strings and their tables, `STATUS.BPE` names | verified |
+| `scripts.md` | `TALK.BPE` event scripts: format, text opcodes, branch offsets, what the prequel already has | verified |
+| `graphics.md` | image formats and the graphics-text survey (G1-G36) | verified; survey limits listed there |
+| `debug.md` | game flow, addresses for the debug tool | addresses matched by code, few run yet |
+
+Tools: `tools/disc.py` (unpack discs), `tools/bpe.py`, `tools/tak.py`, `tools/gfx.py`, `tools/movies.py`, `tools/moviesheets.py`,
+`tools/exedis.py` (annotated listing), `tools/exerefs.py` (who refers to an EXE address), `tools/portmap.py` (prequel address ->
+this game's), `tools/debug/charlog.lua` + `readlog.py` (log drawn text).

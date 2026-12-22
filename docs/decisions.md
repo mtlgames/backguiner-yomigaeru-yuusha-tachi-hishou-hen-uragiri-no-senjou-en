@@ -18,3 +18,5 @@ D1-D9 come from the owner's standing answers for unattended runs (harness prompt
 | D8 | 2026-12-23 | Review agent | agent[:model[:effort]] | `claude:claude-opus-5-6:high`, through the skill's `scripts/review_agent.py` (harness setting). |
 | D9 | 2026-12-23 | Publishing | - | Commit and push to main. Never run `gh release create`, never change the repo's visibility: the run ends at a built and verified release zip. |
 | D10 | 2026-12-23 | Names shared with the prequel (pre-approved) | decide again, follow Kakusei-hen | Follow the glossary of our Kakusei-hen translation, so both games read as one story. Change a spelling only if these discs show an official one, and note it here. |
+| D11 | 2026-12-23 | The third disc (SLPS-01448, digest of the prequel; we have no dump) (pre-approved) | wait for a dump, go on without | Go on with discs 1 and 2. Text on them that belongs to the digest is translated all the same: nearly all of it is the prequel's, already done. |
+| D12 | 2026-12-23 | Markings inside the art (survey rows G35, G36: 特機/特警 on robots, the print of an ID card) (pre-approved) | redraw, keep | Kept, as in the prequel (its D16): scenery, not information. |
