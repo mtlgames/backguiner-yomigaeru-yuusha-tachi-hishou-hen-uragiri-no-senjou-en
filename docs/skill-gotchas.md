@@ -10,3 +10,8 @@ One line each: the skill file it belongs in, then the fact.
 - `scripts/ocr_jp.py`: it uses about 0.7 s a frame alone, but nine processes at once took 10-14 minutes each on 20 cores and starved the emulators into timeouts. Run 3 at most, and none beside `emu.py`.
 - `references/graphics.md`: `ffmpeg fps=1/2,scale,tile` straight from the STR makes sheets of 41 movies in 7 s (`tools/moviesheets.py`).
 - `scripts/hooks/guard_bash.py`: a heredoc that only writes the words of the GitHub release command into a doc is blocked as if it were a release; write docs with the file tool.
+- `references/platform-ps1.md` (warps): a PS1 EXE loads front to back over several frames. A warp that waits only for its first patched word patches a tail that is overwritten later; wait for a word near the end of the EXE as well.
+- `scripts/scene_states.py`: `--resume` compares states with the ROM's date only, so after an edit of the warp or scene script it keeps stale states. Run without it for the proof.
+- `scripts/scene_states.py`: "blank final frame" on a movie scene can mean that the movie ended before the shot; shorten the hold.
+- `references/emulator-qa.md` §Debug tool: a viewer that proves its shots by the window frame's colour rejects screens with frameless windows; look at the rejected shots before changing the test.
+- `references/emulator-qa.md` §Debug tool: don't edit the warp or scene files while a regen runs. Every emulator reads them at its own start, so one run mixes two versions.

@@ -2,17 +2,20 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 2. Debug tool is next (phase 1, recon, passed 2026-12-23: `python -X utf8 tools/check.py test_formats test_survey`).
-  No build yet.
+- **Phase:** 3. Identity build is next (phase 2, debug tool, passed 2026-12-23: `python -X utf8 tools/debug/regen.py`: 234
+  scenes, 9 edited saves, 5,532 strings; 6 minutes on a free machine, up to 30 on a busy one). No build yet.
 - **Done:** phase 0 (setup). Phase 1: same engine as the prequel; archives, compression, scripts, text codes, fonts, name
   tables and EXE strings are documented in `docs/re/` and tested on these discs. Graphics-text survey: G1-G36 in
-  `docs/re/graphics.md`. No earlier English patch was found (web search, 2026-12-23).
+  `docs/re/graphics.md`. No earlier English patch was found (web search, 2026-12-23). Phase 2: `tools/debug/` reaches every stage,
+  menu, battle screen, story scene and movie of both discs from a cold boot, shows any string in the game's own windows and edits
+  saves (`docs/re/debug.md`).
 - **Worth knowing:** about 58 % of the script text is the prequel's to the byte, and so are 412 of 553 EXE strings: take the
   English over by matching strings in phase 6. About 28,000 characters are new (`docs/re/scripts.md`).
-- **Next:** phase 2. Port the prequel's `tools/debug/` (warp, viewer, save editor, regen). `docs/re/debug.md` lists its addresses
-  in this game; `tools/portmap.py` finds more. The title menu, the new-game menu and the stage loop have changed code, so read
-  the listing before patching. New here: the upgrade screen (`TALK` file index 109), the save import from the prequel, the options
-  menu's event, music and character lists.
+- **Next:** phase 3. Port the prequel's `build.py` and its `tests/test_identity.py` and `test_identity_discs.py`: both discs, unpacked
+  and packed again with no edits, must be byte-identical.
+- **Limits of the debug tool:** the prequel's story scenes and movies play from disc 3 only, so their text is seen in the string viewer
+  and not in place. Character introductions 4, 13, 14, 16 and 17 are empty in the game. The disc change after stage 13 was not
+  played through: one emulator run holds one disc.
 - **For later phases:** script buffers are 0x5000 bytes and the pool chunk that holds them is full; chunk 2 has 0x294C0 spare
   bytes (candidate, `docs/re/archives.md`). `$[` / `$]` and the half-cell space are new text codes (`docs/re/text.md`).
 - **Limits of the survey:** movie text on screen for under a second and very small lettering can have been missed; the marker tour
