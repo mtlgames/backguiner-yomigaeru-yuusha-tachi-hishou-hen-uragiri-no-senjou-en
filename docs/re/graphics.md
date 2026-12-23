@@ -12,28 +12,28 @@ also read by local OCR. All 41 movies looked at every 2 s; OCR on the seconds be
 every 2 s. Not seen by this: movie text on screen for under a second, lettering too small for a thumbnail, map tiles (drawn
 with one palette each). The marker tour of phase 5 is the second pass.
 
-| # | Text | Where | Notes |
-|---|---|---|---|
-| G1-G9 | chapter cards 第1話 to 第9話 | `WALL2` 0-8 | the prequel's; same titles as there, so its redraws can be reused |
-| G10-G18 | 第10話 壊滅! 空自基地; 第11話 激闘! 民間空港; 第12話 瀬川の影; 第13話 ミズハ出現; 第14話 古都は燃えて; 第15話 爆発 コンビナート; 第16話 突入 リゴルズ基地; 第17話 地下洞窟の戦い; 第18話 裏切りの戦場 | `WALL2` 9-17 | chapter cards, 320x240 TIM; card 10 seen in the game (`work/qa/new2_1`) |
-| G19 | タイトル未定 ("title undecided") | `WALL2` 18-26 | placeholders; guess: never shown |
-| G20 | 作戦準備 | `WALL2` 27, 28 | "mission preparation", left and right |
-| G21 | バックガイナー logo + よみがえる勇者たち | `WALL1` 89 | title |
-| G22 | same + 覚醒編「ガイナー転生」 | `WALL1` 94 | the prequel's title (guess: used with disc 3) |
-| G23 | same + 飛翔編「うらぎりの戦場」 | `WALL1` 95 | title |
-| G24 | ビング株式会社 under VING | `WALL3` 0 | publisher card |
-| G25 | 機体改造, 機体, 搭乗者, 強化項目 | `WALL3` 59 | upgrade screen: heading and three labels |
-| G26 | title logo, as G23 | `MOV036` ~16-24 s | opening; fades in and out |
-| G27 | staff cards (list below) | `MOV036` ~24-138 s | fade in and out over moving pictures |
-| G28 | 3日後 | `MOV064` 0-3 s | caption |
-| G29 | 静岡県沖 | `MOV066` ~28-33 s | caption, bottom centre |
-| G30 | full credits | `MOV073` ~16-206 s | scrolling, on black |
-| G31 | 製作 over VING | `MOV073` ~240-258 s | end of the credits |
-| G32 | 次回予告 | `MOV075` ~4 s | white on black |
-| G33 | 完結編「そして、明日へ」 | `MOV075` ~114-120 s | title of the third part, never released |
-| G34 | つづく | `MOV075` ~134 s | under the English BACK GUINER logo |
-| G35 | 特機 / 特警 on robots | `WALL3` 26 and others, `BTL.STR`, `MOV037` ~23 s, `MOV058` ~82 s and others | markings inside the animation art |
-| G36 | small print of an ID card | `MOV045` ~80-85 s | not readable in the original either |
+| # | Text | Where | Notes | English |
+|---|---|---|---|---|
+| G1-G9 | chapter cards 第1話 to 第9話 | `WALL2` 0-8 | the prequel's; same titles as there, so its redraws can be reused | drawn: `graphics/en/WALL2_0` to `8.png` |
+| G10-G18 | 第10話 壊滅! 空自基地; 第11話 激闘! 民間空港; 第12話 瀬川の影; 第13話 ミズハ出現; 第14話 古都は燃えて; 第15話 爆発 コンビナート; 第16話 突入 リゴルズ基地; 第17話 地下洞窟の戦い; 第18話 裏切りの戦場 | `WALL2` 9-17 | chapter cards, 320x240 TIM; card 10 seen in the game (`work/qa/new2_1`) | drawn: `graphics/en/WALL2_9` to `17.png` |
+| G19 | タイトル未定 ("title undecided") | `WALL2` 18-26 | placeholders; guess: never shown | drawn: `graphics/en/WALL2_18` to `26.png` |
+| G20 | 作戦準備 | `WALL2` 27, 28 | "mission preparation", left and right | drawn: `graphics/en/WALL2_27`, `28.png` |
+| G21 | バックガイナー logo + よみがえる勇者たち | `WALL1` 89 | title | drawn: `graphics/en/WALL1_89.png` |
+| G22 | same + 覚醒編「ガイナー転生」 | `WALL1` 94 | the prequel's title (guess: used with disc 3) | drawn: `graphics/en/WALL1_94.png` |
+| G23 | same + 飛翔編「うらぎりの戦場」 | `WALL1` 95 | title | drawn: `graphics/en/WALL1_95.png` |
+| G24 | ビング株式会社 under VING | `WALL3` 0 | publisher card | composed: `tools/redraw.py`, over the disc's picture |
+| G25 | 機体改造, 機体, 搭乗者, 強化項目 | `WALL3` 59 | upgrade screen: heading and three labels | composed: `tools/redraw.py`, over the disc's picture |
+| G26 | title logo, as G23 | `MOV036` ~16-24 s | opening; fades in and out | drawn: card `MOV036:c0` |
+| G27 | staff cards (list below) | `MOV036` ~24-138 s | fade in and out over moving pictures | drawn: cards `MOV036:c1` to `c11` |
+| G28 | 3日後 | `MOV064` 0-3 s | caption | drawn: card `MOV064:c1` |
+| G29 | 静岡県沖 | `MOV066` ~28-33 s | caption, bottom centre | drawn: card `MOV066:c1`, above the subtitles |
+| G30 | full credits | `MOV073` ~16-206 s | scrolling, on black | composed: `movies/credits.tsv`, in the game's font by the engine |
+| G31 | 製作 over VING | `MOV073` ~240-258 s | end of the credits | drawn: card `MOV073:c1` |
+| G32 | 次回予告 | `MOV075` ~4 s | white on black | drawn: card `MOV075:c1` |
+| G33 | 完結編「そして、明日へ」 | `MOV075` ~114-120 s | title of the third part, never released | drawn: card `MOV075:c2` |
+| G34 | つづく | `MOV075` ~134 s | under the English BACK GUINER logo | drawn: card `MOV075:c3` |
+| G35 | 特機 / 特警 on robots | `WALL3` 26 and others, `BTL.STR`, `MOV037` ~23 s, `MOV058` ~82 s and others | markings inside the animation art | kept: D12 |
+| G36 | small print of an ID card | `MOV045` ~80-85 s | not readable in the original either | kept: D12 |
 
 G35 and G36 stay Japanese (D12): markings and props inside the art, as the prequel's D16. Everything else is redrawn. The
 prequel's `WALL1` 89 and 94 and `WALL3` 0 have the same text as G21, G22 and G24, and its redraws are in `graphics/en/` there.
@@ -49,4 +49,13 @@ PUSH START BUTTON is a string in full-width letters, not a picture.
 ## Movies
 STR, 320x240 (`BTL` 192x144), 15 fps, with XA sound. The numbers go on from the prequel's: `MOV033` and `034` are on its discs too.
 `MOV036` is the opening, `037` a recap of the prequel, `073` the ending, `075` the preview of part three. No movie has
-subtitles; all voices need them (phase 6). `DATA/AMOV.BIN` holds the length in frames of movies 1-75, u16 each (0: none).
+subtitles; ours are in `movies/subs.tsv`. `DATA/AMOV.BIN` holds the length in frames of movies 1-75, u16 each (0: none).
+
+English for the movies, all drawn at run time by the engine (phase 7), nothing re-encoded:
+- `movies/subs.tsv`: subtitles, start and end in seconds. No words at all: `MOV043`, `046`, `055`-`057`, `065`, `072` (cries, music,
+  silence); only a song: `036`, `073` (D16). `BTL.STR` (6.5 minutes of battle animations) was only transcribed by machine: one shouted
+  attack name at most, and the battle quotes are printed as text, so it has no subtitles, as in the prequel.
+- `movies/cards.tsv` (G26-G29, G31-G34): frames, boxes and layout; `tools/movtext.py` draws them to `graphics/en/movies/` and
+  explains the columns.
+- `movies/credits.tsv` (G30): 160 lines at their row in the strip; `tools/credits.py` measures the scroll (`movies/scroll.tsv`) and
+  joins the strip. `MOV073`: scrolls from frame 248 to 3347; the title already rises over the fading picture in frames 234-247.

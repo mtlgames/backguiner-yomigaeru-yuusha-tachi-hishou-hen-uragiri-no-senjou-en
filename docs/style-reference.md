@@ -26,10 +26,12 @@ the English sentence, drop it where the English has no joint.
 | Grobex | ワシ, じゃ, イーヒッヒッヒ | Mad scientist: "Eee-hee-hee-hee!", "my dear", rolling, delighted sentences. |
 | Ground Force officers | 諸君, 貴様 | Clipped and arrogant. |
 | Security guard | いかん | Gruff: "Hey! You can't just walk in here!" |
-| Suzune Aso (battle quotes) | 慎様, お役に | Gentle, old-fashioned, devoted. |
+| Suzune Aso (16) | 慎様, お役に, ですわ, かしら | Gentle, old-fashioned, devoted, few contractions; "Shin-sama". Naive about the present ("it will not hurt, will it?"). As Mizuha solemn. |
 | Tokimaru Aso | 私, 刃よ | Cold swordsman, grand phrases. |
-| Kyoko Minato | 私, わ | Tomoe's equal: firm, gallant. |
-| Maiko Suzuki | 下さいよぉ, えーん | Weepy, over-polite: "I'm sorry, I'm sorry, I'm sorry!" |
+| Kyoko Minato (27) | 私, わ, 先輩 | Tomoe's equal: firm, gallant, straightforward; patient with a unit that doesn't want her. "Segawa-senpai". |
+| Maiko Suzuki (19) | 下さいよぉ, えーん | Polite and bubbly, weepy under fire: "I'm sorry, I'm sorry, I'm sorry!" |
+| Colonel Kanda | 君, たまえ, はっはっは | Smooth, smiling and patronizing: "Hello there", "Splendid, splendid!", "Ha ha ha ha!" Threats said pleasantly. |
+| Maintenance Chief | おう, だぜ | Gruff and cheerful craftsman: "Yo", "souped up", "Attaboy!" |
 | Ryo Kashiwabara | 朱鷺丸様, カッコわるぅ | Vain show-off about Tokimaru-sama. |
 | Aya Katsuya | あたし…不器用で… | Timid, trails off in "..." |
 

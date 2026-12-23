@@ -24,7 +24,7 @@ id	box	speaker	en	jp
 065:0fa6	talk	緑川 なつみ	Let's go, Shin![wait]	行きましょう、慎！[wait]
 065:0ffd	talk	麻生 鈴音	Shin-sama, feel the heartbeat of Mizuha.[n]Raizetsu's power should have grown.[wait]	慎さま、ミズハの鼓動を感じて下さい。[n]ライゼツの力が増しているはずです。[wait]
 065:108e	talk	水樹 慎	Right![wait]	わかった！[wait]
-065:10c4	talk	緑川 なつみ	Hey! You said Zelwied was part of this too! Don't go[n]off into your own little world at a time like this![wait]	ちょっと、さっきの説明ではゼルウィードも[n]一緒でしょ！[n]こんな時に、二人の世界をつくらないで！[wait]
+065:10c4	talk	緑川 なつみ	Hey! You said Zelwied was part of this too![n]Don't you two go off into your own little[n]world at a time like this![wait]	ちょっと、さっきの説明ではゼルウィードも[n]一緒でしょ！[n]こんな時に、二人の世界をつくらないで！[wait]
 065:11ca	talk	緑川 なつみ	Oh, Shin, did you want something?[n]  	あっ、慎、なにか用？　
 065:11e7	choice	緑川 なつみ	Talk[n]Never mind	話をする[n]やめておく
 065:1230	talk	緑川 なつみ	Hey, Shin, Suzune-san really is cute, isn't she?[wait]	ねぇ慎、やっぱり鈴音さんてかわいいよね。[wait]
@@ -47,7 +47,7 @@ id	box	speaker	en	jp
 065:1877	talk	水樹 慎	Do you think she will? Captain Segawa...[wait]	帰ってくるでしょうか、瀬川隊長…[wait]
 065:18bb	talk	湊 響子	Shin-kun, no matter how hopeless things look,[n]never give up. Segawa-san once told me that.[wait]	慎君、どんなに絶望的な状況でも決して[n]あきらめないで、これはかつて瀬川さんが私に[n]言った言葉です。[wait]
 065:192e	talk	湊 響子	[clear]If we give up, the one percent chance that's left[n]becomes zero. So I won't give up. I will never despair.[wait]	[clear]もし私達があきらめれば、残された１％の可能性が[n]０になります。[n]だから、私はあきらめない、決して絶望しない。[wait]
-065:19ba	talk	水樹 慎	Don't give up. Never despair...[wait]	あきらめない、決して絶望しない…[wait]
+065:19ba	talk	水樹 慎	I won't give up. I will never despair...[wait]	あきらめない、決して絶望しない…[wait]
 065:1a52	name		Suzune Aso	[half]麻生 鈴音
 065:1a7b	talk	水樹 慎	Looks like Suzune isn't in.[wait]	鈴音は、いないみたいだな。[wait]
 065:1add	name		Shizuku Kusaka	[half]草加 雫
@@ -77,10 +77,10 @@ id	box	speaker	en	jp
 065:247a	talk	草加 雫	[clear]Next time, how 'bout I whip ya into[n]shape in the pool, Shin?[wait]	[clear]じゃあ、今度は俺が慎をプールで鍛えてやろうかな。[wait]
 065:24cc	talk	水樹 慎	Uh, I'll pass on that one...[wait]	えっ、それはちょっと…[wait]
 065:2505	talk	鈴木 舞子	Oh no, you don't, Shizuku-san.[n]You always try to skip the training you hate.[n]And you promised to keep going until I win one![wait]	ダメですよ、雫さん。[n]すぐに自分の嫌いな訓練はサボろうとするんだから。[n]それに、私が一本とるまでつき合う約束でしょ。[wait]
-065:2598	talk	草加 雫	C'mon, target practice and aimin' at teeny[n]little targets just gets on my nerves.[n]And I'm already sick of this, too.[wait]	だってさぁ、射撃訓練とか細かい目標ねらうのは[n]イライラするんだよ。[n]この模擬戦だって、もう飽きちまったよ。[wait]
+065:2598	talk	草加 雫	C'mon, shootin' practice and aimin' at teeny[n]little targets just gets on my nerves.[n]And I'm already sick of this, too.[wait]	だってさぁ、射撃訓練とか細かい目標ねらうのは[n]イライラするんだよ。[n]この模擬戦だって、もう飽きちまったよ。[wait]
 065:2613	talk	草加 雫	[clear]Besides, I've beaten ya eight times in a row,[n]Maiko. When are ya plannin' to win one?[wait]	[clear]だいたい、舞子との対戦成績は俺の８連勝中だぜ。[n]いったい、いつになったら一本取り返せるの？[wait]
 065:2691	talk	鈴木 舞子	Um... That's... Five more...[n]No, maybe ten more tries...[wait]	う…、それは…[n]あと５回…いや１０回かな…[wait]
-065:26db	talk	矢代 要	Well, do your best, okay?[wait]	ま、がんばってちょうだいネ。[wait]
+065:26db	talk	矢代 要	Well, good luck with that, hon![wait]	ま、がんばってちょうだいネ。[wait]
 065:27d3	caption		Shell Hangar	シェル格納庫
 065:27f5	talk	整備班長	Hey, what can we do for ya?[n]  	よぉ、何をして欲しいんだ？　
 065:2821	choice	整備班長	Swap weapons[n]Upgrade a machine[n]Nothing	武装の交換[n]機体の改造[n]何もしない

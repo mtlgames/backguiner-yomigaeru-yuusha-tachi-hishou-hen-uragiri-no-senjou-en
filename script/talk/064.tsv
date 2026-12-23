@@ -28,7 +28,7 @@ id	box	speaker	en	jp
 064:0dd8	talk	緑川 なつみ	It got mixed in with the clothes I brought from home[n]the other day. And... it kind of took me back...[wait]	この間外出した時、家から持ってきた服の中に[n]まざっていたのよ。[n]それに…、ちょっとなつかしい気がして…[wait]
 064:0e5c	talk	水樹 慎	Took you back? It hasn't been that[n]long since we came here.[wait]	なつかしい…って、俺達がここに来てからそんなに[n]たってないよ。[wait]
 064:0eb7	talk	緑川 なつみ	I guess not. But somehow, it feels like we've[n]come an awfully long way...[wait]	そうね。[n]でもなんだか、すごく遠くにきちゃったような気が[n]する…[wait]
-064:0f15	talk	水樹 慎	.........Yeah.[wait]	………そうだな。[wait]
+064:0f15	talk	水樹 慎	...Yeah.[wait]	………そうだな。[wait]
 064:0f90	name		Nanami Naeba	[half]苗場 菜々美
 064:0fbb	talk	水樹 慎	Looks like Nanami-san isn't in.[wait]	菜々美さんは、いないみたいだな。[wait]
 064:1023	name		Maiko Suzuki	[half]鈴木 舞子
@@ -79,7 +79,7 @@ id	box	speaker	en	jp
 064:2279	talk	水樹 慎	It's fine, Suzune. Natsumi and I have been in it[n]lots of times. It doesn't hurt a bit.[wait]	大丈夫だよ、鈴音。[n]俺やなつみも何回も乗ったことあるし、[n]痛いことなんか何もないから。[wait]
 064:22f0	talk	麻生 鈴音	Truly?[wait]	ほんとうに？[wait]
 064:231c	talk	水樹 慎	I promise.[wait]	大丈夫だって。[wait]
-064:234d	talk	麻生 鈴音	Very well. If you say so, Shin-sama, then[n]your Suzune believes you.[wait]	わかりました。[n]慎さまがそこまで言われるのなら、鈴音は信じます。[wait]
+064:234d	talk	麻生 鈴音	Very well. If you say so, Shin-sama, then[n]Suzune believes you.[wait]	わかりました。[n]慎さまがそこまで言われるのなら、鈴音は信じます。[wait]
 064:23ad	talk	湊 響子	My, and after all that fuss...[wait]	ま、あんなに嫌がってたのに…[wait]
 064:23ee	talk	相田 ひびき	It can't be helped. She's known him longer[n]than she's known us. Theirs is a bond that[n]spans a thousand years, after all...[wait]	しかたありませんね。[n]私達とは付き合いの長さが違いますよ。[n]なにせ、千年の時をこえたきずなですから…[wait]
 064:2473	talk	麻生 鈴音	Yes.[wait]	はい。[wait]

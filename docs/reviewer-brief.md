@@ -1,4 +1,4 @@
-# Translation reviewer brief - BackGuiner: Guiner Tensei
+# Translation reviewer brief - Back Guiner, Soaring Chapter "Battlefield of Betrayal" (chapters 10-18; 1-9 are the prequel)
 
 You review one batch of a JP->English fan translation. Read-only: no edits, no git, no subagents.
 The check tool already enforced ids, control codes, encoding, width, glossary spellings and stub lines: judge

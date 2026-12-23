@@ -543,12 +543,12 @@ exe:0146B4	battle_text		[c:A]%d points of damage[c:F]	[c:A]ダメージ  [wide]%
 exe:0146D0	chant	麻生 朱鷺丸, transformed: 飛天・流星弾	[f1000]O shards of the shining stars,[n]come forth from the heavens!	[f1000]輝く星々のかけら、天空より来たれ！
 exe:0146F4	chant	麻生 朱鷺丸, transformed: 氷河・不動斬	[f1000]Wicked soul, perish within[n]the eternal glacier!	[f1000]邪なる魂よ、永久の氷河の内で滅びよ！
 exe:01471C	chant	麻生 鈴音, transformed: 地爆・結界震	[f1000]Wicked soul, know the power[n]of the wrathful earth!	[f1000]邪なる魂よ、怒れる大地の力を知れ！
-exe:014740	chant	麻生 鈴音, transformed: 霊球・滅砕弾	[f1000]Wicked soul, by the law of[pause][pause][n]heaven and earth, perish!	[f1000]　　　邪なる魂よ[pause][pause][n]天地の理によりて滅ぶべし
+exe:014740	chant	麻生 鈴音, transformed: 霊球・滅砕弾	[f1000]Wicked soul![pause][pause][n]By the law of creation, perish!	[f1000]　　　邪なる魂よ[pause][pause][n]天地の理によりて滅ぶべし
 exe:014770	chant	麻生 鈴音, transformed: 地精・還命流	[f1000]Spirits who dwell in the earth,[pause][pause][n]share your life with us!	[f1000]　大地に宿る精霊達よ[pause][pause][n]その命を分け与えたまえ
 exe:0147A0	chant	緑川 なつみ, transformed: ｴｱﾘｱﾙｴｯｼﾞ	[f1000]Raging blade![n]Tear all asunder!	[f1000]　　　猛き刃よ！[n]　　全てを切り裂け！
 exe:0147C8	chant	緑川 なつみ, transformed: ﾋｰﾙ･ﾊﾚｰｼｮﾝ	[f1000]O light of peace![pause][n]Bring life's radiance to all!	[f1000]　  やすらぎの光よ[pause][n]命の輝きを全てのものに！
 exe:0147F8	chant	緑川 なつみ, transformed: ﾋｰﾙ･ｼｬｲﾝ	[f1000]O light of peace![pause][n]Grant us the glimmer of life!	[f1000]　　やすらぎの光よ[pause][n]命のきらめきを与えよ！
-exe:014824	chant	水樹 慎, transformed: ﾃﾞｯﾄﾞﾘｰ･ｸﾗｽﾀｰ	[f1000]My rage will cut through[pause][n]the darkness of this world!	[f1000]　　　俺の怒りが[pause][n]この世の闇を切り開く！
+exe:014824	chant	水樹 慎, transformed: ﾃﾞｯﾄﾞﾘｰ･ｸﾗｽﾀｰ	[f1000]My burning rage[pause][n]will cut through the darkness!	[f1000]　　　俺の怒りが[pause][n]この世の闇を切り開く！
 exe:014850	chant	水樹 慎, transformed: ｿｳﾙ･ﾎﾞﾙｹｲﾄ	[f1000]With all my rage in this hand...[n]shatter!	[f1000]俺の怒りをこの手に込めて[n]　　　　砕け！
 exe:0148BC	forecast_one		Synchro Level -%d%%	ｼﾝｸﾛﾚﾍﾞﾙ低下[half] [/half][wide]%d[/wide]％
 exe:0148D4	forecast_one		Expected Damage %d	予測ダメージ[half] [/half][wide]%d[/wide]

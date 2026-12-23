@@ -54,4 +54,4 @@ id	box	speaker	en	jp
 006:220e	win6		Stage	[half]ステージ [wide]
 006:2228	win6		  Turn	[/wide]  ターン[wide]
 006:2252	win3		Objective: Defend the Kisarazu Base of the[n]Maritime Self-Defense Force[n]Victory: All Rigolz destroyed[n]Defeat: All allies destroyed	作戦目的：海上自衛隊木更津基地の防衛[n]勝利条件：リゴルズの全滅[n]敗北条件：味方の全滅
-006:22b3	win3		Objective: Defend the Kisarazu Base![n]Victory: All Rigolz destroyed[n]Defeat: The Mobile Unit or all Ground Force Dabails[n]destroyed / 30 turns pass	作戦目的：海上自衛隊木更津基地の防衛[n]勝利条件：リゴルズの全滅[n]敗北条件：特機隊または陸自ダバイル隊の全滅[n]　　　　　または３０ターンを経過した場合
+006:22b3	win3		Objective: Defend the Kisarazu Base[n]Victory: All Rigolz destroyed[n]Defeat: The Mobile Unit or all Ground Force Dabails[n]destroyed / 30 turns pass	作戦目的：海上自衛隊木更津基地の防衛[n]勝利条件：リゴルズの全滅[n]敗北条件：特機隊または陸自ダバイル隊の全滅[n]　　　　　または３０ターンを経過した場合

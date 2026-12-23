@@ -73,7 +73,9 @@ store_image equ 0x8004DBD0
 .org 0x8003C9F0                 ; pilot: x and width of the three skills (were 128, 36), for "Shooting"
     li    a2, 124
     li    v0, 48
-.org 0x8003ADC8                 ; pop-ups over a unit on the map: width for "Synchro Level MAX". Ammo (was 64),
+.org 0x8003CA98                 ; and x of their numbers (was 164): the blank before the digits wiped the g of "Shooting"
+    li    a2, 169
+.org 0x8003ADC8                ; pop-ups over a unit on the map: width for "Synchro Level MAX". Ammo (was 64),
     li    a1, 112
 .org 0x8003AE20                 ; HP (was 80),
     li    a1, 112

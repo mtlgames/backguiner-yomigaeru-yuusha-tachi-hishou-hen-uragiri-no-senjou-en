@@ -23,3 +23,6 @@ One line each: the skill file it belongs in, then the fact.
 - `references/pipeline.md` §Width gate: a catch-all group (here "free": any window a script opens itself) hides five sizes behind one width. Group by the window's size.
 - `references/platform-ps1.md`: free RAM next to a buffer can be checked without a trap fill if a savestate of every scene of the original exists: read the range out of all of them (240 states in a few seconds; a `.sstate` is gzip, the RAM is found by a piece of the EXE).
 - `references/pipeline.md` §Marker: an emulated-CPU test of a text engine needs a stub for the BIOS call that finds a 16-pixel character (B(51h)); without it a 2-byte character raises a CPU exception that looks like an engine bug.
+- `references/translation.md` §Voiced FMV: whisper fills silence and music with stock phrases ("ご視聴ありがとうございました", "次回予告"). Two whole-file passes (plain; voice detection plus a names prompt) and then 10-20 s clips of what differs settled nearly every line; a third whole-file pass added nothing.
+- `references/emulator-qa.md`: a window drawn later wipes the end of a label before it with its leading blanks, and the width gate can't see it: look at every fixed label next to a number.
+- `scripts/hooks/guard_bash.py`: it lets `python -` with no input through, which opens an endless prompt; worth blocking.

@@ -80,6 +80,7 @@ Sizes are constants in the code. Changed so that full words and names fit; the f
 | unit list, pilot column (8003D894, 8003D96C) | x 112 | x 96: units have 80 px, pilots 104 |
 | weapon, shots left (8003C73C) | x 208 | x 212: "Ammo" is 30 px |
 | pilot page, the three skills (8003C9F0) | x 128, w 36 | x 124, w 48: "Shooting" is 45 px |
+| pilot page, the numbers of the skills (8003CA98) | x 164 | x 169: their leading blank wiped the "g" of "Shooting" |
 | pilot's profile (8003CCCC, 8003CCD4) | 3 lines of 16 | same window, 4 lines of 12 |
 | status: LV and EXP, their bar (8003CFFC, 8003C0B0) | x 128, 184 | 140, 196: "Natsumi Midorikawa" in bold is 119 px |
 | pop-ups over a unit (8003ADC8, 8003AE20, 8003AEDC, 8003AFAC, 80037EB0) | w 64-96 | 112 |

@@ -1,26 +1,33 @@
-"""English versions of the images that hold Japanese text (docs/re/graphics.md, G1-G12), 320x240 each.
+"""English versions of the images that hold Japanese text (docs/re/graphics.md, G1-G25), 320x240 each. Disc 3's repo has the same.
 
-    python -X utf8 tools/redraw.py            -> graphics/en/WALL2_0.png ... WALL3_0.png and work/gfx/en_sheet.png
+    python -X utf8 tools/redraw.py            -> graphics/en/*.png and work/gfx/en_sheet.png
 
-Lettering only: the pictures under it (the publisher's metal plate) come from the player's disc. Fonts: docs/fonts.md.
+Lettering only: the pictures under it (COMPOSED: publisher's plate, upgrade screen) come from the player's
+disc, so those are built from the disc and never committed. Fonts: docs/fonts.md.
 Pixels that are exactly black are see-through in the game, as in the originals.
 """
 import sys
 from pathlib import Path
 
+import numpy as np
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.append(str(ROOT / "tools"))
 import bpe  # noqa: E402
+import disc  # noqa: E402
 import gfx  # noqa: E402
 
 FONTS, OUT = ROOT / "fonts", ROOT / "graphics/en"
-DATA = ROOT / "work/disc1/tree/DATA"
 W, H = 320, 240
 BIG = 4  # lettering is drawn this much larger, then shrunk
 CARDS = ["The Rigolz Demons", "Death Dragon\nMasamitsu", "The Guiner Awakens", "Mobile Unit, Move Out!", "Juri's Revival",
-         "The Ground Force's\nArmored Troopers", "Hidden Power", "Yata's Challenge", "Secret of the\nP-Weapons"]
+         "The Ground Force's\nArmored Troopers", "Hidden Power", "Yata's Challenge", "Secret of the\nP-Weapons",
+         "The Fall of an\nAir Base!", "Fierce\nAirport Battle!", "The Shadow of Segawa", "Mizuha Appears",
+         "The Old Capital Burns", "Chemical Plant\nExplosion", "Into the Rigolz Base", "Battle in the Caverns",
+         "Battlefield of Betrayal"]
+UNTITLED = range(18, 27)  # "title undecided": the game's own placeholders
+BOLD, TITLE = "LiberationSans-Bold.ttf", "AbrilFatface-Regular.ttf"
 
 
 def font(name: str, size: float) -> ImageFont.FreeTypeFont:
@@ -28,7 +35,7 @@ def font(name: str, size: float) -> ImageFont.FreeTypeFont:
 
 
 def original(archive: str, entry: int) -> Image.Image:
-    data = dict(gfx.archive(DATA / f"{archive}.BPE"))[entry]
+    data = dict(gfx.archive(disc.tree(1) / f"{archive}.BPE"))[entry]
     return gfx.images(bpe.decompress(data) if bpe.is_block(data) else data)[0].convert("RGB")
 
 
@@ -71,23 +78,42 @@ def fitted(name: str, size: float, lines: list[str], most: float) -> ImageFont.F
     return font(name, size)
 
 
-def card(n: int) -> Image.Image:
-    im, lines = Image.new("RGB", (W, H)), CARDS[n].split("\n")
-    head = f"Chapter {n + 1}"
-    face = font("LiberationSans-Bold.ttf", 25)
-    m = mask(head, face, W / 2, 81)
-    half = face.getlength(head) / 2 / BIG + 2
-    ImageDraw.Draw(m).rectangle([round((W / 2 - half) * BIG), 85 * BIG, round((W / 2 + half) * BIG), 86 * BIG - 1], fill=255)
-    face = fitted("AbrilFatface-Regular.ttf", 35 if len(lines) == 1 else 32, lines, 286)
-    for k, line in enumerate(lines):
-        m = ImageChops.lighter(m, mask(line, face, W / 2, (148 if len(lines) == 1 else 132) + 34 * k))
-    text = small(m)
+def lettering(m: Image.Image) -> Image.Image:
+    """White letters with the cards' dark blue shadow, on black."""
+    im, text = Image.new("RGB", (W, H)), small(m)
     im.paste((24, 24, 41), mask=ImageChops.offset(text, 1, 2))
     im.paste((255, 255, 255), mask=text)
     return im
 
 
-def logo(chapter: bool) -> Image.Image:
+def card(n: int) -> Image.Image:
+    lines = CARDS[n].split("\n")
+    head = f"Chapter {n + 1}"
+    face = font(BOLD, 25)
+    m = mask(head, face, W / 2, 81)
+    half = face.getlength(head) / 2 / BIG + 2
+    ImageDraw.Draw(m).rectangle([round((W / 2 - half) * BIG), 85 * BIG, round((W / 2 + half) * BIG), 86 * BIG - 1], fill=255)
+    face = fitted(TITLE, 35 if len(lines) == 1 else 32, lines, 286)
+    for k, line in enumerate(lines):
+        m = ImageChops.lighter(m, mask(line, face, W / 2, (148 if len(lines) == 1 else 132) + 34 * k))
+    return lettering(m)
+
+
+def untitled() -> Image.Image:
+    face = font(TITLE, 33)
+    m = mask("Title Undecided", face, 154, 121)
+    half = face.getlength("Title Undecided") / 2 / BIG
+    ImageDraw.Draw(m).rectangle([round((154 - half) * BIG), 127 * BIG, round((154 + half) * BIG), 129 * BIG - 1], fill=255)
+    return lettering(m)
+
+
+def preparation(right: bool) -> Image.Image:
+    """作戦準備 stands on rows 42-78, from 21 to 169 or from 146 to 294: the English in the same place."""
+    face, x = fitted(TITLE, 30, ["Preparation"], 148), 220 if right else 95
+    return lettering(ImageChops.lighter(mask("Mission", face, x, 57), mask("Preparation", face, x, 82)))
+
+
+def logo(line: str, colours: list[tuple[float, tuple[int, int, int]]], edge_of_line: tuple[int, int, int]) -> Image.Image:
     im = Image.new("RGB", (W, H))
     face = font("RussoOne-Regular.ttf", 47)
     m = mask("BACK GUINER", face, 157, 84, slant=0.22, spacing=-1)
@@ -104,15 +130,23 @@ def logo(chapter: bool) -> Image.Image:
     ImageDraw.Draw(pill).rounded_rectangle([133 * BIG, 94 * BIG, 273 * BIG, 110 * BIG], 8 * BIG, fill=255)
     im.paste((74, 74, 90), mask=ImageChops.offset(small(pill), 0, 1))
     im.paste(gradient([(94, (132, 132, 165)), (100, (198, 198, 222)), (110, (99, 99, 132))]), mask=small(pill))
-    t = small(mask("The Heroes Reborn", font("LiberationSans-Bold.ttf", 13), 203, 106.5, spacing=0.4))
+    t = small(mask("The Heroes Reborn", font(BOLD, 13), 203, 106.5, spacing=0.4))
     im.paste((74, 49, 33), mask=ImageChops.offset(t, 1, 1))
     im.paste(gradient([(96, (255, 198, 33)), (107, (222, 132, 0))]), mask=t)
-    if chapter:
-        # Brighter than the original's red and outlined: the letters are smaller, on red sky and on black
-        big = mask('Awakening Chapter: "Guiner Reincarnation"', font("LiberationSans-Bold.ttf", 14), W / 2, 133, slant=0.12)
-        im.paste((41, 0, 8), mask=small(grow(big, 1.5)))
-        im.paste(gradient([(121, (255, 99, 99)), (127, (255, 189, 189)), (134, (255, 74, 82))]), mask=small(big))
+    if line:
+        # Brighter than the original's and outlined: the letters are smaller, on a coloured sky and on black
+        big = mask(line, font(BOLD, 14), W / 2, 133, slant=0.12)
+        im.paste(edge_of_line, mask=small(grow(big, 1.5)))
+        im.paste(gradient(colours), mask=small(big))
     return im
+
+
+def awakening() -> Image.Image:
+    return logo('Awakening Chapter: "Guiner Reincarnation"', [(121, (255, 99, 99)), (127, (255, 189, 189)), (134, (255, 74, 82))], (41, 0, 8))
+
+
+def soaring() -> Image.Image:
+    return logo('Soaring Chapter: "Battlefield of Betrayal"', [(121, (255, 247, 66)), (127, (255, 255, 189)), (134, (222, 198, 0))], (41, 33, 0))
 
 
 def publisher() -> Image.Image:
@@ -120,7 +154,7 @@ def publisher() -> Image.Image:
 
     Only the strokes are filled, each pixel with the mean of the metal around it and the grain of the plate 33 rows
     below, so the patch has no outline."""
-    im = original("WALL3", 0)
+    im = original("DATA/WALL3", 0)
     x0, y0, x1, y1 = 82, 150, 250, 181
     src, grain = im.load(), im.filter(ImageFilter.GaussianBlur(4)).load()
     strokes = Image.new("L", (W, H))
@@ -143,7 +177,7 @@ def publisher() -> Image.Image:
                         weight += w
                         total = [t + w * c for t, c in zip(total, src[u, v])]
             px[x, y] = tuple(max(0, min(255, round(t / weight + s - g))) for t, s, g in zip(total, src[x, y + 33], grain[x, y + 33]))
-    t = small(mask("Ving Co., Ltd.", font("LiberationSans-Bold.ttf", 23), 166, 173, spacing=0.6))
+    t = small(mask("Ving Co., Ltd.", font(BOLD, 23), 166, 173, spacing=0.6))
     out.paste((20, 24, 30), mask=ImageChops.offset(t, 1, 1).point(lambda v: v * 3 // 4))
     shade = Image.new("RGB", (W, 1))
     for x in range(W):
@@ -153,15 +187,56 @@ def publisher() -> Image.Image:
     return out
 
 
+def across(im: Image.Image, box: tuple[int, int, int, int]) -> None:
+    """Fill the box row by row, from the three pixels left of it to the three right of it: for brushed plates."""
+    x0, y0, x1, y1 = box
+    px = np.asarray(im).astype(float)
+    left, right = px[y0:y1, x0 - 3:x0].mean(axis=1), px[y0:y1, x1:x1 + 3].mean(axis=1)
+    k = np.linspace(0, 1, x1 - x0)[None, :, None]
+    px[y0:y1, x0:x1] = left[:, None] * (1 - k) + right[:, None] * k
+    im.paste(Image.fromarray(px.round().astype("uint8")))
+
+
+def upgrades() -> Image.Image:
+    """The upgrade screen with its heading and three labels in English."""
+    im = original("DATA/WALL3", 59)
+    for box in ((52, 60, 128, 86), (43, 167, 129, 195)):  # 機体, 搭乗者
+        across(im, box)
+    # the plates of 機体改造 and 強化項目 are covered by their characters: drawn anew, silver and light green
+    plate = Image.new("L", (W, H))
+    ImageDraw.Draw(plate).rectangle([18, 21, 153, 52], fill=255)
+    im.paste(gradient([(21, (112, 104, 120)), (33, (168, 160, 172)), (44, (222, 212, 216)), (52, (150, 142, 150))]), mask=plate)
+    plate = Image.new("L", (W, H))
+    ImageDraw.Draw(plate).rectangle([183, 49, 297, 75], fill=255)
+    im.paste(gradient([(49, (152, 186, 186)), (62, (206, 214, 222)), (75, (146, 176, 176))]), mask=plate)
+    for text, x, y, size, most, colour in (("Machine Upgrade", 86, 43, 22, 126, None), ("Machine", 87, 80, 22, 96, (0, 16, 24)),
+                                           ("Pilot", 87, 188, 22, 96, (0, 16, 24)), ("Upgrades", 240, 69, 22, 104, (24, 8, 0))):
+        m = small(mask(text, fitted(TITLE, size, [text], most), x, y))
+        im.paste((232, 240, 240), mask=ImageChops.offset(m, 1, 1))
+        im.paste(colour or gradient([(26, (156, 120, 16)), (36, (74, 56, 8)), (42, (0, 0, 0))]), mask=m)
+    return im
+
+
+COMPOSED = {"WALL3_0": publisher, "WALL3_59": upgrades}
+
+
+def drawn() -> dict[str, Image.Image]:
+    images = {f"WALL2_{n}": card(n) for n in range(len(CARDS))} | {f"WALL2_{n}": untitled() for n in UNTITLED}
+    return images | {"WALL2_27": preparation(False), "WALL2_28": preparation(True), "WALL1_89": logo("", [], (0, 0, 0)),
+                     "WALL1_94": awakening(), "WALL1_95": soaring()}
+
+
 def main() -> int:
-    images = {f"WALL2_{n}": card(n) for n in range(9)}
-    images |= {"WALL1_89": logo(False), "WALL1_94": logo(True), "WALL3_0": publisher()}
+    images = drawn()
     OUT.mkdir(parents=True, exist_ok=True)
-    sheet = Image.new("RGB", (4 * W, 3 * H), (60, 60, 60))
-    for k, (name, im) in enumerate(images.items()):
-        if name != "WALL3_0":  # that one holds the disc's own picture: built from the disc, never committed
-            im.save(OUT / f"{name}.png")
-        sheet.paste(im, (k % 4 * W, k // 4 * H))
+    for name, im in images.items():
+        im.save(OUT / f"{name}.png")
+    images |= {name: draw() for name, draw in COMPOSED.items()}
+    shown = {k: v for k, v in images.items() if k not in {f"WALL2_{n}" for n in UNTITLED[1:]}}
+    sheet = Image.new("RGB", (6 * (W + 4), (len(shown) + 5) // 6 * (H + 4)), (90, 0, 90))
+    for k, im in enumerate(shown.values()):
+        sheet.paste(im, (k % 6 * (W + 4), k // 6 * (H + 4)))
+    (ROOT / "work/gfx").mkdir(parents=True, exist_ok=True)
     sheet.save(ROOT / "work/gfx/en_sheet.png")
     print(f"{len(images)} images, work/gfx/en_sheet.png")
     return 0

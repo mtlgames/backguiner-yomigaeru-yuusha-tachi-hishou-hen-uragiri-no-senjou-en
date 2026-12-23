@@ -208,6 +208,13 @@ that disc 3 shows too are the same as in its repo (`../backguiner-yomigaeru-yuus
 | 氷河・不動斬 | Glacial Slash | | Nel; the weapon list has 96 px | |
 | 飛天・流星弾 | Soaring Meteor | | Nel; the weapon list has 96 px | |
 
+| 対策本部 | Task Force Headquarters | | | Response HQ |
+| 新元素エネルギー | New Element energy | | movies | elemental energy |
+| ヒューマニオン | Humanion | | Morimasa's monster, movie `MOV053`; heard, never written (guess) | |
+| ブリート | Breet | | Kanda's call sign, movie `MOV066`; heard, never written (guess) | |
+| マーベラ１ | Marvella One | | call sign, `MOV066` | |
+| ブルーフィッシュ | Bluefish | | the warship, `MOV066` | |
+
 ## Staff names the game itself spells in English (opening movie `MOV001`; use for the ending credits)
 Ryozo Sugawara, Hisashi Hirai, Ken Otsuka, Takumi Jizomoto, Yuichi Masuda, Hideyuki Tanaka, Noriko Takahashi,
 Takashi Furukawa (Studio F), Kenichi Nohira (Studio F), Takao Kishida, Ving Kid's, Kenichi Hirasawa, Takashi Noto.

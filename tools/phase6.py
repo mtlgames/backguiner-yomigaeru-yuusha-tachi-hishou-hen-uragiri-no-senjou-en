@@ -1,10 +1,11 @@
 """Phase 6 check: the whole script passes batches.py lint, every story chapter has a current verdict, the redraws exist.
 
-    python -X utf8 tools/phase6.py      exit 0 only if all three hold; short or fast subtitles are only a warning
+    python -X utf8 tools/phase6.py      exit 0 only if all three hold; fast subtitles are only a warning
 
 The chapters are cut again from script/ and docs/synopsis.md first, so a verdict on older text no longer counts.
 """
 import hashlib
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -13,13 +14,14 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.append(str(ROOT / "tools"))
-import disc  # noqa: E402
+import movies  # noqa: E402
 import movtext  # noqa: E402
 import redraw  # noqa: E402
 from skill import SKILL  # noqa: E402
 
 STORY = "work/qa/story"
-GRAPHICS = ([f"graphics/en/WALL2_{n}.png" for n in range(9)] + ["graphics/en/WALL1_89.png", "graphics/en/WALL1_94.png", "movies/credits.tsv"])
+SURVEY = ROOT / "docs/re/graphics.md"
+WORDLESS = {f"MOV{n:03d}" for n in (33, 34, 36, 43, 46, 55, 56, 57, 65, 72, 73)} | {"BTL"}  # cries, silence, songs (D16), battle animations
 
 
 def run(*args: str) -> bool:
@@ -35,46 +37,55 @@ def stale() -> list[str]:
             if known.get(p.name) != hashlib.sha1(p.read_bytes()).hexdigest()]
 
 
-def cards() -> list[str]:
-    """Movie cards whose drawn lettering is missing or older than movies/cards.tsv (cards() checks the frame numbers)."""
-    bad = []
-    for r in movtext.cards():
-        path = movtext.OUT / f"{r['id'].replace(':', '_')}.png"
-        if not path.exists() or Image.open(path).tobytes() != movtext.mask(r)[0].tobytes():
-            bad.append(f"{r['id']} (run tools/movtext.py)")
+def survey() -> list[str]:
+    """Rows of the graphics survey that name neither a redraw nor the reason to keep the Japanese (last column)."""
+    rows = [r for r in SURVEY.read_text(encoding="utf-8").splitlines() if re.match(r"\| G\d", r)]
+    return [r.split("|")[1].strip() for r in rows if not re.search(r"\| (drawn|composed|kept): [^|]+\|$", r)] if rows else ["survey"]
+
+
+def pictures() -> list[str]:
+    """Redraws that are missing, older than tools/redraw.py or no different from the disc's picture."""
+    bad = [name for name, im in redraw.drawn().items()
+           if not (p := redraw.OUT / f"{name}.png").exists() or Image.open(p).tobytes() != im.tobytes()]
+    for name, draw in redraw.COMPOSED.items():
+        archive, _, entry = name.rpartition("_")
+        if draw().tobytes() == redraw.original("DATA/" + archive, int(entry)).tobytes():
+            bad.append(name)
     return bad
 
 
-def publisher() -> list[str]:
-    """The publisher card (G12) is composed on the player's disc, so it has no file: draw it."""
-    disc.tree(1)
-    before, after = redraw.original("WALL3", 0), redraw.publisher()
-    return [] if before.size == after.size and before.tobytes() != after.tobytes() else ["publisher card"]
+def cards() -> list[str]:
+    """Movie cards whose drawn lettering is missing or older than movies/cards.tsv (cards() checks the frame numbers)."""
+    return [r["id"] for r in movtext.cards() if not movtext.path(r).exists() or not movtext.path(r, "_jp").exists()
+            or Image.open(movtext.path(r)).tobytes() != movtext.picture(r).tobytes()]
 
 
-def quick() -> list[str]:
-    """Subtitles under 1 s on the screen or over 17 characters a second."""
-    out = []
+def speech() -> tuple[list[str], list[str]]:
+    """(movies with words but no subtitle, subtitles out of order or under 1 s; subtitles over 17 characters a second)."""
+    bad, quick, last = [], [], {}
     for r in movtext.table("subs.tsv"):
-        seconds = round(float(r["end"]) - float(r["start"]), 1)
-        speed = len(r["en"].replace("[n]", " ")) / seconds
-        if seconds < 1 or speed > 17:
-            out.append(f"{r['id']} {seconds} s {speed:.1f}/s")
-    return out
+        name, start, end = movtext.movie(r), float(r["start"]), float(r["end"])
+        if start < last.get(name, 0) or round(end - start, 1) < 1:
+            bad.append(r["id"])
+        if len(r["en"].replace("[n]", " ")) / (end - start) > 17:
+            quick.append(r["id"])
+        last[name] = end
+    return bad + sorted(set(movies.sources()) - WORDLESS - set(last)), quick
 
 
 def main() -> int:
-    missing = [p for p in GRAPHICS if not (ROOT / p).exists()] + cards() + publisher()
-    if fast := quick():
-        print(f"warning: {len(fast)} subtitles are short or fast: {', '.join(fast)}")
+    silent, quick = speech()
+    if quick:
+        print(f"warning: {len(quick)} subtitles are fast: {', '.join(quick)}")
     ok = run("tools/batches.py", "lint") & run("tools/batches.py", "chapters")
-    old = stale()
     ok &= run(str(Path(SKILL) / "scripts/qa_gate.py"), "check", f"{STORY}/manifest.tsv", f"{STORY}/verdicts")
-    for what, names in (("graphics missing", missing), ("chapters changed since their verdict", old)):
+    for what, names in (("survey rows without a redraw", survey()), ("graphics missing or old", pictures() + cards()),
+                        ("subtitles missing or out of order", silent), ("chapters changed since their verdict", stale())):
         if names:
+            ok = False
             print(f"{what}: {', '.join(names)}")
-    print("phase 6 ok" if ok and not missing and not old else "phase 6 NOT ok")
-    return 0 if ok and not missing and not old else 1
+    print("phase 6 ok" if ok else "phase 6 NOT ok")
+    return 0 if ok else 1
 
 
 if __name__ == "__main__":
