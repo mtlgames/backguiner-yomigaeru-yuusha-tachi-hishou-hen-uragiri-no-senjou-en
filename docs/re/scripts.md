@@ -46,5 +46,11 @@ File indexes (the game's number is one higher). Characters of text without speak
 | 119, 120 | developers' menus: players never see them | half |
 
 **About 28,000 of the 67,500 characters are new**; the rest is the prequel's text to the byte, so its finished
-translation can be taken over by matching strings (phase 6). The same holds for 412 of the 553 Japanese strings in the EXE,
-and for the names in `STATUS.BPE` except 17 units, 1 pilot and 62 weapons.
+translation can be taken over by matching strings (phase 6). Rows of `script/` whose Japanese the prequel has with English
+(2026-12-23): scripts 1,697 of 2,684, EXE 464 of 600, names 238 of 320, speakers 33 of 44. For 27 of them the prequel
+has more than one English version, so those need a choice by place.
+
+## Rebuilding
+`tak.build(data, {offset: new string})` - verified (`tests/test_extract.py`): with the original strings it gives the
+original bytes, and with every string grown all entry points and branches (the flag menus' too) still land on the same
+instructions. A script may grow up to the buffer size (0x5000 today, `archives.md`).

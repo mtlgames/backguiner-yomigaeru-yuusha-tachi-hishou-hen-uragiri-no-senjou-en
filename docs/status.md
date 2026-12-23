@@ -2,8 +2,8 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 4. Extract is next (phase 3, identity build, passed 2026-12-23: `python -X utf8 tools/check.py test_identity
-  test_identity_discs`). `build.py` builds both discs; its `edits()` is still empty, so they equal the dumps.
+- **Phase:** 5. Engine spike and marker build is next (phase 4, extract, passed 2026-12-23: `python -X utf8 tools/check.py
+  test_extract`). `build.py` builds both discs; its `edits()` is still empty, so they equal the dumps.
 - **Done:** phase 0 (setup). Phase 1: same engine as the prequel; archives, compression, scripts, text codes, fonts, name
   tables and EXE strings are documented in `docs/re/` and tested on these discs. Graphics-text survey: G1-G36 in
   `docs/re/graphics.md`. No earlier English patch was found (web search, 2026-12-23). Phase 2: `tools/debug/` reaches every stage,
@@ -11,10 +11,14 @@ Updated at the end of every session. Keep it to what the next session needs; his
   saves (`docs/re/debug.md`). Its check, `tools/debug/regen.py`: 234 scenes, 9 edited saves, 5,532 strings, 6-30 minutes.
   Phase 3: all archives, 1,216 compressed blocks and both discs repack byte for byte, and files may grow and move: all 234
   scenes pass on discs where nearly every file had moved (`docs/re/archives.md`).
-- **Worth knowing:** about 58 % of the script text is the prequel's to the byte, and so are 412 of 553 EXE strings: take the
-  English over by matching strings in phase 6. About 28,000 characters are new (`docs/re/scripts.md`).
-- **Next:** phase 4. Port the prequel's `tools/extract.py`, `tools/gametext.py` and `tests/test_extract.py` (its commit bd268c9 is phase
-  4 alone): all text to `script/`, with a roundtrip and a coverage test. `tools/tak.py` here already has the new text ops.
+  Phase 4: all text is in `script/` (3,648 rows, 72,330 characters, `docs/script-format.md`), in the prequel's format; it encodes
+  back to the original bytes, and scripts rebuild at any length (`tak.build`). The viewer takes its EXE strings from the extractor.
+- **Worth knowing:** 2,432 of the 3,648 rows have the same Japanese as a translated row of the prequel: take the English over by
+  matching the `jp` column in phase 6. About 28,000 characters are new (`docs/re/scripts.md`).
+- **Next:** phase 5. Port the prequel's English engine (its commit cf86e7a is phase 5 alone; use its HEAD for the later fixes):
+  `tools/asm/`, `tools/engine.py`, `font.py`, `insert.py`, `marker.py`, `fit.py`, `tools/debug/boxlog.py`, `docs/boxes.tsv`, and the engine codes
+  of its `gametext.py`. Addresses: `tools/portmap.py`. New here: `$[` / `$]` cells, the half-cell space, the 6879-glyph font, the
+  upgrade menu (ops 5F, 60) and the replay and new-game menus. The build must also add the name of `extract.MISSED_NAMES`.
 - **Limits of the debug tool:** the prequel's story scenes and movies play from disc 3 only, so their text is seen in the string viewer
   and not in place. Character introductions 4, 13, 14, 16 and 17 are empty in the game. The disc change after stage 13 was not
   played through: one emulator run holds one disc.

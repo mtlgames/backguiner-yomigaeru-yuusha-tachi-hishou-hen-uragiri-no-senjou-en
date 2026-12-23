@@ -18,6 +18,6 @@ Addresses are for the dump in `rom.sha1` unless a note says otherwise.
 | `graphics.md` | image formats and the graphics-text survey (G1-G36) | verified; survey limits listed there |
 | `debug.md` | the debug tool (scenes, string viewer, save editor), game flow, addresses, saves | verified by `tools/debug/regen.py` |
 
-Tools: `tools/disc.py` (unpack discs), `tools/bpe.py`, `tools/tak.py`, `tools/gfx.py`, `tools/movies.py`, `tools/moviesheets.py`,
+Tools: `tools/disc.py` (unpack discs), `tools/extract.py` and `tools/gametext.py` (text to `script/`, `docs/script-format.md`), `tools/bpe.py`, `tools/tak.py`, `tools/gfx.py`, `tools/movies.py`, `tools/moviesheets.py`,
 `tools/exedis.py` (annotated listing), `tools/exerefs.py` (who refers to an EXE address), `tools/portmap.py` (prequel address ->
 this game's), `tools/debug/charlog.lua` + `readlog.py` (log drawn text).
