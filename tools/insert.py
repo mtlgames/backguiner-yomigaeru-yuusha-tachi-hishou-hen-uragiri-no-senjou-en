@@ -18,11 +18,13 @@ TITLE_HEAD, TITLE_ENDS = "exe:0126C0", ("exe:0126E0", "exe:0126EC")
 # with an op 52 that erases it; the others are under the figures of the character introductions (TALK 46).
 NAME_WINDOWS = {(220, 100, 84, 12): (192, 100, 112, 12), (16, 204, 84, 12): (16, 204, 112, 12),
                 (224, 204, 84, 12): (192, 204, 112, 12), (120, 204, 84, 12): (104, 204, 112, 12)}
+LIST_WINDOWS = {(96, 64, 120, 128): (72, 64, 176, 128)}  # op 1B too: the list of posters and its question
 MAPS = range(101, 110)  # scripts of the floors the player walks through
 # Elsewhere, windows with a place name over 192 pixels: script -> op 1A. None has a portrait at the top right, which the wide one
 # covers. 241C, 3718 and 38E8 have short names, but nothing erases the wide window before them (241C: the one of the map the player
-# just walked, 108): a narrow one would leave its end. These are the prequel's scripts; tools/fit.py names any other.
-LONG_PLACES = {30: (0x113E, 0x17C1), 31: (0x255,), 59: (0x20F5, 0x2207, 0x241C, 0x24F4, 0x2E24, 0x368A, 0x3718, 0x38E8)}
+# just walked, 108): a narrow one would leave its end. An op 52 stands after those of 34 to 36. tools/fit.py names any other.
+LONG_PLACES = {30: (0x113E, 0x17C1), 31: (0x255,), 34: (0x245, 0xD70), 35: (0x2499, 0x2BFE), 36: (0x128E, 0x1549),
+               59: (0x20F5, 0x2207, 0x241C, 0x24F4, 0x2E24, 0x368A, 0x3718, 0x38E8)}
 NAME_BYTES = extract.NAME - 1
 WEAPONS, WEAPON_BYTES = 2, 8  # the unit menu (8003E220) puts four names with their colours into one %s of 0x50 bytes
 
@@ -55,7 +57,9 @@ def titles(texts: dict[str, str]) -> list[str]:
             form = form.replace(b"%s", value, 1)
         return form
 
-    found = {fill(raw(end), fill(raw(TITLE_HEAD), raw(part), digits), digits) for end in TITLE_ENDS for part in TITLE_PARTS.values()}
+    # the first part, the prequel, has nine chapters: one digit
+    found = {fill(raw(end), fill(raw(TITLE_HEAD), raw(part), digits), digits[:2] if n == 0 else digits)
+             for end in TITLE_ENDS for n, part in enumerate(TITLE_PARTS.values())}
     return [f"save title of {len(t)} bytes, at most {TITLE_BYTES}: {t.decode('cp932')}" for t in sorted(found) if len(t) > TITLE_BYTES]
 
 
@@ -65,7 +69,7 @@ def wider(script: bytes, number: int) -> bytes:
     Op 1B opens a name's window: 112 pixels instead of 84, for "Superintendent Suda". Op 52 erases one, frame included.
     Op 1A opens a preset: on the maps the building and the room share a line, in preset 2 (engine.asm); so do long places."""
     swaps = [(0x1A, (6,), (2,))]
-    for old, new in NAME_WINDOWS.items():
+    for old, new in (NAME_WINDOWS | LIST_WINDOWS).items():
         swaps += [(0x1B, old, new), (0x52, framed(old), framed(new))]
     out = bytearray(script)
     for ins in tak.parse(script)[2]:

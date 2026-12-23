@@ -71,7 +71,9 @@ Sizes are constants in the code. Changed so that full words and names fit; the f
 | speaker's name (`plate_width`) | w 96 | 96, or the name's width rounded up to 4 if that is more (at most 116) |
 | unit menu (80035C3C) | x 32 or 264, w 24 | x 32 or 240, w 48 |
 | system menu (8003604C) | w 60 | 72 |
-| new game, first two choices (800326D0) | w 96 | 136 |
+| new game (800326C8, 8003276C) | x 64, w 96 and x 112, w 180 | both x 56, w 208, as on disc 3 |
+| save list, the three slots (8002E92C) | w 152 | 156 |
+| list of posters, op 1B in `TALK` 61 (`insert.LIST_WINDOWS`) | x 96, w 120 | x 72, w 176 |
 | options (80032C4C, 80032C54) | x 124, w 72 | x 112, w 96 |
 | page number of the save list | x 88, w 48 | x 80, w 56 |
 | save list, chapter title (8002EA50) | after 第10話 | at 20, after `10.` |

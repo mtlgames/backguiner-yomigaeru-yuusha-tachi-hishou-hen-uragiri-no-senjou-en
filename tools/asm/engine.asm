@@ -52,12 +52,20 @@ store_image equ 0x8004DBD0
     li    a0, 96                ; unit list: x of the pilots' names, in the head and in the rows
 .org 0x8003D96C
     li    a0, 96
+.org 0x8002E92C                 ; save list: width of the three slots (was 152)
+    li    a2, 156
 .org 0x8002EA50                 ; save list: x of the chapter's title, after "10."
     li    a1, 20
 .org 0x8003C73C                 ; weapon: x of the shots left, after "Uses" or "Ammo"
     li    a1, 212
-.org 0x800326D0                 ; new game, the first two choices: width (was 96)
-    li    a2, 136
+.org 0x800326C8                 ; new game: x and width of its two windows (were 64, 96 and 112, 180)
+    li    a0, 56
+.org 0x800326D0
+    li    a2, 208
+.org 0x8003276C
+    li    a0, 56
+.org 0x80032774
+    li    a2, 208
 .org 0x80032C4C                 ; options: x and width of the list (were 124, 72)
     li    a0, 112
 .org 0x80032C54
