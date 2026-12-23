@@ -11,7 +11,14 @@ details are in that repo's file of the same name. `tools/portmap.py` finds where
   80013048) says DISC 3 holds a digest of the prequel, without its movies. Script 42 opens `EV_ACT1\*.BPE`, files that are
   on neither disc: guess, they are on disc 3. On our discs the new-game option 覚醒編ダイジェスト版から始める can only ask for it.
 - `tools/disc.py` unpacks both to `work/disc<N>/tree`.
-- No padding file here (the prequel's disc 1 had 33 MB): whether files can grow is phase 3's matter.
+- `disc.pack()` runs `mkpsxiso` on the unpacked tree; with no edits both images equal the dumps (`tests/test_identity_discs.py`).
+- **Files may grow and move.** The EXE opens every file by name. On test discs with the EXE file 0x8000 bytes longer (zeros
+  after its end, header unchanged) and `TALK.BPE` 0x3F800 longer, every script had a new offset and every file but `DISK.ID`
+  and the EXE a new sector. All 234 debug scenes (movies, attacks and voices included) passed on them, and 222 proof shots
+  equalled the original's to the pixel; of the other 12 the three that differed most were looked at: the same scene at
+  another moment of an animation or fade (2026-12-23).
+- Room: disc 1 has 313,786 sectors, disc 2 300,092; a 74-minute CD holds 333,000. So about 39 MB on disc 1.
+- Voice clips: 800232E8 looks up `\CV\CV%3.3d.XA` once and keeps the first sector in a table at 8006F430 (u32 per number).
 
 | File | Holds |
 |---|---|
@@ -20,7 +27,7 @@ details are in that repo's file of the same name. `tools/portmap.py` finds where
 | `PARTS.BPE` | 0: 8x8 font, 1: 12x12 font, 2: 12x12 symbols, 3: small sprites |
 | `BG`, `WALL0-3`, `WALL5`, `FACE`, `SPR0-4`, `EFF0-2`, `PILOT`, `MAP`, `ADV` (`.BPE`) | images (`graphics.md`); `WALL5` is new |
 | `BGM.PAC`, `SE0-2.PAC` | sequences and sounds, uncompressed entries |
-| `CV/*.XA` | voice clips: `CV001`-`CV029` (odd numbers), `CV031` (82 MB; guess: voices of the digest or the event scenes) |
+| `CV/*.XA` | voice clips: `CV001`-`CV029` (odd numbers), `CV031` (82 MB) is opened by story scenes on disc 2 (`s36_20`, `adv14`), `CV001` by battle scenes (`chant`) |
 | `AMOV.BIN`, `BTL.BIN` | tables, no text |
 
 No other file has text: every entry of `DATA/` was unpacked and searched for kana runs; the only hits outside `TALK` and
@@ -28,8 +35,9 @@ No other file has text: every entry of `DATA/` was unpacked and searched for kan
 
 ## Archive and compression - verified
 As in the prequel: `u32 count, u32 file size, count * (u32 offset, u32 size)`; `FACE.BPE` with an id in front; `WALL1`
-entries 0-58 are archives themselves. `BPEver@` byte-pair blocks: all blocks expand to the size in their header, and
-`bpe.compress()` gives back every one byte for byte (run over all archives, 2026-12-23; the test comes with phase 3).
+entries 0-58 are archives themselves. `BPEver@` byte-pair blocks: all 1,216 expand to the size in their header, and
+`bpe.compress()` gives back every one byte for byte. `bpe.pack()` rebuilds all 25 archives byte for byte (entries aligned to
+0x800 or 4; not the archives inside `WALL1`). Both: `tests/test_identity.py`.
 `TALK.BPE` has 127 entries, the most its table read can hold.
 
 ## Memory - verified by reading the code

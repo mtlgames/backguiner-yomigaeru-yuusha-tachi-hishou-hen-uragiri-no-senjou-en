@@ -2,17 +2,19 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 3. Identity build is next (phase 2, debug tool, passed 2026-12-23: `python -X utf8 tools/debug/regen.py`: 234
-  scenes, 9 edited saves, 5,532 strings; 6 minutes on a free machine, up to 30 on a busy one). No build yet.
+- **Phase:** 4. Extract is next (phase 3, identity build, passed 2026-12-23: `python -X utf8 tools/check.py test_identity
+  test_identity_discs`). `build.py` builds both discs; its `edits()` is still empty, so they equal the dumps.
 - **Done:** phase 0 (setup). Phase 1: same engine as the prequel; archives, compression, scripts, text codes, fonts, name
   tables and EXE strings are documented in `docs/re/` and tested on these discs. Graphics-text survey: G1-G36 in
   `docs/re/graphics.md`. No earlier English patch was found (web search, 2026-12-23). Phase 2: `tools/debug/` reaches every stage,
   menu, battle screen, story scene and movie of both discs from a cold boot, shows any string in the game's own windows and edits
-  saves (`docs/re/debug.md`).
+  saves (`docs/re/debug.md`). Its check, `tools/debug/regen.py`: 234 scenes, 9 edited saves, 5,532 strings, 6-30 minutes.
+  Phase 3: all archives, 1,216 compressed blocks and both discs repack byte for byte, and files may grow and move: all 234
+  scenes pass on discs where nearly every file had moved (`docs/re/archives.md`).
 - **Worth knowing:** about 58 % of the script text is the prequel's to the byte, and so are 412 of 553 EXE strings: take the
   English over by matching strings in phase 6. About 28,000 characters are new (`docs/re/scripts.md`).
-- **Next:** phase 3. Port the prequel's `build.py` and its `tests/test_identity.py` and `test_identity_discs.py`: both discs, unpacked
-  and packed again with no edits, must be byte-identical.
+- **Next:** phase 4. Port the prequel's `tools/extract.py`, `tools/gametext.py` and `tests/test_extract.py` (its commit bd268c9 is phase
+  4 alone): all text to `script/`, with a roundtrip and a coverage test. `tools/tak.py` here already has the new text ops.
 - **Limits of the debug tool:** the prequel's story scenes and movies play from disc 3 only, so their text is seen in the string viewer
   and not in place. Character introductions 4, 13, 14, 16 and 17 are empty in the game. The disc change after stage 13 was not
   played through: one emulator run holds one disc.

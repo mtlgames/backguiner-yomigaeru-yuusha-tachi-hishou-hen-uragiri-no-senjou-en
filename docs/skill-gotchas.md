@@ -15,3 +15,4 @@ One line each: the skill file it belongs in, then the fact.
 - `scripts/scene_states.py`: "blank final frame" on a movie scene can mean that the movie ended before the shot; shorten the hold.
 - `references/emulator-qa.md` §Debug tool: a viewer that proves its shots by the window frame's colour rejects screens with frameless windows; look at the rejected shots before changing the test.
 - `references/emulator-qa.md` §Debug tool: don't edit the warp or scene files while a regen runs. Every emulator reads them at its own start, so one run mixes two versions.
+- `references/pipeline.md` §Identity build: right after the identity test, build a disc with every file moved (pad the EXE file and the first archive) and run the phase-2 scene list on it: 234 scenes and a pixel compare with the original's proof shots settled "may files grow and move?" in under 10 minutes.
