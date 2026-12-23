@@ -52,10 +52,10 @@ entries 0-58 are archives themselves. `BPEver@` byte-pair blocks: all 1,216 expa
 | 12x12 font | 1 | 0x1E3B0 | 8006CE1C |
 | symbols | 1 | 0x69C | 8006CD34 |
 
-- **The largest script is 0x46FB bytes, so English will not fit 0x5000.** Unlike the prequel, chunk 0 is nearly full
-  (0x3EF70 used). Chunk 2 uses only 0x16B40, which leaves 0x294C0 bytes: a candidate for larger script buffers, to be
-  trap-filled first. About 0x29000 bytes of heap above the block are unused as well (candidate, as in the prequel,
-  where the text engine lives there).
+- The largest script is 0x46FB bytes. The build gives each script buffer 0x5800 bytes, which fills chunk 0 (0x3EF70 used on the
+  originals) nearly to its end, and puts the text engine into the 0x29000 bytes of heap that the 0x140000 block leaves:
+  `engine.md` §Memory, with the proof.
+- Chunk 2 has only 0x16B40 bytes allotted but is not free: op 5E (80020D00) unpacks picture archives into it.
 
-## Free space in the EXE - candidates, not proven
-Zero runs: 8006AD3D (0x106B bytes), 8006C138 (0x420). They lie among data tables. New RAM (above) is the better route.
+## Free space in the EXE - not needed
+Zero runs: 8006AD3D (0x106B bytes), 8006C138 (0x420). They lie among data tables; new RAM (above) is the better route.

@@ -51,19 +51,19 @@ BOXES = [
     (0x800126B4, "card_title"), (0x80012704, "card"), (0x80012A20, "save_head"), (0x80012A2C, "save_prompt"),
     (0x80012A90, "save_head"), (0x80012AAC, "save_free"), (0x80012ABC, "save_page"), (0x80012AD4, "save_slot"),
     (0x80012B3C, "save_chapter"), (0x80012B48, "save_slot"), (0x80012B80, "card"), (0x80012F24, "newgame_menu"),
-    (0x80012F6C, "newgame_help"), (0x800130C8, "title_head"), (0x800130D4, "option_menu"), (0x800130FC, "title_menu"),
+    (0x80012F4C, "newgame_digest"), (0x80012F6C, "newgame_help"), (0x800130C8, "title_head"), (0x800130D4, "option_menu"), (0x800130FC, "title_menu"),
     (0x8001312C, "push_start"), (0x80013150, "replay_page"), (0x80013160, "replay_head"), (0x800131B0, "replay_list"),
     (0x80013CD0, "stage_end"), (0x80013D74, "turn_over"), (0x80013D8C, "unit_menu"), (0x80013DAC, "wait_prompt"),
     (0x80013DEC, "system_help"), (0x80013FE8, "config_menu"), (0x80014034, "system_menu"), (0x80014078, "ai_prompt"),
     (0x800140B8, "turn_prompt"), (0x80014160, "map_pop"), (0x800141C8, "weapon_power"), (0x800141D4, "weapon_effect"),
     (0x800141EC, "weapon_power"), (0x80014208, "weapon_range"), (0x80014214, "weapon_kind"), (0x8001426C, "pilot_stats"),
-    (0x800142C4, "pilot_record"), (0x800142DC, "level"), (0x800142EC, "gauge_hp"), (0x800142F8, "gauge"),
+    (0x800142AC, "pilot_skills"), (0x800142C4, "pilot_record"), (0x800142DC, "level"), (0x800142EC, "gauge_hp"), (0x800142F8, "gauge"),
     (0x80014318, "status_head"), (0x80014330, "unit_stats"), (0x80014364, "unit_name"), (0x80014370, "level_line"),
     (0x80014380, "list_page"), (0x80014390, "unit_help"), (0x80014400, "unit_cost"), (0x8001440C, "unit_help"),
     (0x800144D0, "action_menu"), (0x80014514, "equip_head"), (0x8001452C, "equip_note"), (0x80014558, "equip_prompt"),
     (0x80014574, "equip_choice"), (0x80014584, "equip_prompt"), (0x800145A0, "equip_choice"), (0x800145B0, "exp_gain"),
-    (0x800145C8, "battle_pop"), (0x80014608, "battle_gauge"), (0x80014664, "battle_text"), (0x800146D0, "chant"),
-    (0x800148BC, "forecast_one"), (0x8001491C, "forecast_all"), (0x80014948, "forecast_sum"), (0x8006C8E4, "disc"),
+    (0x800145C8, "battle_pop"), (0x800145E4, "saved_pop"), (0x800145F0, "battle_pop"), (0x80014608, "battle_gauge"), (0x80014664, "battle_text"), (0x800146D0, "chant"),
+    (0x800148BC, "forecast_one"), (0x80014908, "forecast_bombs"), (0x8001491C, "forecast_all"), (0x80014948, "forecast_sum"), (0x8006C8E4, "disc"),
     (0x8006C928, "shout"), (0x8006C9AC, "card_title"), (0x8006CA0C, "save_head"), (0x8006CA58, "replay_list"),
     (0x8006CAF0, "map_pop"), (0x8006CB04, "weapon_range"), (0x8006CB1C, "weapon_cost"), (0x8006CB28, "weapon_count"),
     (0x8006CB58, "action_menu"), (0x8006CB68, "attack_line"),
@@ -101,8 +101,10 @@ def archive(name: str) -> list[bytes]:
 # ---- TALK.BPE ----
 # Lines whose name plate the original forgot to change: the portrait and the words are this speaker's, the plate still has
 # the one before (the prequel's D28; the same script is on these discs). The build has to add the missing op 59.
-MISSED_NAMES = {(54, 0x14C3): "草加 雫"}
+MISSED_NAMES = {(54, 0x14CB): "草加 雫"}
 CHOICES = {0x1F: "choice", 0x4B: "choice", 0x5F: "choice", 0x60: "upgrade"}
+# Windows of op 1B by width and height: names under portraits, the upgrade screen's headings, notes and count, a list of posters
+WINDOWS = {(84, 12): "name", (128, 20): "upgrade_head", (104, 16): "upgrade_note", (120, 20): "upgrade_count", (120, 128): "poster"}
 
 
 def talk_rows(number: int, data: bytes) -> tuple[list[Row], list[str]]:
@@ -115,14 +117,14 @@ def talk_rows(number: int, data: bytes) -> tuple[list[Row], list[str]]:
         elif ins.op == 0x1A:
             speaker, window = "", f"win{ins.args[0][1]}"
         elif ins.op == 0x1B:
-            speaker, window = "", "free"
+            speaker, window = "", WINDOWS.get(tuple(value for _kind, value in ins.args[2:4]), "free")
         elif ins.op == 0x59:
             speaker = gametext.decode(ins.args[-1][1][:-1])
             speakers.append(speaker)
         elif ins.op in tak.TEXT_OPS:
             speaker = MISSED_NAMES.get((number, ins.off), speaker)
             if ins.op in CHOICES:
-                box = "unit_choice" if before == 0x1B else CHOICES[ins.op]
+                box = "poster_choice" if window == "poster" else "unit_choice" if before == 0x1B else CHOICES[ins.op]
             elif before == 0x05:  # calls an entry that opens the window and prints the building ("place")
                 box = "caption"
             elif window == "win6" and 101 <= number <= 109:

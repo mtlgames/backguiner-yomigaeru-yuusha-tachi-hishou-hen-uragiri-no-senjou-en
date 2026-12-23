@@ -152,6 +152,15 @@ S.config_window = on(S.config, down(3), "exe:013E3C")
 S.config_level = on(S.config, down(4), "exe:013E18")
 S.config_quit = on(S.config, down(5), "exe:013DEC")
 S.ai_attack = on(S.system, "60 up;60 up;60 circle", "exe:014078")
+S.wait = on(S.unit_menu, down(3), "exe:013DAC")  -- asked because the unit has not acted yet
+-- The pop-ups over a unit: op 51 (side, unit, kind) shows the refills, a unit of kind 46 (P module) beside it is picked up.
+for kind, name in ipairs({ "ammo", "hp", "synchro", "burning" }) do
+  S["pop_" .. name] = { quiet = true, turn = join(op(0x51, 0, 1, kind), { 0 }), hold = 20,
+                        shows = ({ "exe:014160", "exe:01416C", "exe:01417C", "exe:014188" })[kind] }
+end
+S.pop_hp.start = function(G) for _, u in ipairs(G.units(0)) do G.w16(u + 0x22, 100) end end  -- none at full HP
+S.pop_item = on({ quiet = true, turn = join(op(0x27, 0, 0x28, 0x1F, 0x44, 46, 4, 0, 0, 2, 0, 0, 0, 0, 0), { 0 }) },
+                "600 circle;" .. down(3) .. ";60 up;60 circle", "exe:06CAF0", { hold = 20 })
 S.map = on(base, "600 start", nil, after(60))
 S.enemy_turn = on(S.fight, "600 cross;60 up;60 circle", "exe:01491C", { hold = 40 })  -- an attack on several units
 S.enemy_hit = on(S.enemy_turn, "", "exe:0145D8", { hold = 20 })
@@ -170,10 +179,12 @@ local function goal_drawn(no)  -- the stage's script wrote text after the last k
   end }
 end
 S.objectives = on(base, "600 cross;" .. down(1), nil, goal_drawn(10))
-for n = 10, 18 do  -- the same window for every stage, without its battle
+for n = 7, 18 do  -- the same window for every stage, without its battle
   S["goal" .. n] = { code = code(op(0x44, 0), op(0x3A, 100, 1), op(0x0E, { 0x85, var = true }, n),
                      op(0x0E, { 0x83, var = true }, 1), op(0x05, n, 0xFA)), ok = goal_drawn(n).ok }
 end
+-- Stage 7 (of the prequel) after its rescue: a string the viewer can't show, as it writes both versions into one window
+S.goal7_child = { code = S.goal7.code, ok = S.goal7.ok, frame = function(G) G.set_flag(398, true) end }
 
 -- Attacks of stage 10's Kinglead on the enemy to the left: weapon list row, then the pointer.
 local AIM = "60 left*12;20 down*6"
@@ -188,6 +199,16 @@ S.level_up = on(S.forecast, "60 circle;120 circle", "exe:0145BC")
 S.destroy = on(S.kill, "600 circle;60 down;60 circle;60 circle;" .. AIM .. ";60 circle;120 circle", "exe:0145BC")
 
 S.forecast_mind = on(S.forecast, "", "exe:0148BC", { swap = { 0x800148D4, 0x800148BC } })
+-- Weapons nobody here carries: 10, Float Bombs, says how many can be let go; 7, Full Repair, saves a destroyed unit
+local function carry(G, weapon)
+  for _, u in ipairs(G.units(0)) do G.w8(G.u32(u) + 0x18, weapon); G.w8(u + 0x1C, 3) end
+end
+S.float_bombs = on(S.forecast, "", "exe:014908", { start = function(G) boost(G); carry(G, 10) end })
+S.saved_unit = on(S.enemy_turn, "", "exe:0145E4", { hold = 20, frame = function(G)
+  if not G.drawn["exe:01491C"] or G.drawn["exe:0145E4"] then return end  -- once the enemy has chosen its targets
+  carry(G, 7)
+  for _, u in ipairs(G.units(0)) do if G.u16(u + 0x22) > 1 and G.u16(u + 0x22) < 0x8000 then G.w16(u + 0x22, 1) end end
+end })
 S.repair = on(S.fight, "600 circle;60 down;60 circle;60 down;40 down;60 circle", "exe:0148E8")
 S.repaired = on(S.repair, "60 circle;120 circle", "exe:0145BC")
 -- The last two rows of the action menu: synchro, and burning, which is the Gainer change for four pilots from synchro 1200 on.
@@ -285,6 +306,7 @@ for i, r in ipairs({ { 0xC8, 0xC9 }, { 0xC8, 0xC9 }, { 0xC8, 0xC9 }, { 0xC8, 0xC
                      code = code(op(0x07, { 0x30D }), op(0x0E, V10F, i > 6 and 64 or 61),
                                  op(0x05, 0x6F, r[1]), op(0x06, 100 + i, r[2])) }
 end
+S.room_config = on(S.room1, "600 cross","exe:0100A0")  -- the settings have a heading here
 
 if VIEW then S.view = dofile(ROOT .. "tools/debug/view.lua") end  -- one block of the string viewer (view.py)
 

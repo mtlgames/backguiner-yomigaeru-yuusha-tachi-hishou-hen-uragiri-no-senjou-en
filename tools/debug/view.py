@@ -31,6 +31,7 @@ sys.path.append(str(ROOT / "tools"))
 import bpe  # noqa: E402
 import disc  # noqa: E402
 import extract  # noqa: E402
+import insert  # noqa: E402
 import tak  # noqa: E402
 from skill import SCRIPTS  # noqa: E402
 
@@ -74,7 +75,7 @@ def entries(path):
 def script_groups(number, data, original):
     """Runs of text instructions that belong together: [(bytes, [(offset in bytes, id, text)])]."""
     _count, slots, code = tak.parse(data)
-    named = {new.off: old.off for new, old in zip(code, tak.parse(original)[2], strict=True)}
+    named = {new.off: old.off for new, old in insert.paired(number, data, original) if old}
     starts = {s for s in slots if s}
     groups, out, ids, window = [], b"", [], False
 
@@ -100,7 +101,7 @@ def script_groups(number, data, original):
                 text = ins.args[-1][1]
                 if ins.op in CHOICES:  # every answer goes on behind the choice: fix_choices() fills in the targets
                     if ins.op == UPGRADES:  # a subroutine of the script opened its window
-                        out += next(data[i.off:i.off + i.length] for i in code if named[i.off] == UPGRADE_WINDOW)
+                        out += next(data[i.off:i.off + i.length] for i in code if named.get(i.off) == UPGRADE_WINDOW)
                     else:
                         raw = op(CHOICE, *[b"\0\0"] * len(tak.targets(ins)), text)
                 if ins.op in (PRINT, MESSAGE):  # a plain comma is only a pause, in which the line looks finished
@@ -108,7 +109,8 @@ def script_groups(number, data, original):
                     raw = op(PRINT, text)
                 if ins.op == MESSAGE:  # the byte is the typing speed, frames per character
                     raw = op(MESSAGE, 1, text)
-                ids.append((len(out) + len(raw) - len(text), f"{number:03d}:{named[ins.off]:04x}", text))
+                if ins.off in named:  # a name the build added has no id
+                    ids.append((len(out) + len(raw) - len(text), f"{number:03d}:{named[ins.off]:04x}", text))
                 window = window or ins.op in (NAME, MESSAGE)
                 out += bytes(raw)
                 if ins.op in (PRINT, MESSAGE) and not text.rstrip(b"\0").endswith(b"_"):

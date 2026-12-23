@@ -10,13 +10,17 @@ no save of a player. `python -X utf8 tools/debug/regen.py` proves all of it (6-3
 | `scenes_disc1.tsv`, `scenes_disc2.tsv` | the scene lists that `scene_states.py regen` plays; `scenes_saves.tsv`: one scene for save-only runs |
 | `view.py`, `view.lua` | string viewer: any string id in the game's own windows, `view.py 034:02 exe:014` |
 | `save.py` | edits a memory card save (stage, turn, variables, units, `cleared`) and mends both checksums; `--prequel` for its saves |
-| `regen.py` | the phase-2 check: scenes of both discs, edited saves, viewer |
+| `regen.py` | the phase-2 check: scenes of both discs, edited saves, viewer. `--build marker` or `en`: on the discs of `build.py`, with saves those discs write |
+| `build.py --marker` | discs whose every string is its own id with filler (`tools/marker.py`): `54:02fe`, `x13640` (EXE), `u12` `p12` `w12` (names), `s03` (speakers). `--qa ID=TEXT` puts a draft on a disc |
+| `boxlog.py`, `idcheck.py` | read a marker run: every window a group of strings is drawn in, Japanese still drawn; every string's id found in its shot |
 
 ## Scenes
 - `stageN` chapter card, `talkN` first battle dialogue, `battleN` the map (10-13 on disc 1, 14-18 on disc 2).
 - Menus: `title menu newgame newgame2 newgame3 load options events events2-8 songs songs2-3 chars chars2-3 import digest_disc options_disc`.
 - Battle, all on stage 10 with Kinglead at 1F,45 beside two enemies: `unit_menu status forecast attack exp level_up destroy repair
   synchro burning gainer gainer_change chant enemy_turn turn_over` and more; the system menu: `system config_* save unit_list map`.
+- Rare in play: `wait` (a unit that has not acted), `pop_ammo pop_hp pop_synchro pop_burning pop_item` (over a unit), `float_bombs`,
+  `saved_unit` (Full Repair), `room_config` (the settings in adventure mode, cross button), `goal7_child`.
 - Around the battle: `goal10-18 save_clear saved_clear saved_list record retry record_end`, `equip* weapon_cost`, `upgrade_0b`-`15` (one
   per unit), `prepare prepare2`.
 - Story: `s34_* s35_* s36_*` (this game's three story scripts, by entry point), `adv11-16`, `room1-9`, `mov33-75`, `char01-26`.

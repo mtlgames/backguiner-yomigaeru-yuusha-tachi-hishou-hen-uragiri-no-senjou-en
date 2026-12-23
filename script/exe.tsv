@@ -320,7 +320,7 @@ exe:012E64	card			ゲーム中にセーブをするためには[n]１ブロッ�
 exe:012EB8	card			セーブをするときには[n]メモリーカードを用意してください
 exe:012F24	newgame_menu			飛翔編から始める[n]
 exe:012F38	newgame_menu			覚醒編の続きから
-exe:012F4C	newgame_menu			覚醒編ダイジェスト版から始める
+exe:012F4C	newgame_digest			覚醒編ダイジェスト版から始める
 exe:012F6C	newgame_help			あたらしく飛翔編から始めます[n]覚醒編をクリアしたデータをお持ちの方は[n]覚醒編の続きからを選択して下さい
 exe:012FD4	newgame_help			覚醒編をクリアした所から飛翔編を始めます[n]覚醒編をクリアしたデータが必要です[n]以前のパラメーターなどを引き継ぎます
 exe:013048	newgame_help			ＤＩＳＣ ３に収録されている覚醒編ダイジェスト版[n]はムービーなどがカットされています[n]製品版の覚醒編から始める事をおすすめします
@@ -496,7 +496,7 @@ exe:01426C	pilot_stats			[half]ｼﾝｸﾛ限界　 %2d
 exe:01427C	pilot_stats			[n]精神耐久値 %3d
 exe:01428C	pilot_stats			[n]精神集中値 %3d
 exe:01429C	pilot_stats			[n]熱血値　　 %3d
-exe:0142AC	pilot_stats			格闘戦[n]近接戦[n]射撃戦
+exe:0142AC	pilot_skills			格闘戦[n]近接戦[n]射撃戦
 exe:0142C4	pilot_record			[half]撃破数%4d[n]
 exe:0142D0	pilot_record			退却数%4d
 exe:0142DC	level			LV  %2d[n]EXP%3d
@@ -530,7 +530,7 @@ exe:0145B0	exp_gain			[half]EXP +%d
 exe:0145BC	exp_gain			[clear]ﾚﾍﾞﾙｱｯﾌﾟ
 exe:0145C8	battle_pop			ｼﾝｸﾛﾚﾍﾞﾙ低下
 exe:0145D8	battle_pop			[half]HP  -%d
-exe:0145E4	battle_pop			%sで回復
+exe:0145E4	saved_pop			%sで回復
 exe:0145F0	battle_pop			[half]自己修復
 exe:0145FC	battle_pop			[clear][half]HP  +%d
 exe:014608	battle_gauge			[half]HP %4d/%4d
@@ -554,7 +554,7 @@ exe:0148BC	forecast_one			ｼﾝｸﾛﾚﾍﾞﾙ低下[half] [/half][wide]%d[/
 exe:0148D4	forecast_one			予測ダメージ[half] [/half][wide]%d[/wide]
 exe:0148E8	forecast_one			ＨＰ回復量[half] [/half][wide]%d[/wide]
 exe:0148FC	forecast_one			弾薬補給
-exe:014908	forecast_one			%s 射出可能数 [wide]%d[/wide]
+exe:014908	forecast_bombs			%s 射出可能数 [wide]%d[/wide]
 exe:01491C	forecast_all			有効範囲内[half] [/half][wide]%d[/wide]体[n]
 exe:014934	forecast_all			平均命中率[half] [/half][wide]%d[/wide]％
 exe:014948	forecast_sum			平均ｼﾝｸﾛﾚﾍﾞﾙ低下[half] [/half][wide]%d[/wide]％

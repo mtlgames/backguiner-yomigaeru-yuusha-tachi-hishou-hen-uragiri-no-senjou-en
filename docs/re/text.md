@@ -17,7 +17,7 @@ new-game menu and the disc-change prompt were logged as drawn, in 12 px cells (`
 | `$x` | `$C` clears the window, `$R` homes the pen, `$A` column 0, `$K` / `$L` clear to the end of the line / the line, `$Bx`, `$Sx` colours, `$Tx` typing sound. **New:** `$[` sets the window's cell to 16 px, `$]` to 12 px (read in the code at 80025F0C; `$[環境設定` uses it) |
 | `[` `]` | flag 0x8000 on / off: spaces are 8 px |
 | `{` `}` | flag 0x4000 on / off: digits are drawn full-width |
-| `<` `>` | flag 0x1000 on / off (use not known) |
+| `<` `>` | flag 0x1000 on / off: bold |
 | `,` | wait 30 ticks or a button |
 | `_` | wait for the button (ends a message) |
 | `&x` | draws x literally |

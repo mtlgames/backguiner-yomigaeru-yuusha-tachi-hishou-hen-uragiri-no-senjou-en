@@ -14,7 +14,7 @@ id	box	speaker	en	jp
 065:0aca	talk	警備員		こら、ここに勝手に入ってきちゃいかん！[wait]
 065:0b6a	talk	水樹 慎		ここには、誰もいないな。[wait]
 065:0bea	talk	水樹 慎		待機任務中だから、外には出られないな。[wait]
-065:0c85	free			[half]神田 二佐
+065:0c85	name			[half]神田 二佐
 065:0cae	talk	水樹 慎		神田二佐はいないみたいだ。[wait]
 065:0d11	talk	水樹 慎		ここには、誰もいないな。[wait]
 065:0d8b	talk	水樹 慎		特に部屋でやることもないし、[n]もう少し本部内を廻ってみよう。[wait]
@@ -36,9 +36,9 @@ id	box	speaker	en	jp
 065:1474	talk	緑川 なつみ		フーン……[wait]
 065:151a	talk	緑川 なつみ		慎なんか大っ嫌い！[wait]
 065:159f	talk	水樹 慎		なんだよ、自分で話をふっておいて…[wait]
-065:1623	free			[half]苗場 菜々美
+065:1623	name			[half]苗場 菜々美
 065:164e	talk	水樹 慎		菜々美さんは、いないみたいだな。[wait]
-065:16b6	free			[half]鈴木 舞子
+065:16b6	name			[half]鈴木 舞子
 065:16df	talk	水樹 慎		舞子さんは、いないみたいだな。[wait]
 065:1767	talk	湊 響子		どうしたの、慎君？　
 065:1782	choice	湊 響子		話をする[n]やめておく
@@ -48,15 +48,15 @@ id	box	speaker	en	jp
 065:18bb	talk	湊 響子		慎君、どんなに絶望的な状況でも決して[n]あきらめないで、これはかつて瀬川さんが私に[n]言った言葉です。[wait]
 065:192e	talk	湊 響子		[clear]もし私達があきらめれば、残された１％の可能性が[n]０になります。[n]だから、私はあきらめない、決して絶望しない。[wait]
 065:19ba	talk	水樹 慎		あきらめない、決して絶望しない…[wait]
-065:1a52	free			[half]麻生 鈴音
+065:1a52	name			[half]麻生 鈴音
 065:1a7b	talk	水樹 慎		鈴音は、いないみたいだな。[wait]
-065:1add	free			[half]草加 雫
+065:1add	name			[half]草加 雫
 065:1b04	talk	水樹 慎		雫さんは、いないみたいだな。[wait]
-065:1b68	free			[half]宮下 絵里
+065:1b68	name			[half]宮下 絵里
 065:1b91	talk	水樹 慎		絵里さんは、いないみたいだな。[wait]
-065:1bf7	free			[half]矢代 要
+065:1bf7	name			[half]矢代 要
 065:1c1e	talk	水樹 慎		要さんは、いないみたいだな。[wait]
-065:1c82	free			[half]相田 ひびき
+065:1c82	name			[half]相田 ひびき
 065:1cad	talk	水樹 慎		ひびきさんは、いないみたいだな。[wait]
 065:1dc2	talk	水樹 慎		何をしているんだ、鈴音？[wait]
 065:1dfd	talk	麻生 鈴音		いえ、きれいなお花がしおれかかっていたので[n]差し出がましいとは思ったのですが、お世話させて[n]いただいていたのです。[wait]

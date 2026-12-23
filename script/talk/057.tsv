@@ -38,21 +38,21 @@ id	box	speaker	en	jp
 057:1574	talk	水樹 慎		菜々美さんが射撃訓練をやるのか。[n]後々のために、見学しておくか。[wait]
 057:15bb	talk	水樹 慎		[clear]射撃訓練を見学する？　
 057:15da	choice	水樹 慎		見学する[n]見学しない
-057:1695	free			[half]緑川 なつみ
+057:1695	name			[half]緑川 なつみ
 057:16c0	talk	水樹 慎		なつみは、いないみたいだな。[wait]
-057:1724	free			[half]苗場 菜々美
+057:1724	name			[half]苗場 菜々美
 057:174f	talk	水樹 慎		菜々美さんは、いないみたいだな。[wait]
 057:17b8	talk	水樹 慎		ここは空き部屋だな。[wait]
-057:1809	free			[half]瀬川 巴
+057:1809	name			[half]瀬川 巴
 057:1830	talk	水樹 慎		瀬川隊長は、いないみたいだな。[wait]
 057:1897	talk	水樹 慎		ここは空き部屋だな。[wait]
-057:18e8	free			[half]草加 雫
+057:18e8	name			[half]草加 雫
 057:190f	talk	水樹 慎		雫さんは、いないみたいだな。[wait]
-057:1973	free			[half]宮下 絵里
+057:1973	name			[half]宮下 絵里
 057:199c	talk	水樹 慎		絵里さんは、いないみたいだな。[wait]
-057:1a02	free			[half]矢代 要
+057:1a02	name			[half]矢代 要
 057:1a29	talk	水樹 慎		要さんは、いないみたいだな。[wait]
-057:1a8d	free			[half]相田 ひびき
+057:1a8d	name			[half]相田 ひびき
 057:1ab8	talk	水樹 慎		ひびきさんは、いないみたいだな。[wait]
 057:1b66	talk	緑川 なつみ		あっ、慎も食事に来たの？　
 057:1b87	choice	緑川 なつみ		話をする[n]やめておく

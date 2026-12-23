@@ -53,4 +53,4 @@ has more than one English version, so those need a choice by place.
 ## Rebuilding
 `tak.build(data, {offset: new string})` - verified (`tests/test_extract.py`): with the original strings it gives the
 original bytes, and with every string grown all entry points and branches (the flag menus' too) still land on the same
-instructions. A script may grow up to the buffer size (0x5000 today, `archives.md`).
+instructions. A script may grow up to the buffer size (0x5800 in the build, `engine.md`).

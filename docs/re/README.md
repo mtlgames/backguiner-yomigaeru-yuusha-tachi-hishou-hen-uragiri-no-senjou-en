@@ -14,6 +14,7 @@ Addresses are for the dump in `rom.sha1` unless a note says otherwise.
 |---|---|---|
 | `archives.md` | disc contents, the missing third disc, archives, compression, memory buffers, free space | verified; free space is candidates only |
 | `text.md` | text drawing, control codes, fonts, EXE strings and their tables, `STATUS.BPE` names | verified |
+| `engine.md` | the English text engine: font, codes, memory map, hooks, changed windows, marker discs | verified by `tests/test_engine.py` and the marker discs |
 | `scripts.md` | `TALK.BPE` event scripts: format, text opcodes, branch offsets, what the prequel already has | verified |
 | `graphics.md` | image formats and the graphics-text survey (G1-G36) | verified; survey limits listed there |
 | `debug.md` | the debug tool (scenes, string viewer, save editor), game flow, addresses, saves | verified by `tools/debug/regen.py` |

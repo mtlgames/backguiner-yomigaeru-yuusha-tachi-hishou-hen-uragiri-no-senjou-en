@@ -86,16 +86,16 @@ id	box	speaker	en	jp
 055:222f	choice	緑川 なつみ		交換する[n]交換しない
 055:22f5	talk	水樹 慎		ここは空き部屋だな。[wait]
 055:2347	talk	水樹 慎		ここは空き部屋だな。[wait]
-055:2398	free			[half]瀬川 巴
+055:2398	name			[half]瀬川 巴
 055:23bf	talk	水樹 慎		瀬川隊長は、いないみたいだな。[wait]
 055:2426	talk	水樹 慎		ここは空き部屋だな。[wait]
-055:2477	free			[half]草加 雫
+055:2477	name			[half]草加 雫
 055:249e	talk	水樹 慎		雫さんは、いないみたいだな。[wait]
-055:2502	free			[half]宮下 絵里
+055:2502	name			[half]宮下 絵里
 055:252b	talk	水樹 慎		絵里さんは、いないみたいだな。[wait]
-055:2591	free			[half]矢代 要
+055:2591	name			[half]矢代 要
 055:25b8	talk	水樹 慎		要さんは、いないみたいだな。[wait]
-055:261c	free			[half]相田 ひびき
+055:261c	name			[half]相田 ひびき
 055:2647	talk	水樹 慎		ひびきさんは、いないみたいだな。[wait]
 055:26d4	talk	水樹 慎		ここには、誰もいないな。[wait]
 055:2742	caption			室内プール

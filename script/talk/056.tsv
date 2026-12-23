@@ -70,16 +70,16 @@ id	box	speaker	en	jp
 056:1dea	talk	水樹 慎		（いかん、まずい雰囲気だ…、さっさと退散しよう）[wait]
 056:1e64	talk	水樹 慎		ここは空き部屋だな。[wait]
 056:1eb6	talk	水樹 慎		ここは空き部屋だな。[wait]
-056:1f07	free			[half]瀬川 巴
+056:1f07	name			[half]瀬川 巴
 056:1f2e	talk	水樹 慎		瀬川隊長は、いないみたいだな。[wait]
 056:1f95	talk	水樹 慎		ここは空き部屋だな。[wait]
-056:1fe6	free			[half]草加 雫
+056:1fe6	name			[half]草加 雫
 056:200d	talk	水樹 慎		雫さんは、いないみたいだな。[wait]
-056:2071	free			[half]宮下 絵里
+056:2071	name			[half]宮下 絵里
 056:209a	talk	水樹 慎		絵里さんは、いないみたいだな。[wait]
-056:2100	free			[half]矢代 要
+056:2100	name			[half]矢代 要
 056:2127	talk	水樹 慎		要さんは、いないみたいだな。[wait]
-056:218b	free			[half]相田 ひびき
+056:218b	name			[half]相田 ひびき
 056:21b6	talk	水樹 慎		ひびきさんは、いないみたいだな。[wait]
 056:2243	talk	水樹 慎		ここには、誰もいないな。[wait]
 056:2338	talk	草加 雫		よぉし、来たな[n]じゃあ、さっそく筋力トレーニングを始めるぜ。[wait]

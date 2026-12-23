@@ -16,10 +16,10 @@ Columns, tab-separated, no quoting: `id`, `box`, `speaker`, `en`, `jp`. `jp` is 
 tab of an empty last column. Ids: `054:02b7` = script and offset of the instruction in the original file,
 `exe:014364` = address, `sta1:012` = table and record, `spk:03`. `tools/debug/view.py` takes the same ids (not `spk`).
 
-`box` is a first grouping from the code, not a measured window. Scripts: `talk` (after a speaker name), `win0`-`win6`
-(window preset opened before it), `free`, `caption`, `place`, `choice`, `unit_choice`, `upgrade`, `print`. EXE strings: the
-screen, under the prequel's names for the same boxes; `config_head`, `newgame_menu`, `newgame_help`, `option_menu`,
-`wait_prompt` and `map_pop` are new. Phase 5 measures and refines them. `speaker` of EXE lines comes from the game's own
+`box` is the window a text is drawn in; `docs/boxes.tsv` has its size in the English game, a shot and what else stands in it, and
+`tools/fit.py` checks every line against it (`tools/fit.py ID "draft"` lays one out). Scripts: `talk` (after a speaker name),
+`win0`-`win6` (window preset opened before it), `name`, `caption`, `place`, `choice`, `unit_choice`, `poster`, `upgrade` and the
+like, `print`. EXE strings: the screen, under the prequel's names for the same boxes. `speaker` of EXE lines comes from the game's own
 tables (`docs/re/text.md` §Who says a line). Where the original forgot to change the name plate, `extract.MISSED_NAMES` has
 the right speaker; the build has to add the name (as in the prequel, its D28).
 
@@ -38,9 +38,17 @@ written as they are: the encoder adds the game's escape.
 | `[type:X]` `[bg:X]` `[ink2:X]` | `$TX $BX $SX` | typing sound, background colour, second glyph colour |
 | `[half]` `[/half]` | `[` `]` | spaces are 8 px wide in between |
 | `[wide]` `[/wide]` | `{` `}` | digits are drawn full-width in between |
-| `[f1000]` `[/f1000]` | `<` `>` | flag 0x1000, use not known |
+| `[f1000]` `[/f1000]` | `<` `>` | bold: letters are one pixel wider |
 | `[&]` | `&` | escape before a character that needs none (`[&]%%` = a drawn %) |
 | `[lb]` `[rb]` | `&[` `&]` | a drawn square bracket |
 | `[1D]` | that byte | any other byte: glyphs such as the arrows 1C and 1D |
+
+Codes of the English engine (`docs/re/engine.md`), only in the `en` column:
+
+| Code | Meaning |
+|---|---|
+| `[vwf]` `[mono]` | from here on the proportional font, or the game's own 8 px one (capitals and digits). A text with a lowercase letter starts proportional; one without gets `[vwf]` from the encoder unless it says `[mono]` |
+| `[x:N]` | moves the pen to pixel N of the window, to line up a column; the text before it must end there or earlier |
+| `[str:N]` | string N of the engine's table; the build writes it, not a translator |
 
 `%d`, `%s`, `%-40s` are printf fields: keep them, in the same order.

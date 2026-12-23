@@ -46,21 +46,21 @@ id	box	speaker	en	jp
 058:14c3	talk	水樹 慎		[clear]今日は、もう休む？　
 058:14e0	choice	水樹 慎		休む[n]休まない
 058:1521	talk	水樹 慎		今日はもう、休むとしよう。[wait]
-058:15d4	free			[half]緑川 なつみ
+058:15d4	name			[half]緑川 なつみ
 058:15ff	talk	水樹 慎		なつみは、いないみたいだな。[wait]
-058:1663	free			[half]苗場 菜々美
+058:1663	name			[half]苗場 菜々美
 058:168e	talk	水樹 慎		菜々美さんは、いないみたいだな。[wait]
 058:16f7	talk	水樹 慎		ここは空き部屋だな。[wait]
-058:1748	free			[half]瀬川 巴
+058:1748	name			[half]瀬川 巴
 058:176f	talk	水樹 慎		瀬川隊長は、いないみたいだな。[wait]
 058:17d6	talk	水樹 慎		ここは空き部屋だな。[wait]
-058:1827	free			[half]草加 雫
+058:1827	name			[half]草加 雫
 058:184e	talk	水樹 慎		雫さんは、いないみたいだな。[wait]
-058:18b2	free			[half]宮下 絵里
+058:18b2	name			[half]宮下 絵里
 058:18db	talk	水樹 慎		絵里さんは、いないみたいだな。[wait]
-058:1941	free			[half]矢代 要
+058:1941	name			[half]矢代 要
 058:1968	talk	水樹 慎		要さんは、いないみたいだな。[wait]
-058:19cc	free			[half]相田 ひびき
+058:19cc	name			[half]相田 ひびき
 058:19f7	talk	水樹 慎		ひびきさんは、いないみたいだな。[wait]
 058:1a84	talk	水樹 慎		ここには、誰もいないな。[wait]
 058:1af7	talk	草加 雫		よお、慎、何か用か？　

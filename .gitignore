@@ -8,6 +8,7 @@ __pycache__/
 tools/*/
 !tools/routes/
 !tools/debug/
+!tools/asm/
 !tools/lua/
 !tools/hooks/
 *.sfc

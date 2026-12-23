@@ -37,6 +37,7 @@ talk12	8000C010=01	6000
 stage13	8000C010=01	6000
 talk13	8000C010=01	6000
 # objectives window of each stage
+goal7_child	8000C010=01
 goal10	8000C010=01
 goal11	8000C010=01
 goal12	8000C010=01
@@ -74,6 +75,7 @@ room3	8000C010=01
 room4	8000C010=01
 room5	8000C010=01
 room6	8000C010=01
+room_config	8000C010=01
 # equipment and upgrades between stages
 prepare	8000C010=01
 equip	8000C010=01
@@ -101,6 +103,14 @@ status_weapons	8000C010=01
 status_pilot	8000C010=01
 unit_list	8000C010=01
 map	8000C010=01
+wait	8000C010=01
+pop_ammo	8000C010=01
+pop_hp	8000C010=01
+pop_synchro	8000C010=01
+pop_burning	8000C010=01
+pop_item	8000C010=01
+float_bombs	8000C010=01
+saved_unit	8000C010=01	9000
 # battle: system menu
 system	8000C010=01
 objectives	8000C010=01
