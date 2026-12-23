@@ -27,3 +27,7 @@ One line each: the skill file it belongs in, then the fact.
 - `references/emulator-qa.md`: a window drawn later wipes the end of a label before it with its leading blanks, and the width gate can't see it: look at every fixed label next to a number.
 - `scripts/hooks/guard_bash.py`: it lets `python -` with no input through, which opens an endless prompt; worth blocking.
 - `scripts/qa_gate.py` (verdict): "None. <a comment>" under Critical or Important counts as a finding and turns an ok into an issue; ask the reviewer for a bare "None", or let the script accept a line that starts with "None.".
+- `references/platform-ps1.md`: the CPU's scratchpad (1F800000, 1 KB) is often untouched by a game (search the listing for `lui 0x1F80`): tables that a drawing loop reads for every pixel belong there.
+- `references/platform-ps1.md`: Unicorn runs MIPS without load delays or the pause after `mflo`, so tests on it pass code that fails on a console: check the assembled words for both (`tests/test_hazards.py`).
+- `references/platform-ps1.md`: Unicorn's Python binding raised CPU exceptions on MIPS with a memory-read hook, and crashed in threads and worker processes while that hook was on; count costs in the block hook and use processes.
+- `references/pipeline.md` §Checks: hold drawn pictures against the wanted ones with a limit measured on correct output. Small sheets looked fine while a colour table overwrote itself and put dark specks round every letter.

@@ -9,6 +9,7 @@ Skill: translate-retro-game (Claude Code: plugin, enabled in .claude/settings.js
 - Smoke:    `python -X utf8 "$(python tools/skill.py)/scripts/emu.py" build/backguiner2_en_disc1.cue --out work/qa/smoke1 --route tools/routes/boot.txt --smoke` (and disc 2; originals: `python -X utf8 tools/doctor_check.py`)
 - Warp:     `python -X utf8 "$(python tools/skill.py)/scripts/emu.py" build/backguiner2_en_disc1.cue --out work/qa/warp --script tools/debug/warp.lua --var "SCENE='<name>'" --var SCENE_FLAG=0x8000C010 --var SCENE_VAL=1 --frames 7000` (stops at the scene, `final.png`; scenes and their disc: `tools/debug/scenes_disc1.tsv`, `scenes_disc2.tsv`; `docs/re/debug.md`; never ask the user to play to a scene)
 - Viewer:   `python -X utf8 tools/debug/view.py 034:02 exe:014` (any string by id prefix in the game's own box; `--build en|marker`)
+- Movies:   `python -X utf8 tools/debug/movtour.py [MOVnnn ...]` (default: all 32 with text, a few minutes, run it in the background: shots and pace in `work/qa/movies/`; single frames without the emulator: `tools/debug/movshow.py OUT.png MOV036:280`)
 - Debug tool check: `python -X utf8 tools/debug/regen.py` (all scenes, saves and strings, 6-30 minutes: run it in the background and leave `tools/debug/` alone meanwhile)
 - Release:  `python -X utf8 tools/release.py --version X.Y` (patch + verify, phase 9; never publish without the user)
 - Clean:    `python -X utf8 tools/clean.py` (published projects: lists rebuildable/downloadable files; `--yes` deletes)

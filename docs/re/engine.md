@@ -28,13 +28,14 @@ marker discs (below). How the game itself draws text: `text.md`.
 | Address | Content |
 |---|---|
 | 800963E0 | end of the BSS; start of the heap in the original |
-| 800963F0 | code (`CODE`), at most 0x1800 bytes |
-| 80097BF0 | font (`FONT`): 95 records of u8 advance, u8 "print reads it as a code", 12 u16 rows |
-| 800985F0 | addresses of the strings (`PTRS`), then the strings |
-| after them | the heap, whose start is patched at 8004B91C |
+| 800963F0 | code (`CODE`), at most 0x2400 bytes |
+| 800987F0 | font (`FONT`): 95 records of u8 advance, u8 "print reads it as a code", 12 u16 rows |
+| 800991F0 | addresses of up to 768 strings (`PTRS`), then the strings |
+| after them | subtitles, cards and credits of the movies (`tools/moviedata.py`), about 65,400 bytes; the EXE file ends here |
+| after that | the heap, whose start is patched at 8004B91C |
 
-The payload must end below 800AF800 (`LIMIT`); `engine.build` stops otherwise. The marker discs end at about 8009E000, so about
-70 KB are left; the prequel's subtitles and cards of the movies took 48,600 bytes and a drawing buffer of 0x2800.
+The payload must end below 800AF800 (`LIMIT`); `engine.build` stops otherwise. It ends at 800AF000: 2 KB are left. More room, if a text
+change needs it: fewer steps of strength in the cards (`moviedata.LEVELS`), fewer colours in the logo.
 `warp.lua` uses 801F0000-801F3FFF. The boot is a few frames longer.
 
 **Script buffers** (two, for the running event scripts) are 0x5800 bytes instead of 0x5000: 80021C4C. That fills pool chunk 0 to
@@ -56,8 +57,44 @@ prequel's grew by 8-15% in English. `insert.talk()` stops the build if one is la
 
 Hooks at the start of a function are `j new; nop`, so `warp.lua` can still move those two instructions into its log stub.
 
-For the movies (phase 7), the prequel's hooks are at: 80030A98, 8003057C, 80030064, 80030B18; frame counter 8006CC6C (gp+0x400),
-the call after a movie 8005A798. Mapped by comparing the code, not used yet.
+For the movies:
+
+| Address | Original | Now |
+|---|---|---|
+| 80030A98 | `sprintf` of the movie's file name | the movie's number: finds its record; unpacks the first card |
+| 8003057C | `DecDCTin` in the player's loop | a frame begins: finds what it shows, draws the letters into bitmaps, prepares the next card |
+| 80030064 | the player's callback for a decoded strip | changes the strip before it goes to the screen |
+| 80030B18 | the call after a movie (8005A798) | nothing is drawn any more |
+
+`tests/test_hazards.py` checks all of the engine's code and the hooks for what the emulated CPU of the tests forgives and a
+console does not: a register read right after its load, a multiplication within two instructions after `mflo`.
+
+## Movies
+`tools/asm/movies.asm`; data `tools/moviedata.py` (its docstring has the layout), from `movies/*.tsv` and the pictures in
+`graphics/en/movies/`. The movie files are not touched (D17). The idea is the prequel's; the cards here lie on moving pictures.
+
+- The player (80030394) has a frame decoded as 20 strips of 16 x 240 pixels, 3 bytes each, in two buffers in turn. The callback
+  80030024 runs in the interrupt after each strip: it starts the next strip and sends the finished one to the screen. The hook
+  comes before both, so the decoder never writes into a strip that is still being drawn on or sent.
+- gp+0x400 (8006CC6C) is the number of the frame whose data was read last, from 1. While strips arrive it is already the next
+  frame's; only at 8003057C is it the frame about to be decoded. The hook there takes it, minus 1.
+- **Scratch memory:** the player takes its buffers (0x35A00 bytes, pointer 8006CC50) from the transient pool 80081938 {base, size,
+  next, left}: 0x40000 bytes, the fifth chunk of the heap. `movie_begin` sets `left` to 0, so they always start at its front; the 0xA600
+  bytes behind them are free during a movie (in all 41 nothing else is taken from the pool) and hold the unpacked card and the
+  bitmaps of the letters. `movie_frame` draws nothing should the buffers ever lie elsewhere.
+- **The CPU's fast memory** (1F800000, 1 KB), which no instruction of the game touches, holds the colour tables of a card.
+- **Cards** are packed (`moviedata.pack()`), and prepared one step a frame in the `GAP` = 6 frames before they come. Each has a layer
+  that removes the Japanese and one with the English; `tests/test_movies.py` holds them against `movtext.shown()`. The logo of
+  `MOV036` is the costly one: its colours are cut to 24, and to 32 for the Japanese one that is taken out.
+- **Pace** (`tools/debug/movtour.py`, with `--rom` for the originals): of the 32 movies with text, 28 lose exactly as many frames
+  as on the original discs (0 to 5). `MOV048` loses 5 (original 6), `MOV073` 11 (10), `MOV075` 8 (5) and `MOV036` 18 (4). In the two fades of the logo (1 s each) every other frame is lost; there
+  the engine takes 1.8 million cycles a frame, 0.63 while the logo stands, and a frame has 2.26 with the decoder's work.
+- Battle movies (`BTL.STR`) go through another caller and never get a record.
+- `tools/debug/movshow.py` shows any frame in the emulated CPU, with its cost.
+
+## Pictures
+`tools/pictures.py` puts `graphics/en/WALL*.png` and the two composed screens (`redraw.COMPOSED`) into `WALL1`-`WALL3`. All four `WALL`
+archives are read by one routine (8001F804), so a packed picture may be as large as the largest of them.
 
 ## Wider windows
 Windows are drawn into a layer (80080120) that stays until something erases it: 80024728 fills a rectangle (layer, x, y, w, h,

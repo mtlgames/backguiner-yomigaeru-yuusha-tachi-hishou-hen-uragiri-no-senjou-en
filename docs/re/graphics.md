@@ -60,7 +60,7 @@ English for the movies, all drawn at run time by the engine (phase 7), nothing r
 - `movies/credits.tsv` (G30): 160 lines at their row in the strip; `tools/credits.py` measures the scroll (`movies/scroll.tsv`) and
   joins the strip. `MOV073`: scrolls from frame 248 to 3347; the title already rises over the fading picture in frames 234-247.
 
-Cards on a picture: the strokes (`_jp.png`) are filled, each row straight between the pixels beside them, and the English is
+Cards on a picture: the strokes (`_jp.png`) are filled, each column straight between the pixels above and below them (the decoder's strips are 16 pixels wide but full height), and the English is
 blended on. The staff cards have no test for Japanese left (white can also be the drawing): look at `work/gfx/movie_cards.png`.
 
 The opening's logo (`MOV036:c0`, frames 221-339; the same as in disc 3's repo) needs more:
@@ -69,7 +69,8 @@ The opening's logo (`MOV036:c0`, frames 221-339; the same as in disc 3's repo) n
   fill while the English is faint: the robot and the ship behind it would be torn into streaks. There it is taken out of the mixture:
   `(frame - k * logo) / (1 - k)` on the pixels of `WALL1` 95, k = strength. `logo` is the logo **as the movie shows it**, the mean of the
   frames at full strength (`movtext.look()`, 11,665 pixels): `WALL1` 95 itself has other levels and leaves coloured outlines.
-- From k = 0.35 to 0.65 this blends over to the fill (`UNMIX`), as noise grows with 1 / (1 - k).
+- From k = 0.5 on (`LOGO`) it is filled, and the English is solid by then: it comes in between k = 0.12 and 0.5. A console has no time to
+  un-mix, fill and blend in the same frame (D20).
 - `tools/phase6.py` fails on orange of the Japanese outside strokes and English, and on any frame of the fades with a torn picture or
   Japanese left.
 

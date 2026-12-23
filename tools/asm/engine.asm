@@ -1,6 +1,6 @@
 ; English text engine for the game's executable. Assembled by tools/engine.py; docs/re/engine.md explains it.
 ; Ported from the prequel's; every address here was read in this game's listing.
-; Symbols from engine.py: CODE, FONT, PTRS (addresses in the payload), PAYLOAD_END, SCRIPT_BUFFER.
+; Symbols from engine.py: CODE, FONT, PTRS (addresses in the payload), PAYLOAD_END, SCRIPT_BUFFER, and those of movies.asm.
 ; Text codes it adds, all unused by the game:
 ;   01        proportional font on        02        off (the game's 8 px, 12 px and 16 px cells)
 ;   03 a b    pen to x = (a & 1F) << 5 | (b & 1F), counted from the window's left edge
@@ -133,6 +133,21 @@ store_image equ 0x8004DBD0
 .org 0x8002663C                 ; message(): anything but 2-byte characters, _ and ,
     j     message_ascii
     nop
+
+; ---- movies (movies.asm)
+sprintf     equ 0x800209D0
+dec_dct_in  equ 0x8004C8FC
+movie_after equ 0x8005A798
+strip_back  equ 0x8003006C
+.org 0x80030064                 ; the player's callback for a decoded strip, before it starts on the next one
+    j     movie_strip
+    nop
+.org 0x8003057C                 ; the player's loop: a frame's decoding starts
+    jal   movie_frame
+.org 0x80030A98                 ; sprintf(name, "ZMOV\MOV%3.3d.STR", number)
+    jal   movie_begin
+.org 0x80030B18
+    jal   movie_end
 
 ; ---- window presets (800681B0, 12 bytes each: x, y, w, h, 1, 1)
 .org 0x800681CE                 ; 2, which nothing uses: h (48). Like 6, place and time, but 288 wide instead of 192. The maps
@@ -770,6 +785,8 @@ vputc:
 .align 4
 pixels:                         ; one letter: up to 4 halfwords by 12 rows
     .fill 4 * 2 * 12, 0
+
+.include MOVIES_ASM
 
 code_end:
 .if code_end > FONT

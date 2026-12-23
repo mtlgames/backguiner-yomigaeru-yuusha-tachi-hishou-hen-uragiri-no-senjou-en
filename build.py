@@ -15,12 +15,14 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
+SUMS = ROOT / "build/backguiner2_en.sha1"
 sys.path.append(str(ROOT / "tools"))
 
 import check_rom  # noqa: E402
 import disc  # noqa: E402
 import extract  # noqa: E402
 import insert  # noqa: E402
+import pictures  # noqa: E402
 
 
 def files(marker: bool = False, qa: dict[str, str] | None = None) -> dict[str, bytes]:
@@ -30,7 +32,10 @@ def files(marker: bool = False, qa: dict[str, str] | None = None) -> dict[str, b
         texts = marker_text.texts()
     else:
         texts = {name: row["en"] for name, row in extract.load().items() if row["en"]}
-    return insert.files(texts | (qa or {}))
+    with ThreadPoolExecutor(1) as other:  # mostly waits for its own processes
+        images = other.submit(pictures.files)
+        text = insert.files(texts | (qa or {}))
+        return images.result() | text
 
 
 def build(number: int, name: str, changed: dict[str, bytes]) -> str:
@@ -53,8 +58,14 @@ def main() -> int:
         (kept / path).parent.mkdir(parents=True, exist_ok=True)
         (kept / path).write_bytes(data)
     with ThreadPoolExecutor(2) as pool:
-        for line in pool.map(lambda n: build(n, name, changed), args.discs):
-            print(line)
+        lines = list(pool.map(lambda n: build(n, name, changed), args.discs))
+    if name == "en":  # one file that changes with either disc: what the review gate watches
+        sums = dict(line.split()[::-1] for line in SUMS.read_text(encoding="ascii").splitlines()) if SUMS.is_file() else {}
+        sums |= {Path(line.split()[0]).name: line.split()[2] for line in lines}
+        text = "".join(f"{sums[k]}  {k}\n" for k in sorted(sums))
+        if not SUMS.is_file() or SUMS.read_text(encoding="ascii") != text:  # its date says since when the discs are these
+            SUMS.write_text(text, encoding="ascii", newline="\n")
+    print("\n".join(lines))
     return 0
 
 

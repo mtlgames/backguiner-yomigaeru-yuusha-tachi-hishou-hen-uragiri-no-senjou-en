@@ -7,9 +7,9 @@ G26 to G34 in docs/re/graphics.md.
 
 The movies are not re-encoded: the engine is to change the decoded picture before it is shown, as in the prequel. The
 opening's cards are the same as in disc 3's repo. Two ways to take the Japanese away:
-  strokes  it stands on a picture: only its strokes are filled, each row straight from the pixel left of a stroke to the
-           pixel right of it, and the English goes over that. While the opening's large logo is faint, in its fades, it is
-           taken out of the picture instead (behind())
+  strokes  it stands on a picture: only its strokes are filled, each column straight from the pixel above a stroke to the
+           pixel below it (the player decodes strips of 16 columns), and the English goes over that. While the opening's
+           large logo is faint, in its fades, it is taken out of the picture instead (behind())
   flat    it stands on black, or on white that turns black: the boxes get the colour of the frame's top left corner
 
 cards.tsv, frames counted from 0 (15 a second), measured on the whole decoded movie:
@@ -46,7 +46,7 @@ import redraw  # noqa: E402
 OUT, WORK, MOV = ROOT / "graphics/en/movies", ROOT / "work/gfx", ROOT / "work/mov"
 W, H, UP = 320, 240, 4
 ANCHOR = {"l": "ls", "m": "ms", "r": "rs"}
-EDGE = (16, 16, 40)
+EDGE, EDGE_SHARE = (16, 16, 40), 0.7
 WHITE = (255, 255, 255)
 INKS = {"yellow": (232, 224, 64), "gold": (248, 208, 32)}
 GAP = 16  # between the two columns of the credits
@@ -54,7 +54,7 @@ COLOURS = {"yellow": (232, 224, 64), "white": (240, 240, 240), "small": (240, 24
            "head": (48, 216, 128), "role": (240, 240, 240), "pair": (240, 240, 240)}
 CREDITS = "MOV073"
 STILL = ("MOV036:c3", "MOV036:c11")  # cards over a shot that hardly moves
-UNMIX = 0.35, 0.65  # strengths of the logo between which behind() goes from taking it out to filling it
+LOGO = 0.12, 0.5  # strengths of the Japanese logo between which the English one fades in: english(), behind()
 
 
 def table(name: str) -> list[dict[str, str]]:
@@ -116,8 +116,17 @@ def strength(row: dict[str, str], n: int) -> float:
     return max(0.0, min(1.0, (n - first + 1) / int(row["in"]), (last + 1 - n) / int(row["out"])))
 
 
-def decode(name: str) -> np.ndarray:
-    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(movies.raw(name)), "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
+def english(row: dict[str, str], n: int) -> float:
+    """Strength of the English in a frame: the Japanese's, but the logo's goes from nothing to solid between LOGO[0] and
+    LOGO[1]. A console can't take the one logo out and blend the other in within a frame's time for the whole fade."""
+    k = strength(row, n)
+    return min(1.0, max(0.0, (k - LOGO[0]) / (LOGO[1] - LOGO[0]))) if row["layout"] == "logo" else k
+
+
+def decode(name: str, frames: int | None = None) -> np.ndarray:
+    """All frames of a movie, or its first ones."""
+    most = ["-frames:v", str(frames)] if frames else []
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(movies.raw(name)), *most, "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
                          capture_output=True, check=True, stdin=subprocess.DEVNULL).stdout
     return np.frombuffer(raw, "uint8").reshape(-1, H, W, 3)
 
@@ -176,14 +185,14 @@ def left(row: dict[str, str], film: np.ndarray, hidden: np.ndarray) -> int:
 
 
 def filled(row: dict[str, str], frame: np.ndarray, hidden: np.ndarray) -> np.ndarray:
-    out, x = frame.astype(float), np.arange(W)
+    out, y = frame.astype(float), np.arange(H)
     if flat(row):
         out[hidden] = frame[:4, :4].mean(axis=(0, 1))
         return out
-    for y in np.nonzero(hidden.any(axis=1))[0]:
-        ok = ~hidden[y]
+    for x in np.nonzero(hidden.any(axis=0))[0]:
+        ok = ~hidden[:, x]
         for c in range(3):
-            out[y, ~ok, c] = np.interp(x[~ok], x[ok], out[y, ok, c])
+            out[~ok, x, c] = np.interp(y[~ok], y[ok], out[ok, x, c])
     return out
 
 
@@ -197,16 +206,15 @@ def behind(row: dict[str, str], frame: np.ndarray, hidden: np.ndarray, n: int, l
     """A frame without the Japanese, before the English goes on. `logo` is look().
 
     Text is filled. The logo is too large for that while the English is too faint to cover the fill: below a strength of
-    UNMIX[0] it is taken out of the mixture instead, from UNMIX[1] on it is filled, between them the two blend."""
+    LOGO[1] it is taken out of the mixture instead; from there on the English is solid, and what it leaves is filled."""
     k = strength(row, n)
     if not k:
         return frame.astype(float)
-    fill = 1.0 if logo is None else min(1.0, max(0.0, (k - UNMIX[0]) / (UNMIX[1] - UNMIX[0])))
-    if fill == 1:
+    if logo is None or k >= LOGO[1]:
         return filled(row, frame, hidden)
     out, on = frame.astype(float), outline()
     out[on] = ((out[on] - k * logo[on]) / (1 - k)).clip(0, 255)
-    return out + fill * (filled(row, frame, hidden) - out) if fill else out
+    return out
 
 
 def print_left(back: np.ndarray, logo: np.ndarray) -> float:
@@ -219,24 +227,25 @@ def print_left(back: np.ndarray, logo: np.ndarray) -> float:
 
 def fades(row: dict[str, str], film: np.ndarray, hidden: np.ndarray) -> list[tuple[int, float, int]]:
     """Every frame of the logo's fades: (frame, Japanese left as print_left() has it, pixels changed by more than taking a
-    logo of that strength out can change them, plus 40 levels: the picture is torn there)."""
-    logo, out = look(row, film), []
+    logo of that strength out can change them, plus 40 levels: the picture is torn there). Pixels under solid English don't count."""
+    logo, out, solid = look(row, film), [], np.asarray(picture(row).getchannel("A")) == 255
     first, last = int(row["first"]), int(row["last"])
     for n in [*range(first, first + int(row["in"])), *range(last + 1 - int(row["out"]), last + 1)]:
         k, back = strength(row, n), behind(row, film[n], hidden, n, logo)
         moved = np.abs(back - film[n]).max(axis=2) - 40
-        out.append((n, print_left(back, logo), int((moved > 255 * k).sum())))
+        seen = ~solid if english(row, n) == 1 else np.ones_like(solid)
+        out.append((n, print_left(back, logo), int((moved > 255 * k)[seen].sum())))
     return out
 
 
 def shown(row: dict[str, str], frame: np.ndarray, hidden: np.ndarray, n: int, logo: np.ndarray | None) -> Image.Image:
     """A frame as the game is to show it. `logo` is look()."""
-    k, letters = strength(row, n), picture(row)
+    k, letters = english(row, n), picture(row)
     im = Image.fromarray(behind(row, frame, hidden, n, logo).round().astype("uint8"))
     if row["layout"] == "logo":
         im.paste(letters.convert("RGB"), mask=letters.getchannel("A").point(lambda v: round(v * k)))
         return im
-    im.paste(EDGE, mask=letters.filter(ImageFilter.MaxFilter(3)).point(lambda v: round(v * k * 0.7)))
+    im.paste(EDGE, mask=letters.filter(ImageFilter.MaxFilter(3)).point(lambda v: round(v * k * EDGE_SHARE)))
     im.paste(ink(row), mask=letters.point(lambda v: round(v * k)))
     return im
 

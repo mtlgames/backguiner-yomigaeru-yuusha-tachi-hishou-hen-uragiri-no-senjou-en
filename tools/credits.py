@@ -2,9 +2,10 @@
 
     python -X utf8 tools/credits.py              -> work/mov/credits_MOV073.png, movies/scroll.tsv
 
-The names scroll up on plain black over the whole screen, frames FIRST to LAST; before and after stands a picture. Run
-tools/movies.py first. scroll.tsv is what the engine is to follow, straight lines between its points:
-  frame     from 0
+The names scroll up on plain black over the whole screen, frames FIRST to LAST; before and after stands a picture. The
+title comes in from frame RISES on, at the same speed, while the picture before still fades. Run tools/movies.py first.
+scroll.tsv is what the engine follows (tools/moviedata.py), straight lines between its points:
+  frame     from 0; in the last one the credits are gone
   row       the strip row at the top of the screen. Points are STEP frames apart: that evens out the measurement, which
             jumps up to 6 rows a frame where hardly any text is on screen
   strength  of the text in percent
@@ -19,8 +20,7 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[1]
 MOV = ROOT / "work/mov"
 W, H, STEP, BLACK = 320, 240, 100, 24
-# From 234 on the title already rises over the last of the picture, which fades out until 247 (phase 7: hide those rows too)
-NAME, FIRST, LAST = "MOV073", 248, 3347
+NAME, RISES, FIRST, LAST = "MOV073", 234, 248, 3347
 
 
 def frames(name: str, y0: int, y1: int) -> np.ndarray:
@@ -82,7 +82,10 @@ def main() -> int:
     image, pos = strip(fr)
     Image.fromarray(image).save(MOV / f"credits_{NAME}.png")
     print(f"{NAME}: {len(fr)} frames, strip of {image.shape[0]} rows")
-    lines = ["\t".join(map(str, (NAME, n + FIRST, row, strength))) for n, row, strength in points(fr, pos)]
+    found = points(fr, pos)
+    (_n, start, full), (n, row, _s) = found[:2]
+    found.insert(0, (RISES - FIRST, start - round((row - start) / n * (FIRST - RISES)), full))
+    lines = ["\t".join(map(str, (NAME, n + FIRST, row, strength))) for n, row, strength in found]
     (ROOT / "movies/scroll.tsv").write_text("\n".join(["movie\tframe\trow\tstrength", *lines]) + "\n", encoding="utf-8", newline="\n")
     return 0
 

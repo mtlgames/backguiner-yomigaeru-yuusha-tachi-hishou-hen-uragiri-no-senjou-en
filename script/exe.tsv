@@ -135,7 +135,7 @@ exe:0111EC	quote	草加 雫: heavy damage	Yikes! Gimme a break, will ya!	ひぇ�
 exe:01120C	quote	草加 雫: more damage	Ow, ow... This is baaad.	イテテ、やっばいなぁ～
 exe:011224	quote	草加 雫: light damage	Heh heh! That all ya got?	へへっ！効いてないぜ！
 exe:01123C	quote	矢代 要: special attack	Hee hee, I'll take you to[n]heaven in no time.	ふふっすぐにいかせてあげるからね
-exe:011260	quote	矢代 要: withdraws	Sorry! I can't move anymore.	ソーリー、もううごけないわ
+exe:011260	quote	矢代 要: withdraws	Sorry, hon! I can't move anymore.	ソーリー、もううごけないわ
 exe:01127C	quote	矢代 要: can't move	Too early to go down, hon![n]I know you've got more in you!	ダウンするには早いデス[n]まだやれるハズネ！
 exe:0112A8	quote	矢代 要: heavy damage	Please... I really can't[n]take any more...	お願い[n]もうホントにダメなの…
 exe:0112C8	quote	矢代 要: more damage	Aahn! Not there![n]I told you, not there!	あぁん！[n]そこはだめだったらぁ
@@ -258,7 +258,7 @@ exe:011F24	profile	about マサミツ	One of the Death Dragons of the Rigolz.[n]
 exe:011F74	profile	about 小太郎	A mysterious child who calls Shin "Raizetsu."[n]It seems he is really a demon.	「慎」を「ライゼツ」と呼ぶ謎の子供。実体は妖魔であるらしい。
 exe:011FB4	profile	about 湊 響子	Age 27. A captain from the Air Force who came to[n]take Segawa's place. She was Segawa's junior in their[n]student days and is passionate about rescuing her.	２７歳。瀬川の後任としてやってきた空自出身の隊長。学生時代の瀬川の後輩でもあり、瀬川救出に情熱を燃やす。
 exe:012020	profile	about 鈴木 舞子	Age 19. The Mobile Unit saved her from the[n]Rigolz, then recruited her when she proved[n]able to pilot a Shell. Not being a regular police[n]officer, she can be a little too relaxed.	１９歳。リゴルズに襲われたところを特機隊によって救出、その後シェルの適性を認められ入隊。正規の警察官でないため緊張感に欠けた面がある。
-exe:0120A8	profile	about 苗場 菜々美	Age 19. Her aptitude was noticed when she had[n]only just become a policewoman, and she joined[n]the Mobile Unit as its newest member. Her childlike[n]personality makes her seem younger than she is.	１９歳。婦警になりたてで適性を認められ、特機隊に入隊した新人。子どもっぽい性格のため年齢よりも幼く見える。
+exe:0120A8	profile	about 苗場 菜々美	Age 19. Her aptitude was noticed when she had[n]only just become a policewoman, and she joined[n]the Mobile Unit as a rookie. Her childlike[n]personality makes her seem younger than she is.	１９歳。婦警になりたてで適性を認められ、特機隊に入隊した新人。子どもっぽい性格のため年齢よりも幼く見える。
 exe:012114	profile	about 宮下 絵里	Age 22. A firearms expert in charge of rear support.[n]She is often paired with Shizuku, and keeping[n]Shizuku in line has practically become her job.	２２歳。銃器のエキスパートで後方支援担当。雫とコンビを組むことが多く、雫に対するツッコミ役が任務のようなものになっている。
 exe:012190	profile	about 草加 雫	Age 20. An expert in bomb disposal, and the[n]hot-blooded problem child of the Mobile Unit. She has[n]a rough tongue, but also an unexpectedly kind side.	２０歳。爆発物処理のエキスパート。とにかく血の気の多い特機隊内の問題児。言葉はきついが、意外に優しい一面もある。
 exe:012204	profile	about 矢代 要	Age 24. Half American, the daughter of a U.S.[n]Navy officer. She holds a black belt in judo and[n]excels at hand-to-hand combat. A little too sexy[n]for her own good, and utterly carefree.	２４歳。アメリカ海軍将校を父に持つハーフ。柔道の有段者で格闘戦が得意。やや色気過剰で、脳天気な性格をしている。
@@ -483,7 +483,7 @@ exe:014188	map_pop		Burning Gauge Max	ﾊﾞｰﾆﾝｸﾞｹﾞｰｼﾞMAX
 exe:0141C8	weapon_power		Heal[x:36][mono][half]%4d	回復力%4d
 exe:0141D4	weapon_effect		Lowers Synchro Level by %d%%	ｼﾝｸﾛﾚﾍﾞﾙ低下率 %3d[&]%%
 exe:0141EC	weapon_power		Power[x:36][mono][half]%4d	攻撃力%4d
-exe:0141F8	weapon_power		(Force%4d)	 （破壊力%4d）
+exe:0141F8	weapon_power		(Force %4d)	 （破壊力%4d）
 exe:014208	weapon_range		Range %d-%d	射程 %d~%d
 exe:014214	weapon_kind		Mind Attack	精神攻撃
 exe:014220	weapon_kind		Hit %d%%	命中率%3d[&]%%
