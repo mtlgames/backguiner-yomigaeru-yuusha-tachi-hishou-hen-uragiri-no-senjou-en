@@ -115,7 +115,7 @@ MOV047:07	movie	草加	Aw, man. Wonder how this is[n]gonna turn out.	あーあ�
 MOV048:01	movie	警官	That was Segawa-san just now, right?	今のって、瀬川さんだよな	7.2	9.6
 MOV048:02	movie	警官	I heard she was missing.[n]I guess she's back.	行方不明って聞いたけど、戻ってきたんだ	9.8	13.3
 MOV048:03	movie	警官	She always says hello with a smile,	いつも笑って挨拶してたけど	13.4	15.8
-MOV048:04	movie	警官	but today Segawa-san had no presence.[n]She seemed so cold.	今日の瀬川さん、気配がないっていうか、冷たいっていうか	16.0	20.6
+MOV048:04	movie	警官	but today it's like Segawa-san[n]isn't there. Or she's just... cold.	今日の瀬川さん、気配がないっていうか、冷たいっていうか	16.0	20.6
 MOV048:05	movie	草加	C-Captain Segawa!	せ、瀬川隊長！	32.0	33.7
 MOV048:06	movie	草加	Captain Segawa, thank[n]goodness you're safe!	瀬川隊長、よくご無事で！	34.0	37.4
 MOV048:07	movie	宮下	Captain!	隊長！	37.5	38.5
@@ -272,7 +272,7 @@ MOV063:01	movie	草加	Man, that's one deep hole.	しかし、深え穴だな	3.
 MOV063:02	movie	草加	So they work on energy way down there.	こんな下でエネルギー開発やってんだ	5.7	8.1
 MOV063:03	movie	苗場	Word from the Ground Force people.	陸自さんから情報が入りました	8.2	10.4
 MOV063:04	movie	苗場	They examined the enemy wrecks. The data[n]on New Element energy was already sent.	敵の残骸を調べたところ、すでに新元素エネルギーの開発データは送信された模様	10.5	16.3
-MOV063:05	movie	宮下	It's like Shizuku said.[n]We might really see a giant robot.	雫じゃないけど、本当に巨大ロボットが出てくるかもね	16.6	20.6
+MOV063:05	movie	宮下	Not to sound like Shizuku, but we[n]might really see a giant robot.	雫じゃないけど、本当に巨大ロボットが出てくるかもね	16.6	20.6
 MOV063:06	movie	草加	Gimme a break!	冗談じゃないよ	20.8	22.3
 MOV063:07	movie	草加	Go do this on some other planet!	こんなこと他の星でやってくれ	22.4	24.8
 MOV064:01	movie	男性	Whoa! What the heck!?	うおー！ なんだなんだ！	5.4	7.9
@@ -316,8 +316,8 @@ MOV069:01	movie	水樹	Ugh! Another creepy one!	うげっ、また気持ち悪�
 MOV069:02	movie	ギジュウ	You have done well to come this far.	よくここまで来られましたな	18.2	21.0
 MOV069:03	movie	ギジュウ	Now I shall be your opponent.	これより私めがお相手いたそう	21.1	24.3
 MOV069:04	movie	鈴音	Giju!	ギジュウ！	24.4	25.4
-MOV069:05	movie	水樹	Suzune, you know him?	知ってるのか、鈴音！	25.5	26.7
-MOV069:06	movie	鈴音	Because of him, we were doomed[n]to a past of endless battle!	あいつのために、私たちは過去において戦い続ける定めとなったのです！	26.8	32.0
+MOV069:05	movie	水樹	Know him, Suzune?	知ってるのか、鈴音！	25.5	26.7
+MOV069:06	movie	鈴音	Because of him, long ago we were[n]doomed to fight without end!	あいつのために、私たちは過去において戦い続ける定めとなったのです！	26.8	32.0
 MOV070:01	movie	ギジュウ	Well, well, Suzune-dono. You have[n]grown to resemble your mother.	これは鈴音殿、母上に似てきましたな	5.6	9.8
 MOV070:02	movie	鈴音	Don't you dare speak[n]of my mother, you traitor!	貴様のような奴が母上のことを口にするな！ 裏切り者め！	10.0	14.8
 MOV070:03	movie	ジュリ	Father!	父上！	18.7	20.1
@@ -351,7 +351,7 @@ MOV075:12	movie	朱鷺丸	I alone suffice!	この俺様一人で十分じゃ！	
 MOV075:13	movie	鈴音	Brother, please!	ちょっと、兄上！	48.9	51.1
 MOV075:14	movie	水樹	What's with him?[n]He's got the wrong century.	なんだ、あの時代錯誤したやつ	52.2	54.9
 MOV075:15	movie	水樹	A kimono, these days?[n]And he's got a sword!	今時着物着て、刀まで差してやがるぜ	55.0	57.7
-MOV075:16	movie	緑川	Look who's talking.[n]You wear one, too.	そういうあんたも着物着ているじゃない	57.8	60.2
+MOV075:16	movie	緑川	Says the guy wearing[n]one himself.	そういうあんたも着物着ているじゃない	57.8	60.2
 MOV075:17	movie	水樹	What!? Why am I wearing this?	何！？ なんで俺がこんなのを？	60.3	63.8
 MOV075:18	movie	水樹	Come to think of it, where are we?	そういや、ここはどこだ？	63.9	65.9
 MOV075:19	movie	水樹	Where'd the city go?	街はどこ行ったんだ？	66.0	68.2

@@ -26,3 +26,4 @@ One line each: the skill file it belongs in, then the fact.
 - `references/translation.md` §Voiced FMV: whisper fills silence and music with stock phrases ("ご視聴ありがとうございました", "次回予告"). Two whole-file passes (plain; voice detection plus a names prompt) and then 10-20 s clips of what differs settled nearly every line; a third whole-file pass added nothing.
 - `references/emulator-qa.md`: a window drawn later wipes the end of a label before it with its leading blanks, and the width gate can't see it: look at every fixed label next to a number.
 - `scripts/hooks/guard_bash.py`: it lets `python -` with no input through, which opens an endless prompt; worth blocking.
+- `scripts/qa_gate.py` (verdict): "None. <a comment>" under Critical or Important counts as a finding and turns an ok into an issue; ask the reviewer for a bare "None", or let the script accept a line that starts with "None.".

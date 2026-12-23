@@ -56,6 +56,22 @@ English for the movies, all drawn at run time by the engine (phase 7), nothing r
   silence); only a song: `036`, `073` (D16). `BTL.STR` (6.5 minutes of battle animations) was only transcribed by machine: one shouted
   attack name at most, and the battle quotes are printed as text, so it has no subtitles, as in the prequel.
 - `movies/cards.tsv` (G26-G29, G31-G34): frames, boxes and layout; `tools/movtext.py` draws them to `graphics/en/movies/` and
-  explains the columns.
+  explains the columns. How to take the Japanese away: below.
 - `movies/credits.tsv` (G30): 160 lines at their row in the strip; `tools/credits.py` measures the scroll (`movies/scroll.tsv`) and
   joins the strip. `MOV073`: scrolls from frame 248 to 3347; the title already rises over the fading picture in frames 234-247.
+
+Cards on a picture: the strokes (`_jp.png`) are filled, each row straight between the pixels beside them, and the English is
+blended on. The staff cards have no test for Japanese left (white can also be the drawing): look at `work/gfx/movie_cards.png`.
+
+The opening's logo (`MOV036:c0`, frames 221-339; the same as in disc 3's repo) needs more:
+- Its strokes are the outline of `WALL1` 95, which stands on the same pixels, grown by two; its English has an alpha channel.
+- Its fades are straight lines of 30 and 36 frames (`movtext.py --measure` prints measured/used strength). The logo is too large to
+  fill while the English is faint: the robot and the ship behind it would be torn into streaks. There it is taken out of the mixture:
+  `(frame - k * logo) / (1 - k)` on the pixels of `WALL1` 95, k = strength. `logo` is the logo **as the movie shows it**, the mean of the
+  frames at full strength (`movtext.look()`, 11,665 pixels): `WALL1` 95 itself has other levels and leaves coloured outlines.
+- From k = 0.35 to 0.65 this blends over to the fill (`UNMIX`), as noise grows with 1 / (1 - k).
+- `tools/phase6.py` fails on orange of the Japanese outside strokes and English, and on any frame of the fades with a torn picture or
+  Japanese left.
+
+The engine must do the same as `movtext.shown()`, with `behind()` for the picture under the English. `look()` is made from the
+player's disc when the build runs, never committed.

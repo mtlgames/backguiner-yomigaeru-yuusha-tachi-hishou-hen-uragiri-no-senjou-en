@@ -8,8 +8,10 @@ import hashlib
 import re
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+import numpy as np
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -55,9 +57,33 @@ def pictures() -> list[str]:
 
 
 def cards() -> list[str]:
-    """Movie cards whose drawn lettering is missing or older than movies/cards.tsv (cards() checks the frame numbers)."""
-    return [r["id"] for r in movtext.cards() if not movtext.path(r).exists() or not movtext.path(r, "_jp").exists()
-            or Image.open(movtext.path(r)).tobytes() != movtext.picture(r).tobytes()]
+    """Movie cards whose lettering or strokes to fill are missing or older than movies/cards.tsv and tools/movtext.py (cards()
+    checks the frame numbers), and the logo card if Japanese shows past the strokes and the English, or if a frame of its
+    fades still has the Japanese or a torn picture (filling there tears thousands of pixels)."""
+    by_movie = {}
+    for r in movtext.cards():
+        by_movie.setdefault(movtext.movie(r), []).append(r)
+    with ThreadPoolExecutor(3) as pool:  # not more: a decoded movie takes up to 1 GB
+        return sum(pool.map(cards_of, by_movie, by_movie.values()), [])
+
+
+def cards_of(name: str, rows: list[dict[str, str]]) -> list[str]:
+    bad, film = [], movtext.decode(name)
+    for r in rows:
+        ink, jp = movtext.path(r), movtext.path(r, "_jp")
+        if not ink.exists() or not jp.exists() or Image.open(ink).tobytes() != movtext.picture(r).tobytes():
+            bad.append(r["id"])
+            continue
+        hidden = np.asarray(Image.open(jp).convert("L")) > 0
+        if (hidden != movtext.strokes(r, film)).any():
+            bad.append(f"{r['id']} (_jp)")
+        if r["layout"] != "logo":
+            continue
+        if n := movtext.left(r, film, hidden):
+            bad.append(f"{r['id']} ({n} pixels of the Japanese left)")
+        if frames := [str(n) for n, japanese, torn in movtext.fades(r, film, hidden) if abs(japanese) > 0.06 or torn > 100]:
+            bad.append(f"{r['id']} (picture torn or Japanese left in the fades: frames {' '.join(frames)})")
+    return bad
 
 
 def speech() -> tuple[list[str], list[str]]:
