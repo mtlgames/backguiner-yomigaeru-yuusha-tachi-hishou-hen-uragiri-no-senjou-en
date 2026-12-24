@@ -32,7 +32,7 @@ id	box	speaker	en	jp
 036:0f05	talk	ジュリ	Grobex! Where are you!?[wait]	グローベックスはおるか！[wait]
 036:0f51	talk	グローベックス	[pause]Eee-hee-hee-hee! [pause]Why, if it isn't Juri-sama.[n][pause]What brings you here today?[wait]	[pause]イーヒッヒッヒ。[pause]やあ、これは、ジュリ様。[pause][n]今日は何のご用で？[wait]
 036:0fbc	talk	ジュリ	The humans are up to something strange.[n][pause][pause]How goes the research on the New Element[n]energy we just acquired?[wait]	人間共が妙な動きをしておる。[pause][pause][n]先ほど手に入れた新元素エネルギーの研究は[n]進んでおるのか？[wait]
-036:1049	talk	グローベックス	Ah, yes. [pause][pause]It is already complete.[wait]	はい。[pause][pause][n]すでに完成しております。[wait]
+036:1049	talk	グローベックス	Ah, yes. [pause][pause]The machine is already complete.[wait]	はい。[pause][pause][n]すでに完成しております。[wait]
 036:10b7	talk	ジュリ	Oh, [pause]splendid! [pause][pause]But who will pilot it?[wait]	おお、[pause]そうか！[pause][pause][n]しかし、誰が乗るのだ？[wait]
 036:1114	talk	グローベックス	[pause]Eee-hee-hee-hee![n][pause][pause]As for that, [pause]the pilot is right here![wait]	[pause]イーヒッヒッヒ。[pause][pause][n]それなら、[pause]ここにおりますとも。[wait]
 036:1174	talk	ジュリ	Here? [pause][pause]Surely you don't mean yourself?[wait]	ここ？[pause][pause][n]もしや、お前が？[wait]

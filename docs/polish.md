@@ -52,7 +52,14 @@ Findings of the visual QA (phase 8, 2026-12-23) that were not applied; the other
 - [x] `exe:012AD4` a cleared game in the save list says "Awakening Chapter" without "BackGuiner": kept, both need 167 px and the slot has 152.
 - [x] `MOV073` frame 234, a black strip at the bottom: kept, the first line of the credits rises there and its Japanese is covered.
 - [x] `MOV064:c1` a small light spot above the window behind "Later": first kept, then fixed after the playtest (`docs/bugs.md`): it was a
-  stroke of the Japanese just outside the box in `movies/cards.tsv`.
+  stroke of the Japanese just outside the box in `movies/cards.tsv`. The lower edge of the roof still has a step behind "Days Later" while the
+  card stands: kept (D22), the picture under the Japanese isn't on the disc.
+- [x] `MOV066:c1` faint upright streaks in the water where the Japanese stood, partly behind the subtitle: kept (D22), hardly seen at zoom 2.
+- [x] Minors of the story passes after the playtest: `MOV053:25`, `MOV053:26`, `MOV058:04`, `036:1049` applied. `exe:011BEC` Suzune's "Out of
+  the waaay!" without a please: kept, the Japanese is as bare.
+- [x] The weapons' chants (`exe:0146F4` to `exe:014850`) stood flush left where the original centres its lines: fixed after the playtest.
+- [x] Card "Mizuha Appears" (stage 13), the M over a light unit; "Synchro" in the battle menu, green or red on the olive bar: kept, readable in
+  the full shots, and the colours and the bar are the original's.
 - [x] `MOV036`, `MOV064`: faint marks round the removed Japanese for a fraction of a second while a card fades: kept (D22). Wider masks and
   other tolerances were compared at zoom 2; they smear faces while the card stands.
 - [x] `talk10` "for today," on a sheet: a misread, the script and the zoomed shot have a period.
