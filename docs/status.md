@@ -2,7 +2,7 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 9. Release built and verified 2026-12-24, not published (`python -X utf8 tools/release.py --version 1.0 --force`).
+- **Phase:** 9. v1.0 built, verified and published 2026-12-24 (GitHub release `v1.0`; built with `python -X utf8 tools/release.py --version 1.0 --force`).
 - **Done:** phase 0 (setup). Phase 1: same engine as the prequel; archives, compression, scripts, text codes, fonts, name
   tables and EXE strings are documented in `docs/re/` and tested on these discs. Phase 2: `tools/debug/` reaches every stage,
   menu, battle screen, story scene and movie of both discs from a cold boot, shows any string in the game's own windows and edits
@@ -20,7 +20,7 @@ Updated at the end of every session. Keep it to what the next session needs; his
   `work/playtest/`). Every report line is fixed or ruled in `docs/bugs.md`; the worst: chapter 16 could not be won and showing a pilot's disc
   to the guard in chapter 11 crashed, both from jumps that kept their old target (`tak.targets()`). `tools/release.py` builds, gates and
   packs `release/BackGuiner_Soaring_EN_v1.0.zip`.
-- **Next:** the owner publishes the zip, or says so; nothing was published. Then the player reports in GitHub issues.
+- **Next:** the player reports in GitHub issues. The owner's human QA session of 2026-12-24 filed no reports.
   - After any change to the build the tour is out of date: redo it as in `docs/re/debug.md` §QA tour (about 15 minutes, sheets with the
     same pixels keep their verdict), so collect fixes before building. After a text change also `python -X utf8 tools/storypass.py`.
   - About 2 KB are left for more text in the executable; how to get more: `docs/re/engine.md` §Memory.

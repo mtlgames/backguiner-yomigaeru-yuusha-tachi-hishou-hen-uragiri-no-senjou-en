@@ -17,7 +17,7 @@ Read files in parts (offset/limit): a whole-file read over 4 KB may come back as
 SESSION folder, not the shared scratchpad: other playtesters run beside you and use the same names.
 
 ## The loop
-`PLAY` = `python -X utf8 C:/Users/nathan/.claude/plugins/marketplaces/retro-translation/skills/translate-retro-game/scripts/play.py`
+`PLAY` = `python -X utf8 ~/.claude/plugins/marketplaces/retro-translation/skills/translate-retro-game/scripts/play.py`
 (the folder `python tools/skill.py` prints, plus `/scripts/play.py`), run from the repo root.
 ```
 PLAY SESSION circle                                      # press circle, wait 60 frames
