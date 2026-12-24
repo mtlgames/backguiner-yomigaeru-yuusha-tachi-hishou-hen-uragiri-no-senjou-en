@@ -1,7 +1,7 @@
 # Event scripts (`TALK.BPE`, magic `TAK`)
 
 **Verified** (`tests/test_formats.py`, parser `tools/tak.py dis|stats`): all 68 non-empty entries parse to the last byte,
-every entry point and all 1958 branch offsets land on an instruction, every string ends at its only zero, and the opcodes
+every entry point and all 1960 branch offsets land on an instruction, every string ends at its only zero, and the opcodes
 that take a string are exactly those the game's own table marks so.
 
 ## File and instruction
@@ -26,7 +26,9 @@ the low bits the least number of them. Ops 5A-61 are new in this game.
 ## Branches: patch these when text moves
 A u16 of 0x100 or more is a file offset; a smaller one is an entry number. The jump routine 800283FC is called by the
 handlers of 02, 09, 0A, 0B, 0C, 14-19, 1F, 42, 4B, 5F and 60, and by no other; 03 and 45 set targets their own way (as in the prequel).
-`tak.targets()` holds the argument positions.
+`tak.targets()` holds the argument positions. 09, 0A, 0B and 0C take any number of flags and then the target (80029094,
+80029140, 800291EC, 800292AC): it is always the last argument. Until the first release candidate the code took argument 1 or 2:
+the branches `016:0d43` and `061:32b7` stayed behind when the text moved, and stage 16 sent out a "Mizuha" instead of the Final Ranbil.
 
 ## Entries
 File indexes (the game's number is one higher). Characters of text without speaker names: about 67,500.

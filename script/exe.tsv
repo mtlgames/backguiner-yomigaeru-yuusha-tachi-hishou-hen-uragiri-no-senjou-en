@@ -329,7 +329,7 @@ exe:0130D4	option_menu		[x:29]Events[x:96][n][x:33]Music[x:96][n][x:18]Character
 exe:0130FC	title_menu		[x:15]New Game[x:84][n][x:14]Load Data[x:84][n][x:22]Options[x:84]	ゲームスタート[n] データロード [n]  オプション  
 exe:01312C	push_start		[f1000][x:36]PUSH START BUTTON	[f1000]ＰＵＳＨ　ＳＴＡＲＴ　ＢＵＴＴＯＮ
 exe:013150	replay_page		[x:8]Page %d/%d	[half] %d/%d[/half]ﾍﾟｰｼﾞ
-exe:013160	replay_head		Whose introduction do you want?	どのキャラ紹介を見ますか？
+exe:013160	replay_head		Which character would you like to see?	どのキャラ紹介を見ますか？
 exe:01317C	replay_head		Which track would you like to play?	どの曲を再生しますか？
 exe:013194	replay_head		Which event would you like to see?	どのイベントを見ますか？
 exe:0131B0	replay_list		Guiner Change[x:90]Suzune Aso > Mizuha	ｶﾞｲﾅｰ変身    麻生 鈴音　 → ミズハ
@@ -511,11 +511,11 @@ exe:014364	unit_name		[mono][half]UNIT[x:40][vwf]%s	[half]UNIT %s
 exe:014370	level_line			[half]LV%3d EXP%3d
 exe:014380	list_page			PAGE[n] %d/%d
 exe:0143A4	unit_help		Focus the mind to raise the Synchro Level[n]	[half]精神集中して、シンクロレベルをアップする[n]
-exe:0143D0	unit_help		Synchro Level is down[x:212]BP Cost[x:262][mono][half]  0	シンクロレベル低下中　　　　　　　　必要BP   0
+exe:0143D0	unit_help		Synchro Level is down[x:216]BP Cost[x:262][mono][half]  0	シンクロレベル低下中　　　　　　　　必要BP   0
 exe:014400	unit_cost		BP Cost  [mono][half]%2d	必要BP  %2d
 exe:01440C	unit_help		Guiner awakening: [c:D]%s[c:F]	ガイナー：[c:D]%s[c:F]の覚醒
-exe:014424	unit_help		Awaken as a Guiner (Synchro Level %d or higher)[n]%s[x:212]BP Cost[x:262][mono][half]%3d	ガイナーとして覚醒する（ｼﾝｸﾛﾚﾍﾞﾙ%d以上）[n]%-40s[half]必要BP %3d
-exe:014460	unit_help		Go all out for a while: Move +3, attack +50%%,[n]and half damage taken[x:212]BP Cost[x:262][mono][half]%3d	[half]気力を全開して、一時的に能力アップする[n]移動力+3 攻撃50[&]%%UP ダメージ半減　必要BP %3d
+exe:014424	unit_help		Awaken as a Guiner (Synchro Level %d or higher)[n]%s[x:216]BP Cost[x:262][mono][half]%3d	ガイナーとして覚醒する（ｼﾝｸﾛﾚﾍﾞﾙ%d以上）[n]%-40s[half]必要BP %3d
+exe:014460	unit_help		Go all out for a while: Move +3, attack +50%%,[n]and half damage taken[x:216]BP Cost[x:262][mono][half]%3d	[half]気力を全開して、一時的に能力アップする[n]移動力+3 攻撃50[&]%%UP ダメージ半減　必要BP %3d
 exe:0144B8	unit_help		End this unit's action where it stands	[half]現在位置で行動終了する
 exe:0144E8	action_menu		%s[c:%c]Synchro[c:F][n][c:%c]%s[c:F][n]End Action	%s[c:%c]ｼﾝｸﾛ[c:F][n][c:%c]%s[c:F][n]行動終了
 exe:014508	action_menu		Guiner Change	ｶﾞｲﾅｰﾁｪﾝｼﾞ
@@ -525,13 +525,13 @@ exe:01452C	equip_note		[x:15]Can't swap fixed gear	固定装備は交換でき�
 exe:014558	equip_prompt		[x:35]Is this gear OK?  	この装備でいいですか？　
 exe:014574	equip_choice		OK[n]Redo	ＯＫ[n]やり直す
 exe:014584	equip_prompt		[x:18]Restore defaults?  	通常装備に戻しますか？　
-exe:0145A0	equip_choice		Restore[n]Redo	戻す[n]やり直す
+exe:0145A0	equip_choice		Restore[n]Go back	戻す[n]やり直す
 exe:0145B0	exp_gain			[half]EXP +%d
 exe:0145BC	exp_gain		[mono][half][clear]LEVEL UP	[clear]ﾚﾍﾞﾙｱｯﾌﾟ
-exe:0145C8	battle_pop		Synchro Down	ｼﾝｸﾛﾚﾍﾞﾙ低下
+exe:0145C8	battle_pop		[x:3]Synchro Down	ｼﾝｸﾛﾚﾍﾞﾙ低下
 exe:0145D8	battle_pop			[half]HP  -%d
 exe:0145E4	saved_pop		[x:13]Healed with %s	%sで回復
-exe:0145F0	battle_pop		Self-Repair	[half]自己修復
+exe:0145F0	battle_pop		[x:10]Self-Repair	[half]自己修復
 exe:0145FC	battle_pop			[clear][half]HP  +%d
 exe:014608	battle_gauge			[half]HP %4d/%4d
 exe:014614	battle_gauge		[mono][half][n]SYNCHRO  %3d	[n]ｼﾝｸﾛﾚﾍﾞﾙ  %3d
@@ -552,14 +552,14 @@ exe:014824	chant	水樹 慎, transformed: ﾃﾞｯﾄﾞﾘｰ･ｸﾗｽﾀ�
 exe:014850	chant	水樹 慎, transformed: ｿｳﾙ･ﾎﾞﾙｹｲﾄ	[f1000]With all my rage in this hand...[n]shatter!	[f1000]俺の怒りをこの手に込めて[n]　　　　砕け！
 exe:0148BC	forecast_one		Synchro Level -%d%%	ｼﾝｸﾛﾚﾍﾞﾙ低下[half] [/half][wide]%d[/wide]％
 exe:0148D4	forecast_one		Expected Damage %d	予測ダメージ[half] [/half][wide]%d[/wide]
-exe:0148E8	forecast_one		HP Restored %d	ＨＰ回復量[half] [/half][wide]%d[/wide]
+exe:0148E8	forecast_one		HP Recovery %d	ＨＰ回復量[half] [/half][wide]%d[/wide]
 exe:0148FC	forecast_one		Ammo Resupply	弾薬補給
 exe:014908	forecast_bombs		%s: %d Left	%s 射出可能数 [wide]%d[/wide]
 exe:01491C	forecast_all		Units in Range %d[n]	有効範囲内[half] [/half][wide]%d[/wide]体[n]
 exe:014934	forecast_all		Average Hit %d%%	平均命中率[half] [/half][wide]%d[/wide]％
 exe:014948	forecast_sum		Average Synchro -%d%%	平均ｼﾝｸﾛﾚﾍﾞﾙ低下[half] [/half][wide]%d[/wide]％
 exe:014964	forecast_sum		Average Damage %d	平均ダメージ[half] [/half][wide]%d[/wide]
-exe:014978	forecast_sum		Average HP Restored %d	平均ＨＰ回復量[half] [/half][wide]%d[/wide]
+exe:014978	forecast_sum		Average HP Recovery %d	平均ＨＰ回復量[half] [/half][wide]%d[/wide]
 exe:06C900	disc		Final Chapter	完結編
 exe:06C908	disc		Soaring Chapter	飛翔編
 exe:06C910	disc		Awakening Chapter	覚醒編

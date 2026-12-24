@@ -43,10 +43,14 @@ def mask(text: str, face: ImageFont.FreeTypeFont, x: float, y: float, slant: flo
     """One line, its middle at x and its baseline at y, as a screen-sized mask BIG times larger."""
     m = Image.new("L", (W * BIG, H * BIG))
     d = ImageDraw.Draw(m)
-    width = sum(face.getlength(c) + spacing * BIG for c in text) - spacing * BIG
+    title_f = face.getname()[0] == "Abril Fatface" and "F" in text
+    width = sum(face.getlength(c) + spacing * BIG for c in text) - spacing * BIG + title_f * BIG
     at = x * BIG - width / 2
     for c in text:
         d.text((at, y * BIG), c, font=face, fill=255, anchor="ls")
+        if title_f and c == "F":  # its wide foot makes it an E at this size ("Eierce"): cut the foot short, 1 px of air after it
+            d.rectangle([at + face.size * 0.42, y * BIG - face.size * 0.19, at + face.getlength(c), y * BIG], fill=0)
+            at += BIG
         at += face.getlength(c) + spacing * BIG
     if slant:
         m = m.transform(m.size, Image.AFFINE, (1, slant, -slant * y * BIG, 0, 1, 0), Image.BICUBIC)

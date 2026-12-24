@@ -75,11 +75,9 @@ def targets(ins: Ins) -> list[int]:
     n = len(ins.args)
     if ins.op in (0x02, 0x03, 0x45):
         return [0]
-    if ins.op in (0x09, 0x0A):
-        return [1]
-    if ins.op == 0x0B:
+    if 0x09 <= ins.op <= 0x0C:  # any number of flags, then the target
         return [n - 1]
-    if ins.op == 0x0C or 0x14 <= ins.op <= 0x19:
+    if 0x14 <= ins.op <= 0x19:
         return [2]
     if ins.op == 0x1F:
         return list(range(n - 1))

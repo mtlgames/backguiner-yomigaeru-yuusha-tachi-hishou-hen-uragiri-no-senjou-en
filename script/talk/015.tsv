@@ -4,7 +4,7 @@ id	box	speaker	en	jp
 015:090f	win1		Open the valve?[n]  	バルブを開きますか？[n]　
 015:092d	choice		Open the valve[n]Do nothing	バルブを開く[n]何もしない
 015:0a60	talk	グローベックス	Hmm... So they stopped the explosion. No matter![n]I made off with the research data all the same...[wait]	フム…、爆発を阻止しおったか。[n]まあいいじゃろう、研究データを奪うことは[n]成功したのだから…[wait]
-015:0aee	win1		Pressure rising in the emergency valves. Now at 	緊急手動バルブ内　圧力上昇中  現在 [wide]
+015:0aee	win1		Pressure rising in an emergency valve. Now at 	緊急手動バルブ内　圧力上昇中  現在 [wide]
 015:0b22	win1		%[n][c:E]Warning: danger of explosion above 100%[n][c:F]Pressure goes up 10% every turn[wait]	[/wide]％[n][c:E]警告：１００％を超えると爆発の危険性があります[n]　　　[c:F]内圧上昇率　毎ターン １０％[wait]
 015:0ba8	talk	湊 響子	Damn! The pipeline...[wait]	しまった！[n]パイプラインが…[wait]
 015:0e73	talk	湊 響子	Everyone, listen closely. We've just learned[n]that the Rigolz attack destroyed the central[n]control room of this chemical plant.[wait]	みんな、よく聞いて。[n]リゴルズの攻撃で、この化学プラントの中央制御室が[n]破壊されたという情報が入ったわ。[wait]

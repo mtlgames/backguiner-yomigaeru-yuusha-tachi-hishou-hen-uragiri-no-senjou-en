@@ -66,7 +66,9 @@ class FormatTest(unittest.TestCase):
                     self.assertEqual(s.index(0), len(s) - 1)
                     s[:-1].decode("cp932")
                     texts += 1
-        self.assertEqual((branches, texts), (1958, 4612))
+                if 0x09 <= ins.op <= 0x0C:  # any number of flags, then the target: a missed one stays behind when text moves
+                    self.assertEqual(tak.targets(ins), [len(ins.args) - 1])
+        self.assertEqual((branches, texts), (1960, 4612))
 
     def test_status_names(self):
         for raw, size, count in zip(self.entries("STATUS.BPE"), (34, 50, 32), (111, 62, 180)):

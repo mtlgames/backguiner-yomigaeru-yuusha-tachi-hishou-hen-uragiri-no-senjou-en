@@ -267,6 +267,10 @@ for no, entries in pairs(STORY) do
   end
 end
 
+-- The security guard looks at the pilots' discs: a branch on several flags (0C) that stayed behind when the text moved.
+S.posters = { hold = 900, code = code(op(0x07, { 0x7D }), op(0x07, { 0x80 }), op(0x05, 61, 0xC9)), expect = { 61, 0xC9 },
+              keys = "200 circle;200 circle;200 circle" }
+
 -- Movies: the script stands right behind the play instruction (7 bytes) while one runs.
 for n = 33, 75 do
   S[string.format("mov%02d", n)] = { stage = n > 53 and 14 or 10, hold = 300, code = code(op(0x2B, n)), ok = function(G)

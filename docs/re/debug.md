@@ -16,6 +16,7 @@ no save of a player. `python -X utf8 tools/debug/regen.py` proves all of it (6-3
 | `stress.py` | saves with extreme values (widest pilot, unit and weapon names, full and lowest numbers, a full card, a full card of the prequel) and their menus, both builds |
 | `qasheets.py` | review sheets, English beside the original, from the shots of the tour |
 | `cover.py` | which translated strings no scene or viewer page drew; `docs/text_unshown.tsv` waives with a reason |
+| `cheat.lua` | agent playtests (`docs/playtester-brief.md`): the player's units don't lose HP, enemies have 1 HP |
 | `tools/phase8.py` | the phase-8 check: all shots newer than the build, verdicts, coverage, centring, story, smoke |
 
 ### QA tour
@@ -86,7 +87,7 @@ tail is still missing. The warp waits for the word at 8006CB60 (09070501) as wel
 | 8007B0B8, 8007ADD0 | 8007D968, 8007D7C0 | variables (s16: 83 turn, 85 stage, 87 P modules), flags |
 | 8006A630, 8006A51C, 8006A274 | 8006CE08, 8006CCF4, 8006C9D4 | script buffers, loaded numbers, context pointer |
 | 8007F042, 8007F650 | 80081902, 80081F38 | script running, copy of the save header |
-| 800938B0 | 800961D8 | unit pointers (count 80081F56); in a unit +24 synchro, +26 burning, +28 EXP |
+| 800938B0 | 800961D8 | unit pointers + side * C0 (counts 80081F56 / 57); in a unit +22 HP, +24 synchro, +26 burning, +28 EXP |
 
 More data: current window 8006C8D8; disc in the drive 80081909; back-to-title flag 8006CAB5; part of the series 80081FA4 (0 覚醒編,
 1 飛翔編); finished flags 80081FA5. Last stage of each part 8006C918 (09 12 1B), last one on its first disc 8006C920 (05 0D 16).
@@ -107,4 +108,6 @@ Tables of the options menu: events 800687F4 (stage u8, disc u8, string at +4), s
 `BISLPS-01446BG` + slot, the prequel's `BISLPS-01217BG` + slot; same layout. Checksums: 27E over 200-27D and 1580 over 200-157F.
 A save with turn 1000 goes on with the story after that stage. Stage 13 cleared loads on disc 1 only (disc 2 asks for disc 1) and goes
 to "record the game so far?" before the change of discs.
+A save with turn -1 ("Opening" in the list) starts its chapter at the first scene: what the playtests start from, `save.py edit
+work/saves_en/base_clear.mcd OUT.mcd stage=N turn=-1` (11-13 on disc 1, 14-18 on disc 2; 17 and 18 start at the mission preparation).
 The importer (list at 80012A2C) takes a prequel save only if bit 3 of header byte 26D ("finished") is set; `save.py ... cleared=1` sets it.

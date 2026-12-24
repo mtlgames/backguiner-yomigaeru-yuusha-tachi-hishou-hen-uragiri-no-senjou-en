@@ -51,7 +51,8 @@ Findings of the visual QA (phase 8, 2026-12-23) that were not applied; the other
 - [x] `107:036b` ends in a comma: kept, the name of the room is printed behind it.
 - [x] `exe:012AD4` a cleared game in the save list says "Awakening Chapter" without "BackGuiner": kept, both need 167 px and the slot has 152.
 - [x] `MOV073` frame 234, a black strip at the bottom: kept, the first line of the credits rises there and its Japanese is covered.
-- [x] `MOV064:c1` a small light spot above the window behind "Later": kept, the Japanese covered the frame of the window there (D22).
+- [x] `MOV064:c1` a small light spot above the window behind "Later": first kept, then fixed after the playtest (`docs/bugs.md`): it was a
+  stroke of the Japanese just outside the box in `movies/cards.tsv`.
 - [x] `MOV036`, `MOV064`: faint marks round the removed Japanese for a fraction of a second while a card fades: kept (D22). Wider masks and
   other tolerances were compared at zoom 2; they smear faces while the card stands.
 - [x] `talk10` "for today," on a sheet: a misread, the script and the zoomed shot have a period.
