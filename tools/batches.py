@@ -286,7 +286,8 @@ def problems(entry, en, terms):
     padded = [TOKEN.sub(lambda m: " " if m[0] in PADS else m[0], t) for t in (jp, en)]
     # PADS count only as leading: a centring pad code; trailing pads of a fixed-width field are the build's job
     for side, cut, (j, e) in (("trailing", str.rstrip, (jp, en)),) if entry.get("box") in JOINED else ():
-        if cut(j, BLANK) != j and cut(e, BLANK) == e:  # a pad the layout needs was lost; an added one centres
+        # a pad the layout needs was lost; an added one centres. [x:N] at the end is a pad too
+        if cut(j, BLANK) != j and cut(e, BLANK) == e and not re.search(r"\[x:\d+\]$", e):
             out.append(f"{side} blank differs from the JP")
     if re.search(r"\\u[0-9a-fA-F]{4}", en) or "\t" in en:
         out.append("escape sequence or tab in the English")

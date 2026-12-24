@@ -27,6 +27,8 @@ GREEN       equ 0xC0
 BLUE        equ 0x180
 SHARE       equ 0x240                   ; and what to leave of it before: 0 none, 255 all
 UNDO        equ 0x300                   ; in FAST, 4 bytes a colour of the Japanese logo: r, g, b to take away
+LEAST       equ 0x300                   ; the same place for a card of letters: darkest a level can have been under the white
+SPARE       equ 12                      ; levels the movie's compression may be off (movtext.py)
 EDGE_BITS   equ SCRATCH + SCRATCH_SIZE - BITS * SUB_ROWS
 INK_BITS    equ EDGE_BITS - BITS * SUB_ROWS
 SLOT_BITS   equ INK_BITS - SLOT_SIZE * SLOTS
@@ -627,6 +629,36 @@ card_table:
     addiu v0, a3, -4            ; 12 levels of the 16: the columns in FAST end there
     bne   a2, v0, @@edge
     nop
+    ; LEAST: (level - 255 * k) / (1 - k) - SPARE, not under 0
+    li    t0, 256
+    subu  t0, t0, a1            ; t0 = 1 - k, 8 bits after the point; 0 at full strength: everything is possible
+    beqz  t0, @@divided
+    li    t1, 0
+    lui   v0, 1
+    div   v0, t0
+    nop
+    mflo  t1                    ; t1 = 1 / (1 - k), 8 bits after the point
+@@divided:
+    sll   v0, a1, 8
+    subu  t2, a1, v0            ; t2 = 256 * level - 255 * strength, from level 0
+    li    t3, FAST + LEAST
+    addiu t4, t3, 256
+@@level:
+    blez  t2, @@store
+    li    v0, 0
+    multu t2, t1
+    nop
+    mflo  v0
+    srl   v0, v0, 16
+    addiu v0, v0, -SPARE
+    bgez  v0, @@store
+    nop
+    li    v0, 0
+@@store:
+    sb    v0, 0(t3)
+    addiu t3, t3, 1
+    bne   t3, t4, @@level
+    addiu t2, t2, 256
     jr    t8
     nop
 @@logo:
@@ -1113,6 +1145,25 @@ draw_layer:
     jr    ra
     nop
 
+.macro bound,channel            ; a1 = pixel, v0 = its new level (low byte), t8 = FAST: stores it, between LEAST and the old + SPARE
+    lbu   v1, channel(a1)
+    andi  v0, v0, 0xFF
+    addu  a0, v1, t8
+    lbu   a0, LEAST(a0)
+    addiu v1, v1, SPARE
+    sltu  t0, v0, a0
+    beqz  t0, @@high
+    sltu  t0, v1, v0
+    b     @@set
+    move  v0, a0
+@@high:
+    beqz  t0, @@set
+    nop
+    move  v0, v1
+@@set:
+    sb    v0, channel(a1)
+.endmacro
+
 fill_span:
     lbu   t0, 0(s6)             ; first row of the run
     lbu   t1, 1(s6)             ; rows
@@ -1191,8 +1242,11 @@ fill_span:
     mult  t9, t2
     nop
     nop
+    lhu   v1, C_LETTERS(s3)
     mflo  v0
     addu  t5, t5, v0
+    bnez  v1, @@bounded
+    lui   t8, hi(FAST)
 @@down:
     srl   v0, t6, 8
     sb    v0, 0(a1)
@@ -1204,6 +1258,20 @@ fill_span:
     addiu t3, t3, -1
     addu  t5, t5, t9
     bnez  t3, @@down
+    addiu a1, a1, STRIP
+    jr    ra
+    nop
+@@bounded:                      ; letters: no further than their white can have changed the pixel
+    srl   v0, t6, 8
+    bound 0
+    srl   v0, t5, 8
+    bound 1
+    srl   v0, t6, 24
+    bound 2
+    addu  t6, t6, t7
+    addiu t3, t3, -1
+    addu  t5, t5, t9
+    bnez  t3, @@bounded
     addiu a1, a1, STRIP
     jr    ra
     nop

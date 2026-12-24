@@ -158,7 +158,10 @@ class BuildTest(unittest.TestCase):
                 self.assertEqual((one.op, one.flags, len(one.args)), (two.op, two.flags, len(two.args)))
                 goals = tak.targets(one)  # branches move with the text
                 was, now = (tuple(v for k, (kind, v) in enumerate(i.args) if kind != "s" and k not in goals) for i in (one, two))
-                if was != now:
+                if was != now and one.off in insert.TRIOS.get(number, {}):  # three figures side by side: no plate over another
+                    self.assertEqual((one.op, now[:4], now[4:]), (0x1B, insert.TRIOS[number][one.off], was[4:]))
+                    windows[one.op, was[0]] = windows.get((one.op, was[0]), 0) + 1
+                elif was != now:
                     self.assertIn((one.op, was[:4], now[:4]), WINDOWS, f"{number}:{one.off:04x}")
                     windows[one.op, was[0]] = windows.get((one.op, was[0]), 0) + 1
                 if one.op not in tak.TEXT_OPS:
@@ -172,7 +175,8 @@ class BuildTest(unittest.TestCase):
         self.assertEqual(named, {k: insert.encode(speakers[name], "") for k, name in extract.MISSED_NAMES.items()})
         # The name under a portrait (x 220) is erased as often as it opens; the original erases none of the others with op 52
         self.assertEqual(windows, {(0x1A, 6): 26, (0x1B, 220): 80, (0x52, 212): 80,
-                                   (0x1B, 16): 25, (0x1B, 224): 20, (0x1B, 120): 2, (0x1B, 96): 1})
+                                   (0x1B, 16): 25, (0x1B, 224): 18,  # and two of the trios, which stay as they are
+ (0x1B, 120): 2, (0x1B, 96): 1})
 
     def test_pictures(self):
         for name, numbers in {**pictures.CARDS, "WALL3": (0, 59)}.items():

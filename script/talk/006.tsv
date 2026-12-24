@@ -51,7 +51,7 @@ id	box	speaker	en	jp
 006:20e1	talk	苗場 菜々美	Everyone, if you're out of ammo, please[n]come back here and resupply![wait]	皆さん、弾薬の切れた人はここまで戻って[n]補給をして下さい。[wait]
 006:2142	talk	水樹 慎	Thanks, Nanami-san.[wait]	ありがとう、菜々美さん。[wait]
 006:2187	talk	苗場 菜々美	This is about all I can do right now...[n]Good luck, Shin-kun.[wait]	今の私にできることはこのぐらいだから…[n]がんばってね、慎君。[wait]
-006:220e	win6		Stage	[half]ステージ [wide]
+006:220e	win6		Stage 	[half]ステージ [wide]
 006:2228	win6		  Turn	[/wide]  ターン[wide]
 006:2252	win3		Objective: Defend the Kisarazu Base of the[n]Maritime Self-Defense Force[n]Victory: All Rigolz destroyed[n]Defeat: All allies destroyed	作戦目的：海上自衛隊木更津基地の防衛[n]勝利条件：リゴルズの全滅[n]敗北条件：味方の全滅
 006:22b3	win3		Objective: Defend the Kisarazu Base[n]Victory: All Rigolz destroyed[n]Defeat: The Mobile Unit or all Ground Force Dabails[n]destroyed / 30 turns pass	作戦目的：海上自衛隊木更津基地の防衛[n]勝利条件：リゴルズの全滅[n]敗北条件：特機隊または陸自ダバイル隊の全滅[n]　　　　　または３０ターンを経過した場合

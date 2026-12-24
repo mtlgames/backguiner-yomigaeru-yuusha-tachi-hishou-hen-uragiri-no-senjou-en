@@ -14,6 +14,6 @@ id	box	speaker	en	jp
 001:0a40	talk	草加 雫	[pause]Whoops, you heard that?[n][pause][pause]So the Agency's own Librals took out the[n]rest of the Rigolz? Not bad for them.[wait]	[pause]ありゃ、聞いてたの。[pause][pause]じゃあ、他のリゴルズどもは、[n]本庁所属のリブラルが倒したのか。[n]意外とやるもんだね。[wait]
 001:0adf	talk	瀬川 巴	No. [pause]It was thanks to that boy's power.[wait]	ちがうわ。[pause][n]あの少年の力があったからよ。[wait]
 001:0b3d	talk	草加 雫	[pause]That boy?[wait]	[pause]あの少年？[wait]
-001:0b70	win6		Stage	[half]ステージ [wide]
+001:0b70	win6		Stage 	[half]ステージ [wide]
 001:0b8a	win6		  Turn	[/wide]  ターン[wide]
 001:0baa	win3		Objective: Wipe out the Rigolz demons![n]Victory: All monsters destroyed[n]Defeat: The Libral piloted by Shin Mizuki is destroyed	作戦目的：妖魔「リゴルズ」を撃滅せよ！[n]勝利条件：怪物の全滅[n]敗北条件：「水樹 慎」搭乗のリブラルの撃破

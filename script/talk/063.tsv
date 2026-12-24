@@ -44,7 +44,7 @@ id	box	speaker	en	jp
 063:15a0	talk	水樹 慎	Okay.[wait]	わかった。[wait]
 063:1639	name		Natsumi Midorikawa	[half]緑川 なつみ
 063:1664	talk	水樹 慎	Looks like Natsumi went to get permission to go out.[wait]	なつみは、外出許可をもらいに行ったみたいだな。[wait]
-063:170f	talk	緑川 なつみ	Hey, Shin. Is Captain Segawa never going[n]to be herself again...?[wait]	ねぇ、慎。[n]瀬川隊長は、もう元に戻らないのかな…[wait]
+063:170f	talk	緑川 なつみ	Hey, Shin. Do you think Captain Segawa[n]will ever be herself again...?[wait]	ねぇ、慎。[n]瀬川隊長は、もう元に戻らないのかな…[wait]
 063:175e	talk	水樹 慎	That's... I don't know any more than you do.[wait]	そんなの…、俺にだってわからないさ。[wait]
 063:17a6	talk	緑川 なつみ	But she's turned into the enemy, that[n]Lucita person... And Colonel Kanda talked[n]like we should just take her down.[wait]	でも、ルシータっていう敵になっちゃったし…[n]神田二佐は倒してしまえみたいな事を言ってたよね。[wait]
 063:1821	talk	水樹 慎	Kyoko-san said we'd rescue her. So we'll get[n]her back, I know we will. "Think positive."[n]You're the one who said that, right, Natsumi?[wait]	響子さんは、救出するって言ってたんだ。[n]だから、俺たちできっと助け出す。[n]「前向きな考え」そう言ってたろ…なつみ。[wait]
@@ -81,13 +81,13 @@ id	box	speaker	en	jp
 063:2354	talk	水樹 慎	There's nobody here.[wait]	ここには、誰もいないな。[wait]
 063:23aa	talk	水樹 慎	There's nobody here.[wait]	ここには、誰もいないな。[wait]
 063:2475	caption		Shell Hangar	シェル格納庫
-063:2497	talk	整備班長	Hey, what can we do for ya?[n]  	よぉ、何をして欲しいんだ？　
+063:2497	talk	整備班長	Hey, what can we do for ya?[x:176]	よぉ、何をして欲しいんだ？　
 063:24c3	choice	整備班長	Swap weapons[n]Upgrade a machine[n]Nothing	武装の交換[n]機体の改造[n]何もしない
 063:2505	caption		Shell Hangar	シェル格納庫
 063:2527	talk	整備班長	[clear]Which machine's weapons[n]do you want to swap?	[clear]どの機体の武装を交換する？
 063:2556	unit_choice		Kinglead[n]Tsugumi[n]Baisch Kai[n]Vascus[n]Suiran[n]Cygnus[n]Galvan[n]Mikagami[n]Gervais	キングリード[n]ツグミ[n]バイッシュ改[n]バスクス[n]スイラン[n]シグナス[n]ガルバン[n]ミカガミ[n]ジェバイス
 063:26a6	caption		Shell Hangar	シェル格納庫
-063:26c8	talk	整備班長	[clear]Which machine do you want to upgrade?[n]  	[clear]どの機体を改造する？
+063:26c8	talk	整備班長	[clear]Which machine do you want[n]to upgrade?[n]  	[clear]どの機体を改造する？
 063:26f1	unit_choice		Kinglead[n]Tsugumi[n]Baisch Kai[n]Vascus[n]Suiran[n]Cygnus[n]Galvan[n]Mikagami[n]Gervais	キングリード[n]ツグミ[n]バイッシュ改[n]バスクス[n]スイラン[n]シグナス[n]ガルバン[n]ミカガミ[n]ジェバイス
 063:289e	talk	相田 ひびき	Synchro Level steady at 7.[wait]	現在、シンクロレベル７で安定しています。[wait]
 063:28e7	talk	湊 響子	Good. Next we'll restart the BCS in aggressive[n]mode and test it. Shut it down for now.[wait]	わかりました。[n]次はＢＣＳをアグレッシブモードで再起動して[n]テストします。いったん、ＢＣＳを止めて。[wait]

@@ -8,7 +8,8 @@ G26 to G34 in docs/re/graphics.md.
 The movies are not re-encoded: the engine is to change the decoded picture before it is shown, as in the prequel. The
 opening's cards are the same as in disc 3's repo. Two ways to take the Japanese away:
   strokes  it stands on a picture: only its strokes are filled, each column straight from the pixel above a stroke to the
-           pixel below it (the player decodes strips of 16 columns), and the English goes over that. While the opening's
+           pixel below it (the player decodes strips of 16 columns), within what white of the card's strength can have
+           covered, so `in` and `out` must not be weaker than --measure says; the English goes over that. While the opening's
            large logo is faint, in its fades, it is taken out of the picture instead (behind())
   flat    it stands on black, or on white that turns black: the boxes get the colour of the frame's top left corner
 
@@ -54,6 +55,7 @@ COLOURS = {"yellow": (232, 224, 64), "white": (240, 240, 240), "small": (240, 24
            "head": (48, 216, 128), "role": (240, 240, 240), "pair": (240, 240, 240)}
 CREDITS = "MOV073"
 STILL = ("MOV036:c3", "MOV036:c11")  # cards over a shot that hardly moves
+SPARE = 12  # levels by which the movie's compression may be off: behind(), and in movies.asm
 LOGO = 0.12, 0.5  # strengths of the Japanese logo between which the English one fades in: english(), behind()
 
 
@@ -205,11 +207,17 @@ def look(row: dict[str, str], film: np.ndarray) -> np.ndarray | None:
 def behind(row: dict[str, str], frame: np.ndarray, hidden: np.ndarray, n: int, logo: np.ndarray | None) -> np.ndarray:
     """A frame without the Japanese, before the English goes on. `logo` is look().
 
-    Text is filled. The logo is too large for that while the English is too faint to cover the fill: below a strength of
-    LOGO[1] it is taken out of the mixture instead; from there on the English is solid, and what it leaves is filled."""
+    Text is filled, but only as far as white of that strength can have changed a pixel (and SPARE levels): never brighter
+    than it is, never darker than it was if all of the white is taken out. So a faint card leaves the picture whole.
+    The logo is too large to fill while the English is too faint to cover it: below a strength of LOGO[1] it is taken out
+    of the mixture instead; from there on the English is solid, and what it leaves is filled."""
     k = strength(row, n)
     if not k:
         return frame.astype(float)
+    if logo is None and not flat(row):
+        seen = frame.astype(float)
+        least = (seen - 255 * k) / (1 - k) if k < 1 else np.zeros_like(seen)
+        return np.where(hidden[..., None], filled(row, frame, hidden).clip(least - SPARE, seen + SPARE), seen).clip(0, 255)
     if logo is None or k >= LOGO[1]:
         return filled(row, frame, hidden)
     out, on = frame.astype(float), outline()

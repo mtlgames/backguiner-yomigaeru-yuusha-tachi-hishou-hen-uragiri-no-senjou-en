@@ -193,9 +193,12 @@ def joined() -> list[str]:
             name = f"{number:03d}:{ins.off:04x}"
             row = script.get(name)
             if ins.op in extract.CHOICES and before and row and row["en"] and row["box"] == "choice":
-                start = layout(filled(before[0], before[1]["en"]))[-1][-1]  # every answer starts where the question ends
-                if (wide := start + max(layout(filled(name, row["en"]))[-1])) > WINDOW:
+                asked, answers = layout(filled(before[0], before[1]["en"]))[-1], layout(filled(name, row["en"]))[-1]
+                start = asked[-1]  # every answer starts where the question ends
+                if (wide := start + max(answers)) > WINDOW:
                     out.append(f"{name}: starts behind {before[0]} at pixel {start} and ends at {wide} of {WINDOW}")
+                if (lines := len(asked) + len(answers) - 1) > 3:  # the window would scroll the question away
+                    out.append(f"{name}: {lines} lines with its question {before[0]}, the window holds 3")
             if ins.op not in (0x1C, 0x58):  # print, message
                 continue
             if not row or not row["en"]:

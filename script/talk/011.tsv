@@ -17,7 +17,7 @@ id	box	speaker	en	jp
 011:0f8f	talk	空自 隊員	Roger. Estimated arrival in about two minutes.[wait]	了解。[n]到着予定は約２分後です。[wait]
 011:1126	talk	湊 響子	No... The plane's going down...[wait]	まずい、飛行機が墜ちる…[wait]
 011:11ca	talk	ジュリ	Nooow then, this is where the fun begins.[wait]	さぁーて、お楽しみはここからよ。[wait]
-011:12c1	win6		Stage	[half]ステージ [wide]
+011:12c1	win6		Stage 	[half]ステージ [wide]
 011:12db	win6		  Turn	[/wide]  ターン[wide]
 011:12fb	win3		Objective: Drive off the Rigolz attacking the airport![n]	作戦目的：空港を襲うリゴルズを撃退せよ！[n]
 011:132b	win3		Victory: All Rigolz destroyed[n]	勝利条件：リゴルズの全滅[n]

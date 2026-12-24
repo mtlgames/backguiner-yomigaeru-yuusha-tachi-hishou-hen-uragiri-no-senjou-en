@@ -28,6 +28,6 @@ id	box	speaker	en	jp
 008:1288	talk	緑川 なつみ	...[wait]	………[wait]
 008:131e	talk	水樹 慎	What the!? That's Kotaro!?[wait]	なんだぁ！[n]あれが小太郎なのか？[wait]
 008:13ac	talk	瀬川 巴	Sorry to keep you waiting, everyone.[n]If you're low on ammo, fall back to here. And then[n]we hit them back with everything we have![wait]	みんな、待たせたわね。[n]残弾の少ない機体は、ここまで後退して。[n]そして、一気に反撃に出るわよ！[wait]
-008:14fd	win6		Stage	[half]ステージ [wide]
+008:14fd	win6		Stage 	[half]ステージ [wide]
 008:1517	win6		  Turn	[/wide]  ターン[wide]
 008:1537	win3		Objective: Destroy the Death Dragon Yata![n]Victory: The Death Dragon Yata is defeated[n]Defeat: Raizetsu or Zelwied is destroyed	作戦目的：死鬼龍「ヤタ」を撃滅せよ！[n]勝利条件：死鬼龍「ヤタ」を倒す[n]敗北条件：ライゼツまたはゼルウィードの撃破

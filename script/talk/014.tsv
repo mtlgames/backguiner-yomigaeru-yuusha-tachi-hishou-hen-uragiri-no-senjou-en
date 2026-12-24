@@ -5,7 +5,7 @@ id	box	speaker	en	jp
 014:07bb	talk	モリマサ	This puny barrier's got nothing on me![n]Get ready, Mizuha![wait]	この程度の結界など効かないぜ。[n]覚悟するんだな、ミズハ！[wait]
 014:085d	talk	麻生 鈴音	Ahh, without me, no one can stop Beckers...[wait]	あぁ、わたくしがいなくてはベッケルスを[n]止められない…[wait]
 014:09a1	talk	麻生 鈴音	No, you must not! If you defeat Beckers, the[n]energy running wild inside it will wipe out the city![wait]	いけない！[n]ベッケルスを倒せば、暴走する体内エネルギーで[n]街が消滅します。[wait]
-014:0c34	win5		  Synchro Level Down	　シンクロレベル低下
+014:0c34	win5		[x:20]Synchro Level Down	　シンクロレベル低下
 014:0c70	win6		Orders for the Dabail Squad	ダバイル隊への命令
 014:0cae	win6		Orders for the Zephros Squad	ゼフロス隊への命令
 014:0d30	win1		Orders:  	行動命令　
@@ -28,6 +28,6 @@ id	box	speaker	en	jp
 014:1b6a	talk	麻生 鈴音	From this distance, I can do it![wait]	この距離ならいける！[wait]
 014:2092	talk	ギジュウ	Curse you, Mizuha...[n]So you have set Beckers's soul free...[wait]	ミズハめ…、ベッケルスの魂を昇華させおったか…[wait]
 014:2104	talk	ルシータ	Mizuha... Like Raizetsu and Zelwied,[n]she is not to be taken lightly.[wait]	ミズハ…、ライゼツ、ゼルウィードと共に[n]あなどれぬ奴。[wait]
-014:215b	win6		Stage	[half]ステージ [wide]
+014:215b	win6		Stage 	[half]ステージ [wide]
 014:2175	win6		  Turn	[/wide]  ターン[wide]
 014:2195	win3		Objective: Repel Beckers in the city of Kyoto![n]Victory: Beckers is drawn into Mizuha's barrier[n]Defeat: Mizuha withdraws / Mobile Unit destroyed	作戦目的：京都市街に出現したベッケルスを撃退せよ[n]勝利条件：ベッケルスをミズハの結界内に取り込む[n]敗北条件：ミズハの撤退、または特機隊の全滅

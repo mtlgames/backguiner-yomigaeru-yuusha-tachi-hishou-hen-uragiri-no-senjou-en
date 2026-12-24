@@ -42,3 +42,19 @@ what disc 3 shows too must change there as well (D15, list in `docs/status.md`):
   (`script/glossary_ok.txt`), and disc 3 has the same.
 - [x] `103:0d1f` "Segawa & Minato's Room" without the given names: kept, the caption has 146 px and the full names need 203.
 - [x] `012:105f` "Commanders" for "Enemy commanders": kept, the line has 288 px.
+
+Findings of the visual QA (phase 8, 2026-12-23) that were not applied; the others are fixed:
+
+- [x] `006:22b3` "the Kisarazu Base" without the Maritime Self-Defense Force: kept, the window holds 4 lines and the defeat condition needs two.
+- [x] `058:0c39` "As all-purpose humanoid mobile weapons go", `031:0f28` "Roger!" after the order, `sta2:057` "Arm Missiles", `exe:012B3C` "%d." for the
+  chapter's number: kept, the prequel's or disc 3's text (D10, D15).
+- [x] `107:036b` ends in a comma: kept, the name of the room is printed behind it.
+- [x] `exe:012AD4` a cleared game in the save list says "Awakening Chapter" without "BackGuiner": kept, both need 167 px and the slot has 152.
+- [x] `MOV073` frame 234, a black strip at the bottom: kept, the first line of the credits rises there and its Japanese is covered.
+- [x] `MOV064:c1` a small light spot above the window behind "Later": kept, the Japanese covered the frame of the window there (D22).
+- [x] `MOV036`, `MOV064`: faint marks round the removed Japanese for a fraction of a second while a card fades: kept (D22). Wider masks and
+  other tolerances were compared at zoom 2; they smear faces while the card stands.
+- [x] `talk10` "for today," on a sheet: a misread, the script and the zoomed shot have a period.
+- [x] `054:14cb` name plate Shizuku for the original's Shin: a slip of the original, corrected as in the prequel. `exe:013048` without a last
+  period, `sta0:097` "Deltosβ", `sta2:133` "Dran Boogie": kept, as on disc 3 (D15).
+- [x] Weapon list: the crossed-out figure stands close to the range (2 px) and to the next column (3 px): kept, English needs the room.

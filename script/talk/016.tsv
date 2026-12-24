@@ -10,11 +10,11 @@ id	box	speaker	en	jp
 016:11b3	talk	グローベックス	Behold its gallant form! Today, at last, you[n]meet your doom! Eee-hee-hee-hee-hee![wait]	見よ、この勇姿を！[n]今日こそ、きさまらの最後の日じゃ！[n]イーッヒッヒッヒッヒ！[wait]
 016:1273	talk	空自 隊員	This is the Air Self-Defense Force's second[n]attack wave. Requesting a drop point.[wait]	こちら、航空自衛隊の第２次攻撃隊。[n]降下ポイントの指示を願います。[wait]
 016:12d5	talk	湊 響子	Understood. Drop either in the west area, where[n]the Dabail and Xenon units are deployed, or in[n]front of the cave we're about to enter.[wait]	了解しました。[n]降下地点は、ダバイル・ゼノン隊の展開中の[n]西エリアか、または突入目標の洞窟前です。[wait]
-016:133d	talk	湊 響子	[clear]Second attack wave,	[clear]第２次攻撃隊は、
+016:133d	talk	湊 響子	[clear]Second attack wave,[n]   	[clear]第２次攻撃隊は、
 016:1356	choice	湊 響子	Drop in the west area[n]Drop in front of the cave	西エリアに降下してください[n]洞窟前に降下してください
 016:13b7	talk	空自 隊員	Roger. Dropping now![wait]	了解。[n]これより、降下します！[wait]
 016:146d	talk	空自 隊員	Roger. Dropping now![wait]	了解。[n]これより、降下します！[wait]
 016:15d4	talk	グローベックス	Eee-hee-hee-hee-hee! I have added an[n]amusing little touch to these![wait]	イーッヒッヒッヒッヒ！[n]こいつらには、少々おもしろい趣向が[n]ほどこしてあるのだ。[wait]
-016:16c2	win6		Stage	[half]ステージ [wide]
+016:16c2	win6		Stage 	[half]ステージ [wide]
 016:16dc	win6		  Turn	[/wide]  ターン[wide]
-016:16fc	win3		Objective: Break into the Rigolz base in the cavern![n]Victory: The whole Mobile Unit enters the cave /[n]Grobex is defeated[n]Defeat: The last of the Mobile Unit is defeated	作戦目的：リゴルズ基地のある地底洞窟へ突入せよ！[n]勝利条件：特機隊全機が洞窟へ突入する[n]　　　　　または、グローベックスを倒す[n]敗北条件：特機隊の最後の一人が倒された場合
+016:16fc	win3		Objective: Break into the Rigolz base in the cavern![n]Victory: The whole Mobile Unit enters the cave /[n][x:46]Grobex is defeated[n]Defeat: The last of the Mobile Unit is defeated	作戦目的：リゴルズ基地のある地底洞窟へ突入せよ！[n]勝利条件：特機隊全機が洞窟へ突入する[n]　　　　　または、グローベックスを倒す[n]敗北条件：特機隊の最後の一人が倒された場合

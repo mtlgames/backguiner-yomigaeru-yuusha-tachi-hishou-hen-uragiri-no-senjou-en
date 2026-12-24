@@ -200,7 +200,7 @@ def across(im: Image.Image, box: tuple[int, int, int, int]) -> None:
 def upgrades() -> Image.Image:
     """The upgrade screen with its heading and three labels in English."""
     im = original("DATA/WALL3", 59)
-    for box in ((52, 60, 128, 86), (43, 167, 129, 195)):  # 機体, 搭乗者
+    for box in ((52, 60, 128, 88), (43, 167, 129, 195)):  # 機体, 搭乗者
         across(im, box)
     # the plates of 機体改造 and 強化項目 are covered by their characters: drawn anew, silver and light green
     plate = Image.new("L", (W, H))

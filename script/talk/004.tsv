@@ -17,6 +17,6 @@ id	box	speaker	en	jp
 004:0ad2	talk	瀬川 巴	All right, that's enough chatter.[n]Still, it's a good thing to have some composure,[n]even in the middle of a battle.[wait]	はいはい、私語はそのくらいにして。[n]でも、戦いの中でも精神的に余裕を持てるのは[n]いいことだわ。[wait]
 004:0b36	talk	瀬川 巴	[clear]Now then... [pause][pause]all Mobile Unit machines, move out![wait]	[clear]では…、[pause][pause]特機隊全機出動せよ！[wait]
 004:0beb	talk	マサミツ	The time to defeat Raizetsu is now, before[n]that boy has truly awakened.[n]This time I will have his head![wait]	あの小僧が真の覚醒を果たせぬうちが、[n]ライゼツを倒す好機なのだ。[n]今度こそ、討ち取ってくれる！[wait]
-004:0ca3	win6		Stage	[half]ステージ [wide]
+004:0ca3	win6		Stage 	[half]ステージ [wide]
 004:0cbd	win6		  Turn	[/wide]  ターン[wide]
 004:0cdd	win3		Objective: Drive off the Rigolz in the city![n]Victory: Enemy commander Masamitsu is driven off[n]Defeat: All allies destroyed	作戦目的：市街地に出現したリゴルズを撃退せよ！[n]勝利条件：敵将マサミツの撃退[n]敗北条件：味方の全滅

@@ -42,6 +42,10 @@ store_image equ 0x8004DBD0
     li    a0, 240               ; unit menu: x of its place on the right,
 .org 0x80035C30
     li    a2, 48                ; its width
+.org 0x80035CD0
+    li    a0, 100               ; "Wait without acting?": x and width (were 80, 156), between the unit menu's two places
+.org 0x80035D48
+    li    a2, 124
 .org 0x80036040
     li    a2, 72                ; system menu
 .org 0x8002E864
@@ -52,12 +56,20 @@ store_image equ 0x8004DBD0
     li    a0, 96                ; unit list: x of the pilots' names, in the head and in the rows
 .org 0x8003D96C
     li    a0, 96
-.org 0x8002E92C                 ; save list: width of the three slots (was 152)
-    li    a2, 156
 .org 0x8002EA50                 ; save list: x of the chapter's title, after "10."
     li    a1, 20
 .org 0x8003C73C                 ; weapon: x of the shots left, after "Uses" or "Ammo"
     li    a1, 212
+.org 0x8003C4FC                 ; weapon: x of its kind and of "Ammo" (was 180): "Special Weapon" ends before the area at 256
+    li    a1, 177
+.org 0x8003C53C
+    li    a1, 177
+.org 0x8003C6B0
+    li    a1, 177
+.org 0x8003C1C4                 ; the crossed-out figure between the range and the kind, on the screen (was 178)
+    li    v0, 175
+.org 0x800360F0                 ; "The AI will do the attacking": x (was 104), beside the wider system menu
+    li    a0, 116
 .org 0x800326C8                 ; new game: x and width of its two windows (were 64, 96 and 112, 180)
     li    a0, 56
 .org 0x800326D0

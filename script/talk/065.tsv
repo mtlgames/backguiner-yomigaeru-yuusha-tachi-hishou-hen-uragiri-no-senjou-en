@@ -82,13 +82,13 @@ id	box	speaker	en	jp
 065:2691	talk	鈴木 舞子	Um... That's... Five more...[n]No, maybe ten more tries...[wait]	う…、それは…[n]あと５回…いや１０回かな…[wait]
 065:26db	talk	矢代 要	Well, good luck with that, hon![wait]	ま、がんばってちょうだいネ。[wait]
 065:27d3	caption		Shell Hangar	シェル格納庫
-065:27f5	talk	整備班長	Hey, what can we do for ya?[n]  	よぉ、何をして欲しいんだ？　
+065:27f5	talk	整備班長	Hey, what can we do for ya?[x:176]	よぉ、何をして欲しいんだ？　
 065:2821	choice	整備班長	Swap weapons[n]Upgrade a machine[n]Nothing	武装の交換[n]機体の改造[n]何もしない
 065:2863	caption		Shell Hangar	シェル格納庫
 065:2885	talk	整備班長	[clear]Which machine's weapons[n]do you want to swap?	[clear]どの機体の武装を交換する？
 065:28b4	unit_choice		Kinglead[n]Tsugumi[n]Jeso[n]Baisch Kai[n]Vascus[n]Suiran[n]Cygnus[n]Galvan[n]Mikagami[n]Gervais	キングリード[n]ツグミ[n]ジェソ[n]バイッシュ改[n]バスクス[n]スイラン[n]シグナス[n]ガルバン[n]ミカガミ[n]ジェバイス
 065:2a1e	caption		Shell Hangar	シェル格納庫
-065:2a40	talk	整備班長	[clear]Which machine do you want to upgrade?[n]  	[clear]どの機体を改造する？
+065:2a40	talk	整備班長	[clear]Which machine do you want[n]to upgrade?[n]  	[clear]どの機体を改造する？
 065:2a69	unit_choice		Kinglead[n]Tsugumi[n]Jeso[n]Baisch Kai[n]Vascus[n]Suiran[n]Cygnus[n]Galvan[n]Mikagami[n]Gervais	キングリード[n]ツグミ[n]ジェソ[n]バイッシュ改[n]バスクス[n]スイラン[n]シグナス[n]ガルバン[n]ミカガミ[n]ジェバイス
 065:2c53	talk	相田 ひびき	All right, let's start training with the brainwave[n]targeting system. Ready, you two?[wait]	じゃあ、脳波同調照準システムの訓練を始めるわね。[n]二人とも準備はいい？[wait]
 065:2cb8	talk	水樹 慎	Hey, what are you doing?[n]And in your inner suits, too...[wait]	あれ、何をやっているんですか？[n]インナースーツなんか着て…[wait]

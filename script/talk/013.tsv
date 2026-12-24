@@ -9,6 +9,6 @@ id	box	speaker	en	jp
 013:0e6f	talk	小太郎	Yup, yup! What'd I tell ya?[wait]	そうそう。[wait]
 013:0ea2	talk	湊 響子	Everyone, back up Shin-kun and Natsumi-san.[n]All machines, charge![wait]	みんな、慎君となつみさんの支援にまわります。[n]全機突入せよ！[wait]
 013:0f3c	talk	ジュリ	Ohhh ho ho ho ho! There, now, you've walked[n]right into my clever trap![wait]	オーホッホッホッホ！[n]ほうら、アタシの巧妙な罠にかかったわね。[wait]
-013:14da	win6		Stage	[half]ステージ [wide]
+013:14da	win6		Stage 	[half]ステージ [wide]
 013:14f4	win6		  Turn	[/wide]  ターン[wide]
 013:1514	win3		Objective: Drive off the Rigolz led by Juri![n]Victory: Death Dragon Juri is driven off[n]Defeat: All allies destroyed	作戦目的：ジュリの率いるリゴルズを撃退せよ！[n]勝利条件：死鬼龍ジュリの撃退[n]敗北条件：味方の全滅

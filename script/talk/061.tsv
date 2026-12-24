@@ -90,13 +90,13 @@ id	box	speaker	en	jp
 061:2910	talk	整備班長	[clear]One more thing. There's a new part called [c:E]Full[n]Repair[c:F] on the list of weapons you can swap in.[wait]	[clear]それにもう一つ、[c:E]フル・リペア[c:F]っていうパーツが[n]交換武装に追加されている。[wait]
 061:2965	talk	整備班長	[clear]Besides regular repairs, it's a real beauty that[n]fixes your machine automatically when it gets[n]wrecked. It gets my personal seal of approval![wait]	[clear]これは通常の修理以外にも、自機が破壊されたときに[n]自動的に修理してくれるスグレモンだ。[n]赤丸付きのおすすめ品だな。[wait]
 061:2a0f	caption		Shell Hangar	シェル格納庫
-061:2a31	talk	整備班長	Hey, what can we do for ya?[n]  	よぉ、何をして欲しいんだ？　
+061:2a31	talk	整備班長	Hey, what can we do for ya?[x:176]	よぉ、何をして欲しいんだ？　
 061:2a5d	choice	整備班長	Swap weapons[n]Upgrade a machine[n]Nothing	武装の交換[n]機体の改造[n]何もしない
 061:2a9f	caption		Shell Hangar	シェル格納庫
 061:2ac1	talk	整備班長	[clear]Which machine's weapons[n]do you want to swap?	[clear]どの機体の武装を交換する？
 061:2af0	unit_choice		Kinglead[n]Tsugumi[n]Vascus[n]Suiran[n]Cygnus[n]Galvan[n]Mikagami[n]Gervais	キングリード[n]ツグミ[n]バスクス[n]スイラン[n]シグナス[n]ガルバン[n]ミカガミ[n]ジェバイス
 061:2c20	caption		Shell Hangar	シェル格納庫
-061:2c42	talk	整備班長	[clear]Which machine do you want to upgrade?[n]  	[clear]どの機体を改造する？
+061:2c42	talk	整備班長	[clear]Which machine do you want[n]to upgrade?[n]  	[clear]どの機体を改造する？
 061:2c6b	unit_choice		Kinglead[n]Tsugumi[n]Vascus[n]Suiran[n]Cygnus[n]Galvan[n]Mikagami[n]Gervais	キングリード[n]ツグミ[n]バスクス[n]スイラン[n]シグナス[n]ガルバン[n]ミカガミ[n]ジェバイス
 061:2dc4	talk	水樹 慎	There's nobody here.[wait]	ここには、誰もいないな。[wait]
 061:2e35	talk	整備班長	Ohh, you picked up every single P-Module[n]on that last job, did ya?[wait]	ほぉ、前回の出動ではＰモジュールを全部[n]回収したのか。[wait]
@@ -111,4 +111,4 @@ id	box	speaker	en	jp
 061:323d	talk	整備班長	[clear]Take it to the old guy in the Security Room,[n]and he'll put it up on the monitor for ya.[wait]	[clear]ディスクは警備員のおっさんの所に持っていけば[n]モニターに映してくれるぜ。[wait]
 061:32da	talk	警備員	Well, well, that's an interesting disc you've got[n]there. Here, I'll put it up on the monitor.[wait]	おや、面白そうなディスクを持っているじゃないか。[n]どれ、モニターに映してやろう。[wait]
 061:3341	poster		Which one'll it be?[n]  	どれが見たいんだ？[n]　
-061:335d	poster_choice		Kaname[n]Eri[n]Maiko[n]Shizuku & Eri[n]Natsumi[n]Kyoko[n]Never mind	要のポスター[n]絵里のポスター[n]舞子のポスター[n]雫＆絵里のポスター[n]なつみのポスター[n]響子のポスター[n]やめる
+061:335d	poster_choice		Kaname's Poster[n]Eri's Poster[n]Maiko's Poster[n]Shizuku & Eri's Poster[n]Natsumi's Poster[n]Kyoko's Poster[n]Never mind	要のポスター[n]絵里のポスター[n]舞子のポスター[n]雫＆絵里のポスター[n]なつみのポスター[n]響子のポスター[n]やめる

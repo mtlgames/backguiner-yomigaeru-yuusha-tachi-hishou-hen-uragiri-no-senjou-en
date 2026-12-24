@@ -6,6 +6,7 @@ Skill: translate-retro-game (Claude Code: plugin, enabled in .claude/settings.js
 - Build:    `python -X utf8 build.py`        -> build/backguiner2_en_disc1.cue, build/backguiner2_en_disc2.cue (checks the dumps against `rom.sha1` first; puts the `en` column of `script/` on the discs; `--marker`: every line shows its id; `--qa ID=TEXT`: one draft)
 - Fit:      `python -X utf8 tools/fit.py [ID ["draft"]]` (width gate: every English line against its window in `docs/boxes.tsv`)
 - Check:    `python -X utf8 tools/check.py`  (disc hashes + tests + lint; the pre-commit hook runs this)
+- QA gate:  `python -X utf8 tools/phase8.py` (tour newer than the build, verdict for every sheet, coverage, centring, phase 6, smoke; how to redo the tour: `docs/re/debug.md` §QA tour)
 - Smoke:    `python -X utf8 "$(python tools/skill.py)/scripts/emu.py" build/backguiner2_en_disc1.cue --out work/qa/smoke1 --route tools/routes/boot.txt --smoke` (and disc 2; originals: `python -X utf8 tools/doctor_check.py`)
 - Warp:     `python -X utf8 "$(python tools/skill.py)/scripts/emu.py" build/backguiner2_en_disc1.cue --out work/qa/warp --script tools/debug/warp.lua --var "SCENE='<name>'" --var SCENE_FLAG=0x8000C010 --var SCENE_VAL=1 --frames 7000` (stops at the scene, `final.png`; scenes and their disc: `tools/debug/scenes_disc1.tsv`, `scenes_disc2.tsv`; `docs/re/debug.md`; never ask the user to play to a scene)
 - Viewer:   `python -X utf8 tools/debug/view.py 034:02 exe:014` (any string by id prefix in the game's own box; `--build en|marker`)

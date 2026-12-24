@@ -23,6 +23,6 @@ id	box	speaker	en	jp
 015:152e	talk	グローベックス	Eee-hee-hee-hee-hee! The reinforcements[n]should be here any moment now.[wait]	イーッヒッヒッヒッヒ！そろそろ増援の到着する頃じゃ。[wait]
 015:15ad	talk	グローベックス	And now, it is time to unveil my latest work![n]Eee-hee-hee-hee-hee![wait]	さて、そろそろワシの新作をご披露するとしよう。[n]イーッヒッヒッヒッヒ！[wait]
 015:1715	talk	グローベックス	My Lurebella is a cut above the headlong brutes the[n]Rigolz have sent until now! Eee-hee-hee-hee-hee![wait]	このルレベラは、今までの猪突猛進なリゴルズとは[n]ひと味違うのだ。[n]イーッヒッヒッヒッヒ！[wait]
-015:1799	win6		Stage	[half]ステージ [wide]
+015:1799	win6		Stage 	[half]ステージ [wide]
 015:17b3	win6		  Turn	[/wide]  ターン[wide]
-015:17d3	win3		Objective: Defend the plant and drive off the Rigolz[n]Victory: The chemical plant does not explode[n]Defeat: The valves are not closed within 30 turns /[n]The Mobile Unit is destroyed	作戦目的：コンビナートの防衛とリゴルズの撃退[n]勝利条件：コンビナートの爆発の阻止[n]敗北条件：バルブを３０ターン以内に閉鎖できない[n]　　　　　または、特機隊の全滅
+015:17d3	win3		Objective: Defend the plant and drive off the Rigolz[n]Victory: The chemical plant does not explode[n]Defeat: The valves are not closed within 30 turns /[n][x:45]The Mobile Unit is destroyed	作戦目的：コンビナートの防衛とリゴルズの撃退[n]勝利条件：コンビナートの爆発の阻止[n]敗北条件：バルブを３０ターン以内に閉鎖できない[n]　　　　　または、特機隊の全滅

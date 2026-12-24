@@ -20,6 +20,6 @@ id	box	speaker	en	jp
 003:0ae7	talk	瀬川 巴	[pause]Understood... [pause]All units, listen up. [pause]From this point[n]on, protecting the life form they call a "Guiner"[n]is the top priority of this operation.[wait]	[pause]わかったわ……[pause]各機に告ぐ、[pause][n]これ以降、あの「ガイナー」と呼ばれている生命体の[n]保護を最優先として作戦を続行します。[wait]
 003:0bb7	talk	マサミツ	Tch, more pests...[wait]	チッ、邪魔者が……[n][wait]
 003:0bdd	talk	マサミツ	[clear]Minions, come forth![wait]	[clear]ものども、出ませい！[wait]
-003:0c91	win6		Stage	[half]ステージ [wide]
+003:0c91	win6		Stage 	[half]ステージ [wide]
 003:0cab	win6		  Turn	[/wide]  ターン[wide]
 003:0ccb	win3		Objective: Eliminate the intruders in Special Police HQ![n]Victory: Enemy commander Masamitsu is driven off[n]Defeat: The Guiner Raizetsu is destroyed /[n]The Mobile Unit is destroyed	作戦目的：特警本部に侵入した敵を排除せよ！[n]勝利条件：敵将マサミツの撃退[n]敗北条件：ガイナー「ライゼツ」の撃破[n]　　　　　または特機隊の全滅

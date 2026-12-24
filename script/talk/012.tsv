@@ -13,6 +13,6 @@ id	box	speaker	en	jp
 012:0e8b	win6		Orders for 2nd Squad	第二小隊への命令
 012:0f13	win1		Orders:  	行動命令　
 012:0f24	choice		All machines charge[n]Hold position, fall back if approached[n]Hold position	全機突撃[n]現場待機／敵接近時は後退[n]現場待機
-012:1025	win6		Stage	[half]ステージ [wide]
+012:1025	win6		Stage 	[half]ステージ [wide]
 012:103f	win6		  Turn	[/wide]  ターン[wide]
 012:105f	win3		Objective: Eliminate the intruders in Special Police HQ![n]Victory: Commanders Lucita and Juri are driven off[n]Defeat: All allies destroyed	作戦目的：特警本部に侵入した敵を排除せよ！[n]勝利条件：敵将ルシータ＆ジュリの撃退[n]敗北条件：味方の全滅

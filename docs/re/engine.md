@@ -83,6 +83,9 @@ console does not: a register read right after its load, a multiplication within 
   bytes behind them are free during a movie (in all 41 nothing else is taken from the pool) and hold the unpacked card and the
   bitmaps of the letters. `movie_frame` draws nothing should the buffers ever lie elsewhere.
 - **The CPU's fast memory** (1F800000, 1 KB), which no instruction of the game touches, holds the colour tables of a card.
+- **The fill of a text card is bounded** (`LEAST`, `SPARE`; `movtext.behind()`): a pixel gets no brighter than it is and no darker
+  than it was with all the white of the card's strength taken out, give or take 12 levels. Without it a fading card tears the
+  picture into streaks although its letters are hardly there. A card's strength must not be under `--measure`'s: Japanese stays.
 - **Cards** are packed (`moviedata.pack()`), and prepared one step a frame in the `GAP` = 6 frames before they come. Each has a layer
   that removes the Japanese and one with the English; `tests/test_movies.py` holds them against `movtext.shown()`. The logo of
   `MOV036` is the costly one: its colours are cut to 24, and to 32 for the Japanese one that is taken out.
@@ -108,13 +111,15 @@ Sizes are constants in the code. Changed so that full words and names fit; the f
 | speaker's name (`plate_width`) | w 96 | 96, or the name's width rounded up to 4 if that is more (at most 116) |
 | unit menu (80035C3C) | x 32 or 264, w 24 | x 32 or 240, w 48 |
 | system menu (8003604C) | w 60 | 72 |
+| prompt "The AI will do the attacking" (800360F0) | x 104 | x 116, beside the system menu |
+| prompt "Wait without acting?" (80035CD0, 80035D48) | x 80, w 156 | x 100, w 124: between the two places of the unit menu |
 | new game (800326C8, 8003276C) | x 64, w 96 and x 112, w 180 | both x 56, w 208, as on disc 3 |
-| save list, the three slots (8002E92C) | w 152 | 156 |
 | list of posters, op 1B in `TALK` 61 (`insert.LIST_WINDOWS`) | x 96, w 120 | x 72, w 176 |
 | options (80032C4C, 80032C54) | x 124, w 72 | x 112, w 96 |
 | page number of the save list | x 88, w 48 | x 80, w 56 |
 | save list, chapter title (8002EA50) | after 第10話 | at 20, after `10.` |
 | unit list, pilot column (8003D894, 8003D96C) | x 112 | x 96: units have 80 px, pilots 104 |
+| weapon, its kind and "Ammo" (8003C4FC, 8003C53C, 8003C6B0) | x 180 | x 177: "Special Weapon" ends before the area at 256. The crossed-out figure left of it (8003C1C4): x 178 -> 175 |
 | weapon, shots left (8003C73C) | x 208 | x 212: "Ammo" is 30 px |
 | pilot page, the three skills (8003C9F0) | x 128, w 36 | x 124, w 48: "Shooting" is 45 px |
 | pilot page, the numbers of the skills (8003CA98) | x 164 | x 169: their leading blank wiped the "g" of "Shooting" |
@@ -124,7 +129,7 @@ Sizes are constants in the code. Changed so that full words and names fit; the f
 | a unit saved by a repair part (8003FFE8) | w 88 | 144 |
 | battle messages and quotes (800425AC) | y 184, h 32: 2 lines of 16 | y 183, h 36: 3 lines of 12 |
 | place and time on the maps (`TALK` 101-109) | preset 6: w 192 | preset 2, unused in the original: 288 (`insert.wider()`); also the long places in `insert.LONG_PLACES`. `fit.py` names any other. A narrower window over a wider one leaves its end on screen unless op 52 stands between them |
-| names, op 1B (`insert.NAME_WINDOWS`) | w 84 | 112; the right one of the character introductions (`TALK` 46) starts 32 px further left |
+| names, op 1B (`insert.NAME_WINDOWS`) | w 84 | 112; the right one of the character introductions (`TALK` 46) starts 32 px further left. Two introductions show three figures: their plates are 72, 104 and 84 wide (`insert.TRIOS`) |
 
 ## Marker discs
 `build.py --marker`: every line shows its own id and filler as wide as the Japanese (`tools/marker.py`).

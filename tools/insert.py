@@ -18,7 +18,10 @@ TITLE_HEAD, TITLE_ENDS = "exe:0126C0", ("exe:0126E0", "exe:0126EC")
 # with an op 52 that erases it; the others are under the figures of the character introductions (TALK 46).
 NAME_WINDOWS = {(220, 100, 84, 12): (192, 100, 112, 12), (16, 204, 84, 12): (16, 204, 112, 12),
                 (224, 204, 84, 12): (192, 204, 112, 12), (120, 204, 84, 12): (104, 204, 112, 12)}
-LIST_WINDOWS = {(96, 64, 120, 128): (72, 64, 176, 128)}  # op 1B too: the list of posters and its question
+# Two introductions have three figures side by side: script -> {op 1B: its window}. The one in the middle is Natsumi Midorikawa.
+TRIOS = {46: {0x471: (16, 204, 72, 12), 0x49F: (224, 204, 84, 12), 0x4CB: (104, 204, 104, 12),
+              0xB50: (16, 204, 72, 12), 0xB80: (224, 204, 84, 12), 0xBAC: (104, 204, 104, 12)}}
+LIST_WINDOWS = {(96,64, 120, 128): (72, 64, 176, 128)}  # op 1B too: the list of posters and its question
 MAPS = range(101, 110)  # scripts of the floors the player walks through
 # Elsewhere, windows with a place name over 192 pixels: script -> op 1A. None has a portrait at the top right, which the wide one
 # covers. 241C, 3718 and 38E8 have short names, but nothing erases the wide window before them (241C: the one of the map the player
@@ -78,7 +81,7 @@ def wider(script: bytes, number: int) -> bytes:
         for op, old, new in swaps:
             if ins.op == op and tuple(value for _kind, value in ins.args[:len(old)]) == old:
                 at = script.index(bytes(old), ins.off + 1, ins.off + ins.length)
-                out[at:at + len(old)] = bytes(new)
+                out[at:at + len(old)] = bytes(TRIOS.get(number, {}).get(ins.off, new))
     return bytes(out)
 
 

@@ -14,6 +14,6 @@ id	box	speaker	en	jp
 009:11f7	talk	瀬川 巴	Everyone, the important thing for now is[n]to secure an escape route.[wait]	みんな、とりあえず脱出ルートを確保することが[n]重要よ。[wait]
 009:1280	talk	瀬川 巴	We'll break through the Ground Force's[n]cordon and secure an escape route.[n]All Mobile Unit machines, move out![wait]	陸自の包囲網を突破して、脱出ルートを確保します。[n]特機隊、全機出動せよ！[wait]
 009:14b8	talk	師団長	This is outrageous![n]That secret will leak to the Mobile Unit![wait]	なんということだ！[n]特機隊の連中に、例の機密がもれてしまう！[wait]
-009:151f	win6		Stage	[half]ステージ [wide]
+009:151f	win6		Stage 	[half]ステージ [wide]
 009:1539	win6		  Turn	[/wide]  ターン[wide]
 009:1559	win3		Objective: Obtain the classified P-Weapon files[n]Victory: Segawa reaches the escape point with them[n]Defeat: Someone not in a Shell is attacked,[n]or Segawa's machine is destroyed	作戦目的：Ｐ兵器に関する機密資料の獲得[n]勝利条件：機密資料を持った瀬川が脱出地点を確保[n]敗北条件：シェル未搭乗の人間が攻撃を受けた場合、[n]　　　　　瀬川機が撃破された場合

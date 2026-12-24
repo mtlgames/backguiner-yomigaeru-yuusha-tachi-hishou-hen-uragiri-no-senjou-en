@@ -25,10 +25,10 @@ MOV038:02	movie	モリマサ	Fools who don't know their place!	身の程知ら�
 MOV039:01	movie	鈴木	Maiko Suzuki, reporting[n]for duty as of today!	私、本日付けで着任しました、鈴木舞子です！	10.5	14.2
 MOV039:02	movie	緑川	Huh? Aren't you...?	え？ あなたは？	14.5	15.9
 MOV039:03	movie	相田	Our new recruit, Maiko-san.	新隊員の舞子さんよ	16.0	17.8
-MOV039:04	movie	矢代	A bubbly college girl till lately.	この前までピッチピチの女子大生	17.9	20.0
+MOV039:04	movie	矢代	A bubbly college girl until recently.	この前までピッチピチの女子大生	17.9	20.0
 MOV039:05	movie	相田	You've all met her, except for Nanami.	菜々美以外は見覚えがあるわね	20.1	22.7
 MOV039:06	movie	草加	Oh yeah! From Mt. Asami!	ああ、あの浅見山の人っすね	23.4	25.7
-MOV039:07	movie	鈴木	Yes! Thank you all for back then.	はい、皆さんにお世話になりました	26.3	28.7
+MOV039:07	movie	鈴木	Yes! Thank you for all your help then.	はい、皆さんにお世話になりました	26.3	28.7
 MOV039:08	movie	相田	Save the greetings for later.[n]Let's all get on board the Galderant.	挨拶は後でね、とにかくガルデラントに乗り込みましょう	28.9	33.3
 MOV040:01	movie	相田	No enemies above ground, it seems.	敵は地上にはいないようね	7.2	9.7
 MOV040:02	movie	水樹	What is this place?	ここは何ですか？	10.0	11.5
@@ -66,7 +66,7 @@ MOV044:03	movie	鈴木	That's strange.	変ですね	21.9	23.2
 MOV044:04	movie	苗場	Eri-san, Colonel Kanda just told us that[n]the Rigolz are attacking the airport!	絵里さん、空港がリゴルズに襲われているという連絡が、神田二佐から今入りました	23.6	29.7
 MOV044:05	movie	宮下	What? But why target an airport?	え？ なんでまた空港なんて狙ったのかしら？	29.8	32.2
 MOV044:06	movie	鈴木	What about the new captain?	新隊長はどうなりました？	32.4	34.2
-MOV044:07	movie	宮下	Where was her plane diverted?	どっちの空港へ回されたのかしら？	34.3	36.6
+MOV044:07	movie	宮下	Did they divert her plane?	どっちの空港へ回されたのかしら？	34.3	36.6
 MOV044:08	movie	矢代	No, she seems to have landed, but the[n]reports are so mixed up, we can't tell.	いえ、着陸したようだけど、情報が混乱していてよく分からないわ	36.8	42.3
 MOV044:09	movie	鈴木	But we can't get any further.	でも、これ以上前へ行けないです	42.9	45.1
 MOV044:10	movie	鈴木	Oh! Eri-san!	あ、絵里さん！	46.4	47.9
@@ -300,13 +300,13 @@ MOV067:04	movie	緑川	It's so pretty!	綺麗ね	16.0	17.4
 MOV067:05	movie	鈴音	Everyone, be careful.[n]Something is here.	皆さん、気をつけてください、何かいます	18.7	21.9
 MOV068:01	movie	鈴音	There should still be more[n]of them elsewhere.	別の場所に、まだいるはずです	1.9	5.0
 MOV068:02	movie	鈴音	They stick together. The smell[n]of death will draw them.	仲間意識が強いので、死臭を嗅ぎつけたらやってきます	6.8	10.2
-MOV068:03	movie	鈴音	Watch out for side tunnels.	横穴に注意してください	10.3	12.2
+MOV068:03	movie	鈴音	Please watch out for side tunnels.	横穴に注意してください	10.3	12.2
 MOV068:04	movie	相田	Let's hurry and move on.	早く進みましょう	12.3	14.6
 MOV068:05	movie	水樹	Still, this is one amazing cave.	しかし、すごい洞窟だよな	15.0	17.8
 MOV068:06	movie	鈴音	It is a corridor that nature[n]took thousands of years to make.	自然が何千年もかけて作った回廊です	17.9	22.3
 MOV068:07	movie	緑川	Wow! There's a lake[n]this deep underground!	びっくり……こんな地下に湖があるなんて	24.9	29.4
 MOV068:08	movie	湊	No one reported any lake down here.	地下に湖があるなんて、報告されてないわ	29.8	33.2
-MOV068:09	movie	水樹	So this is as far as we go?	ここで足止めってわけ？	33.5	35.4
+MOV068:09	movie	水樹	So we're stuck here?	ここで足止めってわけ？	33.5	35.4
 MOV068:10	movie	緑川	Have we been set up?	私たち、はめられてないですか？	35.5	37.2
 MOV068:11	movie	相田	You can't mean...	まさか……	37.3	38.7
 MOV068:12	movie	湊	With Colonel Kanda,[n]it's possible.	神田二佐ならあり得るわ	39.2	41.2

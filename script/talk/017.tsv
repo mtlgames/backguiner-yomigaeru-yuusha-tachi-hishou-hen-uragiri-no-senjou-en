@@ -9,6 +9,6 @@ id	box	speaker	en	jp
 017:0e42	win1		Leave the cave?[n]  	洞窟を抜けますか？　
 017:0e5d	choice		Leave the cave[n]Stay and fight here	洞窟から脱出する[n]まだ、この場で戦う
 017:0f47	talk	ギジュウ	You have set foot in our domain.[n]Do not think you will leave it alive, humans![wait]	我らの領域に踏み込んで、生きて帰れると思うな。[n]人間どもよ！[wait]
-017:111f	win6		Stage	[half]ステージ [wide]
+017:111f	win6		Stage 	[half]ステージ [wide]
 017:1139	win6		  Turn	[/wide]  ターン[wide]
 017:1159	win3		Objective: Get through the cavern to the Rigolz base![n]Victory: All enemies destroyed / All units get out[n]Defeat: The last of the Mobile Unit is defeated	作戦目的：地底洞窟を抜けリゴルズ基地へ進め！[n]勝利条件：敵の全滅または全機が洞窟を突破する[n]敗北条件：特機隊の最後の一人が倒された場合

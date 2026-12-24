@@ -60,7 +60,7 @@ id	box	speaker	en	jp
 007:2463	talk	宮下 絵里	Oh, no! Another cave-in![n]And it's right near those people![wait]	大変！また、落盤です！[n]しかも、要救助者の近くです！[wait]
 007:2748	talk	瀬川 巴	No! We didn't rescue them in time...[wait]	しまった！救出が間に合わなかった…[wait]
 007:2800	talk	瀬川 巴	No! We couldn't rescue the child...[wait]	しまった！子供の救出ができなかった…[wait]
-007:29f0	win6		Stage	[half]ステージ [wide]
+007:29f0	win6		Stage 	[half]ステージ [wide]
 007:2a0a	win6		  Turn	[/wide]  ターン[wide]
 007:2a34	win3		Objective: Rescue the people left inside the tunnel[n]Victory: People rescued and all Rigolz destroyed[n]Defeat: The people are not rescued within 20 turns	作戦目的：トンネル内に残された人々の救出[n]勝利条件：人々の救出とリゴルズの全滅[n]敗北条件：人々を２０ターン以内に救出できない場合
 007:2ac1	win3		Objective: Rescue the child left inside the tunnel[n]Victory: Child rescued and the Mobile Unit escapes[n]Defeat: The child is not rescued within 30 turns	作戦目的：トンネル内に残された子供の救出[n]勝利条件：子供の救出と特機隊の脱出[n]敗北条件：子供を３０ターン以内に救出できない場合

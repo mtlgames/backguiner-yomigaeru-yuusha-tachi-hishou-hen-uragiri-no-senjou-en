@@ -1,6 +1,6 @@
 id	box	speaker	en	jp
 exe:01007C	map		[clear]Full Map  1/%d	[clear]全体マップ[half] 1/%d
-exe:0100A0	config_head		[cell16]Settings	[cell16]環境設定
+exe:0100A0	config_head		[cell16][x:9]Settings	[cell16]環境設定
 exe:0101E0	disc		This is the wrong disc	ＤＩＳＣが違います
 exe:01020C	disc		[clear]Checking the disc	[clear]ＤＩＳＣをチェックしています
 exe:01022C	disc		[clear]This is the wrong disc	[clear]ＤＩＳＣが違います
@@ -8,12 +8,12 @@ exe:010244	disc		[clear]There is no disc	[clear]ＤＩＳＣが入っていま�
 exe:010260	disc		[clear]The disc is not inserted properly	[clear]ＤＩＳＣが正しくセットされていません
 exe:010288	disc		[clear]There is a problem with the disc	[clear]ＤＩＳＣが異常です
 exe:0102A0	disc		[n]Please insert the disc again	[n]ＤＩＳＣを入れ直してください
-exe:0102C0	disc		[clear]Please insert Back Guiner, %s,[n]Disc %d	[clear][half]ＤＩＳＣをバックガイナー %s の[n]ＤＩＳＣ [wide]%d[/wide]に交換してください
+exe:0102C0	disc		[clear]Please insert Back Guiner,[n]%s, Disc %d	[clear][half]ＤＩＳＣをバックガイナー %s の[n]ＤＩＳＣ [wide]%d[/wide]に交換してください
 exe:010304	disc		[clear]This is the wrong disc[n]This is Disc %d	[clear]ＤＩＳＣが違います[n]これはＤＩＳＣ[half] [/half][wide]%d[/wide]です
 exe:010334	disc		[clear]Disc change canceled[n]Checking the disc	[clear]ＤＩＳＣ交換はキャンセルされました[n]ＤＩＳＣをチェックしています
 exe:010378	weapon_note		Launches a special weapon	特殊兵器の射出を行う
 exe:010390	weapon_note		Resupplies ammo	弾薬の補給を行う
-exe:0103A4	weapon_note		Self-destructs when next to an enemy	敵が隣接すると自爆する
+exe:0103A4	weapon_note		Self-destructs beside an enemy 	敵が隣接すると自爆する
 exe:0103BC	weapon_note		Lays mines	地雷の敷設を行う
 exe:0103D0	chapter		Battlefield of Betrayal	裏切りの戦場
 exe:0103E0	chapter		Battle in the Caverns	地下洞窟の戦い
@@ -324,10 +324,10 @@ exe:012F4C	newgame_digest		Play the Awakening Chapter Digest	覚醒編ダイジ�
 exe:012F6C	newgame_help		Start a new game in the Soaring Chapter[n]If you have a cleared Awakening Chapter save,[n]choose "Continue from the Awakening Chapter"	あたらしく飛翔編から始めます[n]覚醒編をクリアしたデータをお持ちの方は[n]覚醒編の続きからを選択して下さい
 exe:012FD4	newgame_help		Start the Soaring Chapter where the last one ended[n]You need a cleared save from the Awakening Chapter[n]Your stats and other data will carry over	覚醒編をクリアした所から飛翔編を始めます[n]覚醒編をクリアしたデータが必要です[n]以前のパラメーターなどを引き継ぎます
 exe:013048	newgame_help		The Awakening Chapter Digest on Disc 3 leaves out[n]movies and other content. We recommend starting[n]with the full version of the Awakening Chapter	ＤＩＳＣ ３に収録されている覚醒編ダイジェスト版[n]はムービーなどがカットされています[n]製品版の覚醒編から始める事をおすすめします
-exe:0130C8	title_head		Options	オプション
-exe:0130D4	option_menu		Events[n]Music[n]Characters	イベント再生[n] ＢＧＭ再生[n] キャラ紹介
-exe:0130FC	title_menu		[x:15]New Game[x:72][n][x:14]Load Data[x:72][n][x:22]Options[x:72]	ゲームスタート[n] データロード [n]  オプション  
-exe:01312C	push_start		[f1000][x:33]PUSH START BUTTON	[f1000]ＰＵＳＨ　ＳＴＡＲＴ　ＢＵＴＴＯＮ
+exe:0130C8	title_head		[x:12]Options	オプション
+exe:0130D4	option_menu		[x:29]Events[x:96][n][x:33]Music[x:96][n][x:18]Characters[x:96]	イベント再生[n] ＢＧＭ再生[n] キャラ紹介
+exe:0130FC	title_menu		[x:15]New Game[x:84][n][x:14]Load Data[x:84][n][x:22]Options[x:84]	ゲームスタート[n] データロード [n]  オプション  
+exe:01312C	push_start		[f1000][x:36]PUSH START BUTTON	[f1000]ＰＵＳＨ　ＳＴＡＲＴ　ＢＵＴＴＯＮ
 exe:013150	replay_page		[x:8]Page %d/%d	[half] %d/%d[/half]ﾍﾟｰｼﾞ
 exe:013160	replay_head		Whose introduction do you want?	どのキャラ紹介を見ますか？
 exe:01317C	replay_head		Which track would you like to play?	どの曲を再生しますか？
@@ -459,8 +459,8 @@ exe:013D8C	unit_menu		[c:%c]Move[c:F][n][c:%c]Act[c:F][n]Status[n]Wait	[c:%c]移
 exe:013DAC	wait_prompt		Wait without acting?[n]  	未行動のまま待機しますか？[n]　
 exe:013DCC	wait_prompt		Wait here[n]Don't wait	現在位置で待機する[n]待機しない
 exe:013DEC	system_help		Quit the game and return to the title screen?[n]   	ゲームを中断してタイトル画面に戻ります[n]  
-exe:013E18	system_help		Change the difficulty of the strategy battles[n]  	ＳＬＧモードの難易度を変更します[n]  
-exe:013E3C	system_help		Turn see-through windows on or off[n]  	ウィンドウの半透明表示をＯＮ／ＯＦＦします[n]  
+exe:013E18	system_help		Change the difficulty of the strategy battles[n]   	ＳＬＧモードの難易度を変更します[n]  
+exe:013E3C	system_help		Turn see-through windows on or off[n]   	ウィンドウの半透明表示をＯＮ／ＯＦＦします[n]  
 exe:013E6C	system_help		Turn the grid display on or off[n]   	グリッド表示のＯＮ／ＯＦＦを切り換えます[n]  
 exe:013E98	system_help		Turn voices on or off (when hit, etc.)[n]   	被弾時などの音声のＯＮ／ＯＦＦを切り換えます[n]  
 exe:013EC8	system_help		Switch the sound between stereo and mono[n]   	サウンドのステレオとモノラルを切り換えます[n]  
@@ -472,14 +472,14 @@ exe:013FC0	system_help		Voices on[n]Voices off	音声あり[n]音声なし
 exe:013FD4	system_help		Stereo[n]Mono	ステレオ[n]モノラル
 exe:013FE8	config_menu		[x:20]Sound[x:72][n][x:19]Voices[x:72][n][x:25]Grid[x:72][n][x:14]Windows[x:72][n][x:11]Difficulty[x:72][n][x:9]Quit Game[x:72]	サウンド設定[n] ボイス設定 [n]グリッド設定[n] 窓背景設定[n] 難易度設定[n] ゲーム中断 
 exe:014034	system_menu		[x:13]Unit List[x:72][n][x:11]Objective[x:72][n][x:23]Save[x:72][n][x:13]Settings[x:72][n][x:6]Full Attack[x:72][n][x:12]End Turn[x:72]	 部隊一覧 [n] 作戦目的 [n]  セーブ  [n] 環境設定 [n] 全機突撃 [n]ターン終了
-exe:014078	ai_prompt		The AI will do the attacking[n]  	ＡＩによって攻撃を行います[n]  
+exe:014078	ai_prompt		The AI will do the attacking[n]   	ＡＩによって攻撃を行います[n]  
 exe:014098	ai_prompt		Order AI attack[n]No AI attack	ＡＩ攻撃を指示[n]ＡＩ攻撃しない
-exe:0140B8	turn_prompt		All units have acted[n]  	全ユニットが行動終了しました[n]  
+exe:0140B8	turn_prompt		All units have acted[n]   	全ユニットが行動終了しました[n]  
 exe:0140D8	turn_prompt		End the turn[n]Continue this turn	ターン終了する[n]このターンを続ける
-exe:014160	map_pop		Ammo Resupplied	[half] 弾薬補給
-exe:01416C	map_pop		HP Fully Restored	[half] ＨＰ全回復
-exe:01417C	map_pop		Synchro Level Max	ｼﾝｸﾛﾚﾍﾞﾙMAX
-exe:014188	map_pop		Burning Gauge Max	ﾊﾞｰﾆﾝｸﾞｹﾞｰｼﾞMAX
+exe:014160	map_pop		[x:12]Ammo Resupplied	[half] 弾薬補給
+exe:01416C	map_pop		[x:9]HP Fully Restored	[half] ＨＰ全回復
+exe:01417C	map_pop		[x:7]Synchro Level Max	ｼﾝｸﾛﾚﾍﾞﾙMAX
+exe:014188	map_pop		[x:6]Burning Gauge Max	ﾊﾞｰﾆﾝｸﾞｹﾞｰｼﾞMAX
 exe:0141C8	weapon_power		Heal[x:36][mono][half]%4d	回復力%4d
 exe:0141D4	weapon_effect		Lowers Synchro Level by %d%%	ｼﾝｸﾛﾚﾍﾞﾙ低下率 %3d[&]%%
 exe:0141EC	weapon_power		Power[x:36][mono][half]%4d	攻撃力%4d
@@ -507,7 +507,7 @@ exe:014318	status_head			[half][1D] PILOT     WEAPON [1C]
 exe:014330	unit_stats		Armor[x:36][mono][half]%3d	[half]装甲　%3d
 exe:01433C	unit_stats		[n]Mobility[x:44][mono][half]%2d	[n]運動性 %2d
 exe:014348	unit_stats		[n]Move[x:44][mono][half]%2d	[n]移動力 %2d
-exe:014364	unit_name			[half]UNIT %s
+exe:014364	unit_name		[mono][half]UNIT[x:40][vwf]%s	[half]UNIT %s
 exe:014370	level_line			[half]LV%3d EXP%3d
 exe:014380	list_page			PAGE[n] %d/%d
 exe:0143A4	unit_help		Focus the mind to raise the Synchro Level[n]	[half]精神集中して、シンクロレベルをアップする[n]
@@ -521,16 +521,16 @@ exe:0144E8	action_menu		%s[c:%c]Synchro[c:F][n][c:%c]%s[c:F][n]End Action	%s[c:%
 exe:014508	action_menu		Guiner Change	ｶﾞｲﾅｰﾁｪﾝｼﾞ
 exe:014514	equip_head		Fixed: 	固定装備:
 exe:014520	equip_head		Swappable: 	交換可能:
-exe:01452C	equip_note		Can't swap fixed gear	固定装備は交換できません
-exe:014558	equip_prompt		Is this gear OK?  	この装備でいいですか？　
+exe:01452C	equip_note		[x:15]Can't swap fixed gear	固定装備は交換できません
+exe:014558	equip_prompt		[x:35]Is this gear OK?  	この装備でいいですか？　
 exe:014574	equip_choice		OK[n]Redo	ＯＫ[n]やり直す
-exe:014584	equip_prompt		Restore defaults?  	通常装備に戻しますか？　
+exe:014584	equip_prompt		[x:18]Restore defaults?  	通常装備に戻しますか？　
 exe:0145A0	equip_choice		Restore[n]Redo	戻す[n]やり直す
 exe:0145B0	exp_gain			[half]EXP +%d
 exe:0145BC	exp_gain		[mono][half][clear]LEVEL UP	[clear]ﾚﾍﾞﾙｱｯﾌﾟ
 exe:0145C8	battle_pop		Synchro Down	ｼﾝｸﾛﾚﾍﾞﾙ低下
 exe:0145D8	battle_pop			[half]HP  -%d
-exe:0145E4	saved_pop		Healed with %s	%sで回復
+exe:0145E4	saved_pop		[x:13]Healed with %s	%sで回復
 exe:0145F0	battle_pop		Self-Repair	[half]自己修復
 exe:0145FC	battle_pop			[clear][half]HP  +%d
 exe:014608	battle_gauge			[half]HP %4d/%4d
@@ -591,7 +591,7 @@ exe:06CA94	replay_list		Shizuku Kusaka	草加 雫
 exe:06CA9C	replay_list		Kaname Yashiro	矢代 要
 exe:06CAA4	replay_list		Tomoe Segawa	瀬川 巴
 exe:06CAAC	replay_list		Shin Mizuki	水樹 慎
-exe:06CAF0	map_pop		Got %s	%s獲得
+exe:06CAF0	map_pop		[x:20]Got %s	%s獲得
 exe:06CB0C	weapon_range		Radius %d	周囲 %d
 exe:06CB14	weapon_range		Line %d	直線 %d
 exe:06CB1C	weapon_cost		BP	必要BP

@@ -13,6 +13,23 @@ no save of a player. `python -X utf8 tools/debug/regen.py` proves all of it (6-3
 | `regen.py` | the phase-2 check: scenes of both discs, edited saves, viewer. `--build marker` or `en`: on the discs of `build.py`, with saves those discs write |
 | `build.py --marker` | discs whose every string is its own id with filler (`tools/marker.py`): `54:02fe`, `x13640` (EXE), `u12` `p12` `w12` (names), `s03` (speakers). `--qa ID=TEXT` puts a draft on a disc |
 | `boxlog.py`, `idcheck.py` | read a marker run: every window a group of strings is drawn in, Japanese still drawn; every string's id found in its shot |
+| `stress.py` | saves with extreme values (widest pilot, unit and weapon names, full and lowest numbers, a full card, a full card of the prequel) and their menus, both builds |
+| `qasheets.py` | review sheets, English beside the original, from the shots of the tour |
+| `cover.py` | which translated strings no scene or viewer page drew; `docs/text_unshown.tsv` waives with a reason |
+| `tools/phase8.py` | the phase-8 check: all shots newer than the build, verdicts, coverage, centring, story, smoke |
+
+### QA tour
+After any change to the build, in this order. Emulators take 270 MB each and stand still beside programs that use every core: at most 8 of ours.
+1. `python -X utf8 build.py`, then `tools/check.py`; `tools/storypass.py` if `tools/phase6.py` names changed chapters.
+2. Side by side: `tools/debug/regen.py --build en --only scenes`; `tools/debug/view.py --build en --out work/qa/view_en`;
+   `tools/debug/movtour.py`; the publisher card of each disc, `emu.py build/backguiner2_en_disc1.cue --out work/qa/boot/en1 --frames 850
+   --shots 840` (disc 2 to `en2`). Then `tools/debug/stress.py --build en`: it uses the save the scenes write.
+   The original's side (`view.py`, `movtour.py --rom`, `regen.py --only scenes`, `stress.py --build jp`, boots to `jp1`, `jp2`) is needed once.
+3. `tools/debug/qasheets.py text`, `scenes`, `movies`, `stress`: four processes side by side.
+4. `qa_gate.py init work/qa/manifest.tsv work/qa/tour --glob "*.png" --build build/backguiner2_en.sha1`, `todo --out-dir work/qa/chunks`,
+   `vqa.py` with `docs/visual-qa-brief.md`. Sheets with the same pixels keep their verdict,
+   if `qa_gate.py check` ran between the two tours (it stores the pixels that passed): `phase8.py` does.
+5. `tools/phase8.py`.
 
 ## Scenes
 - `stageN` chapter card, `talkN` first battle dialogue, `battleN` the map (10-13 on disc 1, 14-18 on disc 2).
