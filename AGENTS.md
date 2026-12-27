@@ -13,7 +13,7 @@ Skill: translate-retro-game (Claude Code: plugin, enabled in .claude/settings.js
 - Movies:   `python -X utf8 tools/debug/movtour.py [MOVnnn ...]` (default: all 32 with text, a few minutes, run it in the background: shots and pace in `work/qa/movies/`; single frames without the emulator: `tools/debug/movshow.py OUT.png MOV036:280`)
 - Debug tool check: `python -X utf8 tools/debug/regen.py` (all scenes, saves and strings, 6-30 minutes: run it in the background and leave `tools/debug/` alone meanwhile)
 - Release:  `python -X utf8 tools/release.py --version X.Y` (patch + verify, phase 9; never publish without the user)
-- Clean:    `python -X utf8 tools/clean.py` (published projects: lists rebuildable/downloadable files; `--yes` deletes)
+- Clean:    `python -X utf8 "$(python tools/skill.py)/scripts/clean.py"` (published projects: lists rebuildable/downloadable files; `--yes` deletes)
 
 ## Paths
 - Original discs: `rom/BackGuiner - ... (Japan) (Disc 1|2).bin/.cue`, one MODE2/2352 track each (gitignored; SHA-1s in `rom.sha1`, checked by `tools/check_rom.py`). Emulator: this repo's own PCSX-Redux QA fork in `tools/pcsx/` (release `qa-2`, URL in its `SOURCE.txt`; gitignored), BIOS `tools/bios/scph5500.bin`; disc tools `tools/mkpsxiso/` (v2.30), `tools/armips/` (v0.11.0), `tools/xdelta3/` (v3.1.0); restore any with the skill's `fetch_emu.py --version`. Savestates: `work/states/`. Proof shots: `work/qa/shots/`; `docs/screenshots/` holds only the 4 project-page images.
